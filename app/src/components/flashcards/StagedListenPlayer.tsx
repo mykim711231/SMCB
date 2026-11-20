@@ -11,7 +11,7 @@ import { Pause, Play, SkipBack, SkipForward, Square, RotateCcw } from 'lucide-re
 import { speak, stop as ttsStop, unlock, isSupported as ttsSupported } from '@/lib/tts';
 import { type CardSource, speakTextOf, cardIdOf } from '@/lib/flashcard-items';
 import {
-  planOf, buildQueue, buildRetry, shadowWaitMs, type Step, type StageShow,
+  planOf, buildQueue, buildRetry, shadowWaitMs, readWaitMs, type Step, type StageShow,
   SLOW_FACTOR, WAIT_SHORT_MS, WAIT_RECALL_MS, REVEAL_MS, CARD_GAP_MS,
 } from '@/lib/stagedListen';
 import { cn } from '@/lib/cn';
@@ -36,8 +36,8 @@ type Props = {
   onExit: () => void;
 };
 
-/** 현재 진행 상태: 재생 중 / 떠올리기 대기 / 따라 말하기 대기 / 정답 확인 */
-type Phase = 'audio' | 'wait' | 'recall' | 'shadow' | 'reveal';
+/** 현재 진행 상태: 먼저 읽기 / 재생 중 / 떠올리기 대기 / 따라 말하기 대기 / 정답 확인 */
+type Phase = 'read' | 'audio' | 'wait' | 'recall' | 'shadow' | 'reveal';
 
 const SHOW_FLAGS: Record<StageShow, { zh: boolean; pinyin: boolean; ko: boolean }> = {
   none: { zh: false, pinyin: false, ko: false },
@@ -58,6 +58,9 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
   const [phase, setPhase] = useState<Phase>('audio');
   const [marked, setMarked] = useState<Set<number>>(() => new Set());
   const [finished, setFinished] = useState(false);
+  /** 현재 대기 시간 — 따라 말하기 남은 시간 막대용 */
+  const [waitMs, setWaitMs] = useState(0);
+  const [waitKey, setWaitKey] = useState(0);
 
   const queueRef = useRef(queue);
   const posRef = useRef(pos);
@@ -65,6 +68,8 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
   const markedRef = useRef(marked);
   const retryAddedRef = useRef(false);
   const timerRef = useRef<number | null>(null);
+  /** 먼저 읽기 중 '다 읽었어요' — 남은 대기를 건너뛰고 바로 음성 재생 */
+  const readDoneRef = useRef<(() => void) | null>(null);
 
   useEffect(() => { queueRef.current = queue; }, [queue]);
   useEffect(() => { posRef.current = pos; }, [pos]);
@@ -72,6 +77,7 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
   useEffect(() => { markedRef.current = marked; }, [marked]);
 
   const clearTimer = useCallback(() => {
+    readDoneRef.current = null;
     if (timerRef.current != null) {
       window.clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -110,8 +116,13 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
     const card = cards[step.ci];
     const stage = planOf(card).stages[step.si];
     const text = speakTextOf(card);
+    readDoneRef.current = null;
+    if (!text) { setPhase('audio'); advance(); return; }
+    const playAudio = (): void => {
+    readDoneRef.current = null;
+    if (!playingRef.current) return;
+    clearTimer();
     setPhase('audio');
-    if (!text) { advance(); return; }
     const t0 = Date.now();
     speak(text, {
       rate: Math.max(0.5, ttsRate * (stage.slow ? SLOW_FACTOR : 1)),
@@ -120,9 +131,11 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
         if (!playingRef.current) return;
         clearTimer();
         const spoken = Date.now() - t0;
-        const wait = stage.wait === 'shadow' ? shadowWaitMs(spoken)
+        const wait = stage.wait === 'shadow' ? shadowWaitMs(text, spoken, stage.slow)
           : stage.wait === 'recall' ? WAIT_RECALL_MS
           : WAIT_SHORT_MS;
+        setWaitMs(wait);
+        setWaitKey((k) => k + 1);
         setPhase(stage.wait === 'shadow' ? 'shadow' : stage.wait === 'recall' ? 'recall' : 'wait');
         timerRef.current = window.setTimeout(() => {
           if (!playingRef.current) return;
@@ -142,6 +155,18 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
         advance();
       },
     });
+    };
+    if (stage.read) {
+      // 먼저 읽기: 음성 없이 소리 내어 읽을 시간을 준 뒤 음성으로 확인
+      const wait = readWaitMs(text);
+      setWaitMs(wait);
+      setWaitKey((k) => k + 1);
+      setPhase('read');
+      readDoneRef.current = playAudio;
+      timerRef.current = window.setTimeout(playAudio, wait);
+    } else {
+      playAudio();
+    }
   }, [cards, ttsRate, ttsVoiceURI, advance, clearTimer]);
 
   // 재생 시작 / 단계 이동 시 현재 단계 재생
@@ -252,7 +277,9 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
   const isMarked = step ? marked.has(step.ci) : false;
 
   const hint =
-    phase === 'shadow' ? '따라 말해 보세요'
+    phase === 'read' ? '소리 내어 읽어 보세요'
+    : phase === 'audio' && stage?.read ? '맞게 읽었는지 들어 보세요'
+    : phase === 'shadow' ? '따라 말해 보세요'
     : phase === 'recall' ? '뜻을 떠올려 보세요'
     : phase === 'reveal' ? '맞게 들었나요?'
     : stage?.show === 'none' && playing ? '소리에 집중하세요'
@@ -297,13 +324,15 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
         ) : card ? (
           (() => {
             const t = cardTextsOf(card);
-            const useRuby = flags.zh && flags.pinyin && rubyPinyin && t.pinyin;
+            const marked2 = markChunksText(t.zh, t.pinyin, chunkLevel);
+            const renderText = (f: typeof flags): JSX.Element => {
+            const useRuby = f.zh && f.pinyin && rubyPinyin && t.pinyin;
             const aligned = useRuby ? alignRuby(t.zh, t.pinyin) : null;
             const rubyTokens = aligned ? markChunksTokens(aligned, chunkLevel) : aligned;
-            const marked2 = markChunksText(t.zh, t.pinyin, chunkLevel);
-            const nothing = !flags.zh && !flags.pinyin && !flags.ko;
+            const nothing = !f.zh && !f.pinyin && !f.ko;
+            const flags = f;
             return (
-              <div key={`${cardIdOf(card)}:${step?.si}`}>
+              <>
                 {rubyTokens ? (
                   <HanziRuby tokens={rubyTokens} className="justify-center" />
                 ) : (
@@ -316,7 +345,46 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
                 )}
                 {flags.ko && t.ko && <p className="text-fg text-base mt-1">{t.ko}</p>}
                 {nothing && <p className="text-muted text-3xl tracking-widest" aria-hidden>· · ·</p>}
-                {hint && <p className="text-primary text-sm font-semibold mt-2">{hint}</p>}
+              </>
+            );
+            };
+            return (
+              <div key={`${cardIdOf(card)}:${step?.si}`} className="w-full">
+                {/* 같은 칸에 '전체 표시' 사본을 보이지 않게 겹쳐 두어, 단계마다 한자·병음·뜻을
+                    넣었다 빼도 글자 영역 높이가 바뀌지 않게 한다. 높이가 오르내리면 휴대폰
+                    브라우저가 스크롤을 스스로 옮기며 주소창을 숨겼다 보였다 해 하단 메뉴가
+                    제자리를 벗어나는 일이 있었다. */}
+                <div className="grid">
+                  <div className="[grid-area:1/1] invisible" aria-hidden>{renderText(SHOW_FLAGS.all)}</div>
+                  <div className="[grid-area:1/1] flex flex-col justify-center">{renderText(flags)}</div>
+                </div>
+                {/* 안내·남은 시간·다 읽었어요 자리도 미리 잡아 둔다 */}
+                <div className="flow-root min-h-[6rem]">
+                  {hint && (
+                    <p className="text-primary text-sm font-semibold mt-2">
+                      {hint}
+                      {(phase === 'shadow' || phase === 'read') && <span className="text-muted font-normal"> · {(waitMs / 1000).toFixed(1)}초</span>}
+                    </p>
+                  )}
+                  {(phase === 'shadow' || phase === 'read') && waitMs > 0 && (
+                    <div className="mx-auto mt-2 w-40 h-1 rounded-full bg-divider/50 overflow-hidden" aria-hidden>
+                      <div
+                        key={waitKey}
+                        className="h-full bg-primary origin-left"
+                        style={{ animation: `staged-countdown ${waitMs}ms linear forwards` }}
+                      />
+                    </div>
+                  )}
+                  {phase === 'read' && (
+                    <button
+                      type="button"
+                      onClick={() => readDoneRef.current?.()}
+                      className="mt-3 inline-flex items-center rounded-full bg-surface text-primary border border-primary text-xs font-semibold px-3 py-1.5"
+                    >
+                      다 읽었어요 · 음성 듣기
+                    </button>
+                  )}
+                </div>
               </div>
             );
           })()
