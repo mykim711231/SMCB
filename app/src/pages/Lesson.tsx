@@ -117,86 +117,6 @@ export default function LessonPage(): JSX.Element {
         />
       </div>
 
-      {lesson.body.length > 0 && (
-        <section>
-          <SectionHeader title="本文 본문" />
-          <div className="divide-y divide-divider">
-            {lesson.body.map((v, i) => (
-              <VerseRow key={i} verse={v} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {lesson.bible.length > 0 && (
-        <section>
-          <SectionHeader title="圣经引用(和合本) 성경 인용 (화합본)" />
-          <ul className="space-y-3">
-            {lesson.bible.map((b, i) => {
-              const k = favKey(lesson.id, 'bible', i);
-              const starred = favHas(k);
-              return (
-                <li key={i} className="rounded-xl border border-divider p-4 bg-surface">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="text-sm text-primary font-semibold">
-                      {b.ref} <span className="text-muted font-normal">· {b.refKo}</span>
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => favToggle(k)}
-                      aria-label={starred ? '즐겨찾기 해제' : '즐겨찾기'}
-                      aria-pressed={starred}
-                      className="w-9 h-9 inline-flex items-center justify-center rounded-full hover:bg-primary-soft"
-                    >
-                      {starred ? (
-                        <Star size={18} className="text-star fill-current" />
-                      ) : (
-                        <StarOff size={18} className="text-muted" aria-hidden />
-                      )}
-                    </button>
-                  </div>
-                  <VerseRow verse={b.text} />
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
-
-      {lesson.questions.length > 0 && (
-        <section>
-          <SectionHeader title="本文问题 본문질문" />
-          <ol className="list-decimal pl-5 space-y-2">
-            {lesson.questions.map((q, i) => {
-              const k = favKey(lesson.id, 'question', i);
-              const starred = favHas(k);
-              return (
-                <li key={i}>
-                  <div className="flex items-start gap-1">
-                    <div className="flex-1 min-w-0">
-                      <VerseRow verse={q} />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => favToggle(k)}
-                      aria-label={starred ? '질문 즐겨찾기 해제' : '질문 즐겨찾기'}
-                      aria-pressed={starred}
-                      className="w-8 h-8 inline-flex items-center justify-center rounded-full hover:bg-primary-soft shrink-0"
-                    >
-                      {starred ? (
-                        <Star size={14} className="text-star fill-current" />
-                      ) : (
-                        <StarOff size={14} className="text-muted" aria-hidden />
-                      )}
-                    </button>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-      )}
-
       {lesson.vocab.length > 0 && (
         <section>
           <SectionHeader title="主要词汇 주요 어휘" subtitle={`${lesson.vocab.length}개`} />
@@ -255,6 +175,86 @@ export default function LessonPage(): JSX.Element {
                       )}
                     </button>
                   </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {lesson.body.length > 0 && (
+        <section>
+          <SectionHeader title="本文 본문" />
+          <div className="divide-y divide-divider">
+            {lesson.body.map((v, i) => (
+              <VerseRow key={i} verse={v} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {lesson.questions.length > 0 && (
+        <section>
+          <SectionHeader title="本文问题 본문질문" />
+          <ol className="list-decimal pl-5 space-y-2">
+            {lesson.questions.map((q, i) => {
+              const k = favKey(lesson.id, 'question', i);
+              const starred = favHas(k);
+              return (
+                <li key={i}>
+                  <div className="flex items-start gap-1">
+                    <div className="flex-1 min-w-0">
+                      <VerseRow verse={q} />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => favToggle(k)}
+                      aria-label={starred ? '질문 즐겨찾기 해제' : '질문 즐겨찾기'}
+                      aria-pressed={starred}
+                      className="w-8 h-8 inline-flex items-center justify-center rounded-full hover:bg-primary-soft shrink-0"
+                    >
+                      {starred ? (
+                        <Star size={14} className="text-star fill-current" />
+                      ) : (
+                        <StarOff size={14} className="text-muted" aria-hidden />
+                      )}
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
+
+      {lesson.bible.length > 0 && (
+        <section>
+          <SectionHeader title="圣经引用(和合本) 성경 인용 (화합본)" />
+          <ul className="space-y-3">
+            {lesson.bible.map((b, i) => {
+              const k = favKey(lesson.id, 'bible', i);
+              const starred = favHas(k);
+              return (
+                <li key={i} className="rounded-xl border border-divider p-4 bg-surface">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-sm text-primary font-semibold">
+                      {b.ref} <span className="text-muted font-normal">· {b.refKo}</span>
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => favToggle(k)}
+                      aria-label={starred ? '즐겨찾기 해제' : '즐겨찾기'}
+                      aria-pressed={starred}
+                      className="w-9 h-9 inline-flex items-center justify-center rounded-full hover:bg-primary-soft"
+                    >
+                      {starred ? (
+                        <Star size={18} className="text-star fill-current" />
+                      ) : (
+                        <StarOff size={18} className="text-muted" aria-hidden />
+                      )}
+                    </button>
+                  </div>
+                  <VerseRow verse={b.text} />
                 </li>
               );
             })}
