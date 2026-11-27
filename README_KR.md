@@ -11,7 +11,7 @@
 
 - **구절별 학습** — 한 글자씩 정렬되는 병음(루비) 표시
 - **내장 TTS** — Microsoft Edge Neural 음성을 빌드 시점에 미리 합성하여 오프라인 `.mp3` 로 제공
-- **주요 어휘 카드** — 简体 / 拼音 / 词性 / 뜻 / 한자풀이 / 예문 (6필드)
+- **주요 어휘 카드** — 简体 / 拼音 / 뜻 / 한자풀이 / 예문 (5필드)
 - **부록 — 사도신경 / 주기도문** 도 본문과 동일한 학습 UX 적용
 - **즐겨찾기** (구절 / 어휘 / 어휘 예문) — 레슨별 복합 키로 저장
 - **전문 검색** — 모든 본문과 부록 (MiniSearch)
@@ -108,7 +108,7 @@ npm run preview       # /SMCB/ base 로 dist/ 서빙
 | `{{tts:中文}}`                                            | 인라인 스피커 버튼                            |
 | `{{verse:zh\|pinyin\|ko}}`                                | 구절 한 줄 (한자+병음 루비 / 한국어)          |
 | `{{vocab:word\|pinyin\|meaning}}`                         | 간단 어휘 항목 (3필드)                        |
-| `{{vocab:word\|pinyin\|pos\|meaning\|hanjaNote\|exZh\|exPinyin\|exKo}}` | 전체 어휘 카드 (8필드)        |
+| `{{vocab:word\|pinyin\|pos\|meaning\|hanjaNote\|exZh\|exPinyin\|exKo}}` | 전체 어휘 카드 (8필드, `pos`는 호환용이며 화면에 표시하지 않음) |
 
 `npm run build:all` 실행 시 Markdown → `app/src/data/*.json` 으로 재생성됩니다.
 `npm run build:tts` 는 누락된 `.mp3` 만 `app/public/tts/` 에 합성합니다.

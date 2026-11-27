@@ -11,7 +11,7 @@ Built for the Saemunan Church Mandarin class, optimized for mobile, offline-capa
 
 - **Verse-by-verse lessons** with per-character Pinyin ruby alignment
 - **Built-in TTS** (Microsoft Edge Neural Voices, pre-rendered at build time → offline `.mp3`)
-- **Vocabulary cards** with 简体 / 拼音 / 词性 / 뜻 / 한자풀이 / 예문 (6-field)
+- **Vocabulary cards** with 简体 / 拼音 / 뜻 / 한자풀이 / 예문 (5-field)
 - **Apostles' Creed & Lord's Prayer** appendix pages with the same lesson UX
 - **Favorites** (verse / vocab / vocab example) — composite key per lesson
 - **Search** across all lessons & appendices (MiniSearch)
@@ -108,7 +108,7 @@ Lessons and appendices use a small set of placeholders inside Markdown:
 | `{{tts:中文}}`                                            | Inline speaker button                         |
 | `{{verse:zh\|pinyin\|ko}}`                                | One verse row (hanzi+ruby pinyin / Korean)    |
 | `{{vocab:word\|pinyin\|meaning}}`                         | Compact vocab item (3-field)                  |
-| `{{vocab:word\|pinyin\|pos\|meaning\|hanjaNote\|exZh\|exPinyin\|exKo}}` | Full vocab card (8-field) |
+| `{{vocab:word\|pinyin\|pos\|meaning\|hanjaNote\|exZh\|exPinyin\|exKo}}` | Full vocab card (8-field; `pos` kept for compatibility, not displayed) |
 
 `npm run build:all` regenerates `app/src/data/*.json` from the Markdown.
 `npm run build:tts` synthesizes any missing `.mp3` to `app/public/tts/`.

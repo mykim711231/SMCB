@@ -212,61 +212,129 @@ function parsePronunciation(section: Section | undefined): PronRow[] {
   return rows;
 }
 
-/** Grammar: each `### N. "pattern" — meaning` followed by bullet examples */
+/** Grammar: each `### N. "pattern" — meaning` (or `: meaning`) followed by bullets */
 function parseGrammar(section: Section | undefined): GrammarPoint[] {
   if (!section) return [];
   const points: GrammarPoint[] = [];
   const lines = section.lines;
-  let buf: string[] = [];
-  const flush = (block: string[]) => {
-    if (block.length === 0) return;
-    const header = block[0];
-    const m = header.match(/^###\s+\d+\.\s*(.+)$/);
-    if (!m) return;
-    const headerText = m[1].trim();
-    // Split on em/en dash / hyphen surrounded by spaces.
-    const dashIdx = headerText.search(/\s[—–-]\s/);
-    const head = dashIdx >= 0 ? headerText.slice(0, dashIdx) : headerText;
-    const tail = dashIdx >= 0 ? headerText.slice(dashIdx + 3) : '';
+
+  const splitHeader = (headerText: string): { pattern: string; meaningKo: string } => {
+    let idx = headerText.search(/\s[—–-]\s/);
+    let sepLen = 3;
+    if (idx < 0) {
+      // vol.3 헤더는 `패턴 : 뜻` 형식(콜론)을 쓴다.
+      const cm = headerText.match(/\s+[:：]\s+/);
+      if (cm) {
+        idx = cm.index ?? -1;
+        sepLen = cm[0].length;
+      }
+    }
+    const head = idx >= 0 ? headerText.slice(0, idx) : headerText;
+    const tail = idx >= 0 ? headerText.slice(idx + sepLen) : '';
     const pattern = head
       .trim()
       .replace(/^["'‘’“”`]+/, '')
       .replace(/["'‘’“”`]+$/, '')
       .trim();
-    const meaningKo = tail.trim();
+    return { pattern, meaningKo: tail.trim() };
+  };
+
+  const flush = (block: string[]) => {
+    if (block.length === 0) return;
+    const header = block[0];
+    const m = header.match(/^###\s+\d+\.\s*(.+)$/);
+    if (!m) return;
+    const { pattern, meaningKo } = splitHeader(m[1].trim());
     const examples: Verse[] = [];
     let note: string | undefined;
-    for (const ln of block.slice(1)) {
-      const txt = ln.trim().replace(/\*\*/g, '');
+    const addNote = (s: string): void => {
+      note = note ? `${note} / ${s}` : s;
+    };
+
+    for (let li = 1; li < block.length; li++) {
+      const txt = block[li].trim().replace(/\*\*/g, '');
       if (!txt.startsWith('- ')) continue;
       const after = txt.slice(2).trim();
+      if (!after) continue;
+
+      // 3줄 구조 예문(vol.3): `- 例句:` / `- Pinyin:` / `- 번역:`
+      const exMatch = after.match(/^例句\s*[:：]\s*(.+)$/);
+      if (exMatch) {
+        const zh = exMatch[1].trim();
+        let pinyin = '';
+        let ko = '';
+        for (let lj = li + 1; lj < block.length; lj++) {
+          const nx = block[lj].trim().replace(/\*\*/g, '');
+          const pm = nx.match(/^-\s*Pinyin\s*[:：]\s*(.+)$/i);
+          if (pm) {
+            pinyin = pm[1].trim();
+            continue;
+          }
+          const km = nx.match(/^-\s*번역\s*[:：]\s*(.+)$/);
+          if (km) {
+            ko = km[1].trim();
+            continue;
+          }
+          if (/^-\s*(例句|Pinyin|번역)/.test(nx)) break;
+        }
+        if (zh && pinyin && ko) examples.push({ zh, pinyin, ko });
+        continue;
+      }
+      if (/^Pinyin\s*[:：]/i.test(after) || /^번역\s*[:：]/.test(after)) continue;
+
       // Note lines: "부정: ... / 의문: ..."
-      if (/^(부정|의문)\s*[:：]/.test(after) || after.includes('부정:') || after.includes('의문:')) {
-        note = (note ? note + ' / ' : '') + after;
+      if (/^(부정|의문|참고)\s*[:：]/.test(after) || after.includes('부정:') || after.includes('의문:')) {
+        addNote(after);
         continue;
       }
-      // Split on first Korean char to isolate ko portion
+      // 예문 후보: (1) 같은 줄에 zh+pinyin(+ko), (2) zh 줄 + 다음 줄 pinyin
       const koIdx = after.search(/[가-힣]/);
-      if (koIdx < 0) continue;
-      const ko = after.slice(koIdx).trim().replace(/[)\s]+$/, '');
-      const before = after.slice(0, koIdx).trim().replace(/[(\s]+$/, '');
-      // Find pinyin start (first ASCII letter or pinyin diacritic) within `before`
-      const pinIdx = before.search(/[A-Za-zĀ-ǿÀ-ÿ]/);
-      if (pinIdx < 0) continue;
-      const zh = before.slice(0, pinIdx).trim().replace(/[\s]+$/, '');
-      const pinyin = before.slice(pinIdx).trim().replace(/[(\s]+$/, '');
+      let zh = '';
+      let pinyin = '';
+      let ko = '';
+      if (koIdx >= 0) {
+        ko = after.slice(koIdx).trim().replace(/[)\s]+$/, '');
+        const before = after.slice(0, koIdx).trim().replace(/[(\s]+$/, '');
+        const pinIdx = before.search(/[A-Za-zĀ-ǿÀ-ÿ]/);
+        if (pinIdx >= 0) {
+          zh = before.slice(0, pinIdx).trim().replace(/[\s]+$/, '');
+          pinyin = before.slice(pinIdx).trim().replace(/[(\s]+$/, '');
+        }
+      } else {
+        const pinIdx = after.search(/[A-Za-zĀ-ǿÀ-ÿ]/);
+        if (pinIdx >= 0) {
+          zh = after.slice(0, pinIdx).trim().replace(/[\s]+$/, '');
+          pinyin = after.slice(pinIdx).trim();
+        } else {
+          zh = after.trim();
+          const nx = (block[li + 1] ?? '').trim().replace(/\*\*/g, '');
+          if (nx && !nx.startsWith('-') && !HAS_CJK.test(nx) && HAS_PINYIN.test(nx)) {
+            // 다음 줄에 병음과 한국어가 함께 있을 수 있다.
+            const nxKo = nx.search(/[가-힣]/);
+            if (nxKo >= 0) {
+              pinyin = nx.slice(0, nxKo).trim();
+              ko = nx.slice(nxKo).trim();
+            } else {
+              pinyin = nx;
+            }
+          }
+        }
+      }
       // 메타 노트 가드: 정상 zh는 괄호를 포함하지 않는다.
-      // 예: `- 当 (dāng) 으로도 대체 가능` 같은 어법 메모는 verse가 아니라 note로 분류.
-      if (/[()（）"'"']/.test(zh)) {
-        note = (note ? note + ' / ' : '') + after;
+      if (/[()（）]/.test(zh)) {
+        addNote(after);
         continue;
       }
-      if (zh && HAS_CJK.test(zh) && HAS_PINYIN.test(pinyin) && HAS_HANGUL.test(ko)) {
+      if (zh && pinyin && HAS_CJK.test(zh) && HAS_PINYIN.test(pinyin)) {
         examples.push({ zh, pinyin, ko });
+        continue;
       }
+      // 설명·메모 줄(예: "- 본문에서 5번 반복", "- \"在 + 동사\"는 진행 표시")
+      addNote(after);
     }
     points.push({ pattern, meaningKo, examples, note });
   };
+  let buf: string[] = [];
   for (const ln of lines) {
     if (ln.startsWith('### ')) {
       flush(buf);

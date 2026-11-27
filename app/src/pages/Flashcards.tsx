@@ -580,7 +580,6 @@ function VocabFront({
         {revealed && (
           <>
             <p className="text-pinyin font-pinyin text-base mt-3">{vocab.pinyin}</p>
-            <p className="text-xs text-muted">{vocab.pos}</p>
             <p className="text-fg text-xl mt-4 font-medium">{vocab.meaning}</p>
             {vocab.hanjaNote && (
               <p className="text-xs text-muted mt-2">{vocab.hanjaNote}</p>
@@ -594,7 +593,6 @@ function VocabFront({
   return (
     <>
       <p className="text-2xl sm:text-3xl font-bold text-fg">{vocab.meaning}</p>
-      <p className="text-xs text-muted mt-1">{vocab.pos}</p>
       {revealed && (
         <>
           <div className="flex items-center justify-center gap-2 mt-5">

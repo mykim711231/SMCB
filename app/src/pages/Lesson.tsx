@@ -132,7 +132,6 @@ export default function LessonPage(): JSX.Element {
                       <div className="flex items-baseline gap-2 flex-wrap">
                         <span className="text-2xl font-semibold text-fg">{v.word}</span>
                         <span className="text-pinyin font-pinyin text-sm">{v.pinyin}</span>
-                        <span className="text-xs text-muted">{v.pos}</span>
                       </div>
                       <p className="text-fg/90 mt-1">{v.meaning}</p>
                       {v.hanjaNote && (
