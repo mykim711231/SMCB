@@ -100,6 +100,19 @@ export function setTokenManifest(m: Record<string, ReadonlyArray<string>>): void
   TOKEN_MANIFEST = m;
 }
 
+let wordSegmenter: InstanceType<SegmenterCtor> | undefined;
+
+export function segmentChineseWords(text: string): string[] {
+  const SegCtor = typeof Intl === 'undefined' ? undefined : (Intl as unknown as { Segmenter?: SegmenterCtor }).Segmenter;
+  if (typeof SegCtor !== 'function') return Array.from(text);
+  try {
+    wordSegmenter ??= new SegCtor('zh', { granularity: 'word' });
+    return Array.from(wordSegmenter.segment(text), ({ segment }) => segment);
+  } catch {
+    return Array.from(text);
+  }
+}
+
 /**
  * 중국어 문장을 단어 단위 토큰으로 분할.
  * 우선순위:
@@ -115,22 +128,7 @@ export function tokenizeChinese(zh: string): string[] {
   const cached = TOKEN_MANIFEST[text];
   if (cached && cached.length > 0) return cached.slice();
 
-  let tokens: string[] = [];
-  const SegCtor = (typeof Intl !== 'undefined'
-    ? ((Intl as unknown as { Segmenter?: SegmenterCtor }).Segmenter)
-    : undefined);
-  if (typeof SegCtor === 'function') {
-    try {
-      const seg = new SegCtor('zh', { granularity: 'word' });
-      for (const part of seg.segment(text)) {
-        const v = (part.segment ?? '').trim();
-        if (!v) continue;
-        tokens.push(v);
-      }
-    } catch {
-      tokens = [];
-    }
-  }
+  let tokens = segmentChineseWords(text).map((t) => t.trim()).filter(Boolean);
   if (tokens.length <= 1) {
     tokens = Array.from(text).map((c) => c.trim()).filter((c) => c.length > 0);
   }

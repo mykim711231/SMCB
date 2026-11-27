@@ -189,5 +189,6 @@ gh run watch --repo mykim711231/SMCB
 ## 📜 라이선스 & 크레딧
 
 - 콘텐츠: 새문안교회 중국어 성경반 학습 자료
+- 어휘 팝업의 [다의어 데이터](app/src/data/word-senses.json)는 ChinTalk(mykim711231)의 뜻풀이에 발음 구분과 새 뜻을 보강한 자료이며 CC BY-SA 4.0을 따릅니다. [ChinTalk 원본](https://github.com/mykim711231/ChinTalk/blob/dbf92753d622c4842cef4984d66130949c226bc4/Doc/Dictionary/senses.json) · [라이선스](https://creativecommons.org/licenses/by-sa/4.0/)
 - 코드: 내부용 / 비공개 (재사용 문의는 메인테이너에게)
 - TTS 음성: Microsoft Edge Neural (zh-CN-XiaoxiaoNeural) — 빌드 시 오프라인 합성

@@ -36,6 +36,11 @@ export default function About(): JSX.Element {
           <strong>새문안교회 중국어 성경반(중급)</strong>에 있습니다.
           본 콘텐츠는 성경반 회원들의 학습 목적을 위해 제공되며, 무단 복제 및 상업적 이용을 금합니다.
         </p>
+        <p className="mt-2 text-sm text-fg/90 leading-relaxed">
+          어휘 팝업의 다의어 뜻풀이는 ChinTalk의 뜻풀이를 바탕으로 발음과 뜻을 보강했으며 CC BY-SA 4.0을 따릅니다.{' '}
+          <a className="text-primary underline" href="https://github.com/mykim711231/ChinTalk/blob/dbf92753d622c4842cef4984d66130949c226bc4/Doc/Dictionary/senses.json">ChinTalk 원본</a>{' · '}
+          <a className="text-primary underline" href="https://creativecommons.org/licenses/by-sa/4.0/">라이선스</a>
+        </p>
       </section>
 
       <section>

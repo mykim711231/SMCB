@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Check, ChevronLeft, ChevronRight, Star, StarOff } from 'lucide-react';
 import type { Lesson } from '@/types/lesson';
 import { loadLesson, META } from '@/data/loaders';
@@ -7,6 +7,7 @@ import { useProgress } from '@/stores/progress';
 import { useFavorites, favKey } from '@/stores/favorites';
 import { useSettings } from '@/stores/settings';
 import VerseRow from '@/components/VerseRow';
+import LessonWordLookup from '@/components/LessonWordLookup';
 import SectionHeader from '@/components/SectionHeader';
 import TTSButton from '@/components/TTSButton';
 import { cn } from '@/lib/cn';
@@ -14,6 +15,8 @@ import { cn } from '@/lib/cn';
 
 export default function LessonPage(): JSX.Element {
   const { id } = useParams();
+  const location = useLocation();
+  const vocabId = new URLSearchParams(location.search).get('vocab');
   const navigate = useNavigate();
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -49,6 +52,13 @@ export default function LessonPage(): JSX.Element {
     };
   }, [id, visit]);
 
+  useEffect(() => {
+    if (!vocabId || lesson?.id !== id || !lesson?.vocab.some((v) => v.id === vocabId)) return;
+    const entry = document.getElementById(vocabId);
+    entry?.scrollIntoView();
+    entry?.focus({ preventScroll: true });
+  }, [id, lesson, location.key, vocabId]);
+
   if (!id) return <div className="text-muted">경로 오류</div>;
   if (error) {
     return (
@@ -66,7 +76,7 @@ export default function LessonPage(): JSX.Element {
   const prev = idx > 0 ? META[idx - 1] : null;
   const next = idx < META.length - 1 ? META[idx + 1] : null;
 
-  return (
+  const content = (
     <article className="space-y-6">
       <header className="space-y-2">
         <p className="text-xs text-muted uppercase tracking-wider">
@@ -195,7 +205,7 @@ export default function LessonPage(): JSX.Element {
               const k = favKey(lesson.id, 'vocab', v.id);
               const starred = favHas(k);
               return (
-                <li key={v.id} className="py-3">
+                <li key={v.id} id={v.id} tabIndex={-1} className="py-3 scroll-mt-28">
                   <div className="flex items-start gap-3">
                     <TTSButton text={v.word} size="sm" />
                     <div className="flex-1 min-w-0">
@@ -475,6 +485,7 @@ export default function LessonPage(): JSX.Element {
       </nav>
     </article>
   );
+  return <LessonWordLookup key={lesson.id} lesson={lesson}>{content}</LessonWordLookup>;
 }
 
 function ToggleChip(props: { on: boolean; onClick: () => void; label: string }): JSX.Element {

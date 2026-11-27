@@ -1,11 +1,14 @@
 import type { Verse } from '@/types/lesson';
 import TTSButton from './TTSButton';
 import HanziRuby from './HanziRuby';
+import LookupWordButton from './LookupWordButton';
+import { useLessonWordLookup } from './LessonWordLookup';
 import { useSettings } from '@/stores/settings';
 import { cn } from '@/lib/cn';
 import { alignRuby } from '@/lib/pinyinRuby';
 import { markChunksText, markChunksTokens } from '@/lib/chunkMarks';
 import { useChunkData } from '@/lib/useChunkData';
+import { groupLookupTokens, splitLookupWords } from '@/lib/wordLookup';
 
 type Props = {
   verse: Verse;
@@ -26,13 +29,19 @@ type Props = {
  */
 export default function VerseRow({ verse, tts = true, className, prefix }: Props): JSX.Element {
   const { showHanzi, showPinyin, showKorean, rubyPinyin, chunkLevel } = useSettings();
+  const wordLookup = useLessonWordLookup();
   useChunkData(chunkLevel);
-  const aligned =
-    showHanzi && showPinyin && rubyPinyin ? alignRuby(verse.zh, verse.pinyin) : null;
-  const tokens = aligned ? markChunksTokens(aligned, chunkLevel) : aligned;
-  const marked = markChunksText(verse.zh, verse.pinyin, chunkLevel);
-  const pinyinText = marked.pinyin;
-  const zhText = marked.zh;
+  const useRuby = showHanzi && showPinyin && rubyPinyin;
+  const aligned = showHanzi && (useRuby || wordLookup) ? alignRuby(verse.zh, verse.pinyin) : null;
+  const tokens = useRuby && aligned ? markChunksTokens(aligned, chunkLevel) : null;
+  const marked = tokens ? null : markChunksText(verse.zh, verse.pinyin, chunkLevel);
+  const lookup = showHanzi && wordLookup ? {
+    words: splitLookupWords(verse.zh, wordLookup.terms, aligned),
+    onSelect: wordLookup.selectWord,
+  } : undefined;
+  const plainGroups = marked && lookup
+    ? groupLookupTokens(Array.from(marked.zh, (ch) => ({ ch, py: '' })), lookup.words)
+    : null;
 
   return (
     <div className={cn('flex gap-3 items-start py-2', className)}>
@@ -43,18 +52,24 @@ export default function VerseRow({ verse, tts = true, className, prefix }: Props
       )}
       <div className="flex-1 min-w-0">
         {tokens ? (
-          <HanziRuby tokens={tokens} prefix={prefix} />
+          <HanziRuby tokens={tokens} prefix={prefix} lookup={lookup} />
         ) : (
           <>
             {showPinyin && (
               <p className="text-pinyin font-pinyin text-sm leading-snug select-text">
-                {pinyinText}
+                {marked?.pinyin}
               </p>
             )}
             {showHanzi && (
               <p className="text-fg text-xl sm:text-2xl leading-snug font-medium select-text">
                 {prefix ? <span className="text-muted mr-1">{prefix}</span> : null}
-                {zhText}
+                {plainGroups && lookup ? plainGroups.map(({ word, tokens: group }, i) => (
+                  word ? (
+                    <LookupWordButton key={i} word={word} onSelect={lookup.onSelect} className="inline-block whitespace-nowrap">
+                      {group.map(({ ch }) => ch).join('')}
+                    </LookupWordButton>
+                  ) : group[0].ch
+                )) : marked?.zh}
               </p>
             )}
           </>
