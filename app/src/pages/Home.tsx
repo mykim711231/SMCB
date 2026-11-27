@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Search, HelpCircle, ArrowRight, AlertTriangle, Type, GraduationCap, Share2, Copy, Check, QrCode, ExternalLink } from 'lucide-react';
+import { BookOpen, Search, HelpCircle, ArrowRight, AlertTriangle, Type, GraduationCap, Share2, Copy, Check, QrCode, ExternalLink, CalendarDays } from 'lucide-react';
 import { META } from '@/data/loaders';
 import { useProgress, progressPercent } from '@/stores/progress';
 import InstallPrompt from '@/components/InstallPrompt';
@@ -392,6 +392,45 @@ export default function Home(): JSX.Element {
         <QuickCard to="/learn" icon={<GraduationCap size={20} aria-hidden />} title="학습" subtitle="단계 듣기·이어듣기·문장·플래시 등" />
         <QuickCard to="/hanzi" icon={<Type size={20} aria-hidden />} title="한자 인덱스" subtitle="글자별 단어" />
         <QuickCard to="/help" icon={<HelpCircle size={20} aria-hidden />} title="도움말" subtitle="음성·설치·FAQ" />
+      </section>
+
+      <section className="rounded-2xl border border-divider bg-surface p-3 sm:p-5">
+        <h2 id="weekly-chinese-meetings" className="mb-3 flex items-center gap-2.5 text-base font-bold text-fg">
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+            <CalendarDays size={18} aria-hidden />
+          </span>
+          매주 중국어 성경공부 모임
+        </h2>
+        <div className="overflow-hidden rounded-xl border border-divider">
+          <table aria-labelledby="weekly-chinese-meetings" className="w-full text-left text-sm text-fg">
+            <thead className="bg-primary-soft/60">
+              <tr>
+                <th scope="col" className="px-2 py-2.5 font-semibold sm:px-4">반</th>
+                <th scope="col" className="px-2 py-2.5 font-semibold sm:px-4">시간</th>
+                <th scope="col" className="px-2 py-2.5 font-semibold sm:px-4">장소</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-divider border-t border-divider">
+              {[
+                { level: '(초급)', start: '12:00', end: '13:00', room: '911호' },
+                { level: '(중급)', start: '13:00', end: '14:00', room: '911호' },
+                { level: '(고급)', start: '11:00', end: '12:00', room: 'B412호' },
+                { level: ' 어린이(초급,중급)', start: '11:00', end: '12:30', room: 'B311호' },
+              ].map(({ level, start, end, room }) => (
+                <tr key={level} className="even:bg-bg">
+                  <th scope="row" className="break-keep px-2 py-2.5 font-semibold sm:px-4">
+                    중국어 성경공부<span className="block text-xs font-medium text-muted sm:inline sm:text-sm">{level}</span>
+                  </th>
+                  <td className="px-2 py-2.5 tabular-nums sm:px-4">
+                    <time dateTime={start}>{start}</time><span aria-hidden>–</span><span className="sr-only">부터 </span><wbr />
+                    <time dateTime={end}>{end}</time><span className="sr-only">까지</span>
+                  </td>
+                  <td className="whitespace-nowrap px-2 py-2.5 font-medium sm:px-4">{room}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="rounded-2xl bg-surface border border-divider p-4 sm:p-5">
