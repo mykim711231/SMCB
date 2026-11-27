@@ -262,36 +262,6 @@ export default function LessonPage(): JSX.Element {
         </section>
       )}
 
-      {lesson.pronunciation.length > 0 && (
-        <section>
-          <SectionHeader title="发音点 발음 포인트" />
-          <div className="overflow-x-auto rounded-xl border border-divider">
-            <table className="w-full text-sm">
-              <thead className="bg-primary-soft/40 text-fg">
-                <tr>
-                  <th className="text-left px-3 py-2">한자</th>
-                  <th className="text-left px-3 py-2">병음</th>
-                  <th className="text-left px-3 py-2">뜻</th>
-                  <th className="text-left px-3 py-2">메모</th>
-                  <th aria-hidden />
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-divider">
-                {lesson.pronunciation.map((p, i) => (
-                  <tr key={i}>
-                    <td className="px-3 py-2 text-xl">{p.hanzi}</td>
-                    <td className="px-3 py-2 font-pinyin text-pinyin">{p.pinyin}</td>
-                    <td className="px-3 py-2">{p.ko}</td>
-                    <td className="px-3 py-2 text-muted">{p.note}</td>
-                    <td className="px-3 py-2"><TTSButton text={p.hanzi} size="sm" /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
-
       {lesson.grammar.length > 0 && (
         <section>
           <SectionHeader title="语法点 어법 포인트" />
