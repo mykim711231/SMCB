@@ -11,6 +11,8 @@ const LookupContext = createContext<{
   selectWord: (word: LookupWord) => void;
 } | null>(null);
 
+const disclosureClassName = 'min-h-10 cursor-pointer select-none rounded py-2.5 text-sm font-semibold text-primary';
+
 export function useLessonWordLookup(): React.ContextType<typeof LookupContext> {
   return useContext(LookupContext);
 }
@@ -59,6 +61,10 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
   const { exact, related } = findVocabulary(word.zh, lessons ?? [], lesson);
   const senses = findWordSenses(word, exact);
   const pinyin = word.pinyin || senses[0]?.pinyin || '';
+  const activeReading = pinyinKey(pinyin);
+  const visibleSenseCount = senses.length >= 4 ? 2 : senses.length;
+  const extraSenses = senses.slice(visibleSenseCount);
+  const extraRelated = related.slice(3);
 
   function close(): void {
     dialogRef.current?.close();
@@ -77,10 +83,30 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
     );
   }
 
-  function renderRelated(): JSX.Element {
+  function renderSenses(items: typeof senses, start = 1): JSX.Element {
+    return (
+      <ol
+        start={start}
+        aria-label={start === 1 ? '뜻' : '다른 뜻'}
+        className={senses.length > 1 ? 'list-decimal space-y-2 pl-5 marker:text-muted' : 'list-none'}
+      >
+        {items.map((sense) => (
+          <li key={sense.source?.vocab.id ?? `${sense.pinyin}:${sense.meaning}`} className="text-sm">
+            {sense.pinyin && pinyinKey(sense.pinyin) !== activeReading && (
+              <span lang="zh-Latn-pinyin" className="mr-2 font-pinyin text-pinyin">{sense.pinyin}</span>
+            )}
+            {sense.meaning}
+            {sense.source && <div>{sourceLink(sense.source.vocab.id, sense.source.lesson)}</div>}
+          </li>
+        ))}
+      </ol>
+    );
+  }
+
+  function renderRelated(items: typeof related): JSX.Element {
     return (
       <ul className="space-y-2">
-        {related.map(({ vocab, lesson: source }) => (
+        {items.map(({ vocab, lesson: source }) => (
           <li key={vocab.id} className="rounded-xl border border-divider bg-surface p-3">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <TTSButton text={vocab.word} label={`${vocab.word} 발음 듣기`} size="sm" />
@@ -123,23 +149,31 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
         <div className="space-y-3 px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
           {senses.length > 0 && (
             <div className="rounded-xl border border-divider bg-surface px-3 py-2.5">
-              <ol aria-label="뜻" className={senses.length > 1 ? 'list-decimal space-y-2 pl-5 marker:text-muted' : 'list-none'}>
-                {senses.map((sense) => (
-                  <li key={sense.source?.vocab.id ?? `${sense.pinyin}:${sense.meaning}`} className="text-sm">
-                    {sense.pinyin && pinyinKey(sense.pinyin) !== pinyinKey(pinyin) && (
-                      <span lang="zh-Latn-pinyin" className="mr-2 font-pinyin text-pinyin">{sense.pinyin}</span>
-                    )}
-                    {sense.meaning}
-                    {sense.source && <div>{sourceLink(sense.source.vocab.id, sense.source.lesson)}</div>}
-                  </li>
-                ))}
-              </ol>
+              {renderSenses(senses.slice(0, visibleSenseCount))}
+              {extraSenses.length > 0 && (
+                <details className="group mt-1">
+                  <summary className={disclosureClassName}>
+                    <span className="group-open:hidden">다른 뜻 {extraSenses.length}개</span>
+                    <span className="hidden group-open:inline">다른 뜻 접기</span>
+                  </summary>
+                  {renderSenses(extraSenses, visibleSenseCount + 1)}
+                </details>
+              )}
             </div>
           )}
           {related.length > 0 && (
             <section className="space-y-2">
               <h3 className="text-sm font-semibold text-muted">관련 어휘</h3>
-              {renderRelated()}
+              {renderRelated(related.slice(0, 3))}
+              {extraRelated.length > 0 && (
+                <details className="group">
+                  <summary className={disclosureClassName}>
+                    <span className="group-open:hidden">관련 어휘 {extraRelated.length}개 더 보기</span>
+                    <span className="hidden group-open:inline">추가 관련 어휘 접기</span>
+                  </summary>
+                  {renderRelated(extraRelated)}
+                </details>
+              )}
             </section>
           )}
           {lessons === null && !loadFailed && <p role="status" className="text-sm text-muted">어휘 찾는 중…</p>}
