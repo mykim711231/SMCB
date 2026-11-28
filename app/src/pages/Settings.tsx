@@ -42,8 +42,8 @@ export default function Settings(): JSX.Element {
     if (!isSupported()) return;
     const update = () => {
       const all = getVoices();
-      setVoices(cleanVoices(all, 'zh'));
-      setKoVoices(cleanVoices(all, 'ko'));
+      setVoices(cleanVoices(all, 'zh-CN'));
+      setKoVoices(cleanVoices(all, 'ko-KR'));
     };
     update();
     window.speechSynthesis.addEventListener('voiceschanged', update);
@@ -527,7 +527,7 @@ export default function Settings(): JSX.Element {
               onChange={(event) => { s.setKoVoiceUri(event.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
               <option value="">자동</option>
-              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.localService !== false ? '기기' : '온라인'}</option>)}
+              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.lang} · {voice.localService !== false ? '기기' : '온라인'}</option>)}
             </select>
           </Row>
           <Row label="음성 미리 듣기">

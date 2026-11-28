@@ -133,7 +133,7 @@ export function getVoices(): SpeechSynthesisVoice[] {
 
 export function pickMandarinVoice(preferredURI?: string): SpeechSynthesisVoice | null {
   if (!isSupported()) return null;
-  const voices = cleanVoices(getVoices(), 'zh').filter((v) => typeof navigator === 'undefined' || navigator.onLine || v.localService !== false);
+  const voices = cleanVoices(getVoices(), 'zh-CN').filter((v) => typeof navigator === 'undefined' || navigator.onLine || v.localService !== false);
   if (voices.length === 0) return null;
   if (preferredURI) {
     const found = voices.find((v) => v.voiceURI === preferredURI);
@@ -464,8 +464,7 @@ export type KoreanSpeakOptions = {
 export function speakKo(text: string, opts: KoreanSpeakOptions = {}): Promise<void> {
   if (!text || !isSupported()) return Promise.resolve();
   const epoch = ++koEpoch;
-  const voices = getVoices().filter((v) =>
-    v.lang.toLowerCase().startsWith('ko') && (navigator.onLine || v.localService !== false));
+  const voices = cleanVoices(getVoices(), 'ko-KR').filter((v) => navigator.onLine || v.localService !== false);
   const selected = opts.voiceURI
     ? voices.find((v) => v.voiceURI === opts.voiceURI) ?? null
     : null;
