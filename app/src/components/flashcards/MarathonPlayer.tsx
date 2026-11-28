@@ -7,6 +7,7 @@
  * 이용:
  *   Learn 페이지의 '마라톤' 탭(Marathon.tsx)에서 사용한다.
  */
+import { onPlaybackExit } from '@/lib/playbackLifecycle';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pause, Play, SkipBack, SkipForward, Square, Minus, Plus } from 'lucide-react';
 import { speak, speakKo, stop as ttsStop, unlock, isSupported as ttsSupported } from '@/lib/tts';
@@ -22,6 +23,7 @@ import { useChunkData } from '@/lib/useChunkData';
 import {
   startSession as startMediaSession,
   endSession as endMediaSession,
+  isSessionActive as backgroundPlaybackActive,
   setMetadata as setMediaMetadata,
   setPlaybackState as setMediaPlaybackState,
 } from '@/lib/mediaSession';
@@ -55,6 +57,7 @@ export default function MarathonPlayer({
   // 'device' 모드는 단말 TTS 전용 — iOS 화면 잠금 시 표준적으로 정지되므로
   // 무음 loop를 흘려도 실익이 없다 (배터리·세션 점유만 발생).
   const userMode = useSettings((s) => s.userMode);
+  const [allowBackground, setAllowBackground] = useState(false);
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [pauseBetweenMs, setPauseBetweenMs] = useState(1200);
@@ -62,6 +65,7 @@ export default function MarathonPlayer({
   const [repeatCurrent, setRepeatCurrent] = useState(0); // display-only
   const timerRef = useRef<number | null>(null);
   const playingRef = useRef(playing);
+  const generation = useRef(0);
   const idxRef = useRef(idx);
   const cardsRef = useRef(cards);
   const repeatRef = useRef(0); // 0-indexed, current repeat (scheduler-side)
@@ -100,6 +104,7 @@ export default function MarathonPlayer({
 
   const playCurrent = useCallback(() => {
     if (!playingRef.current) return;
+    const run = ++generation.current;
     const list = cardsRef.current;
     const i = idxRef.current;
     if (i >= list.length) {
@@ -111,17 +116,17 @@ export default function MarathonPlayer({
     if (!text) {
       setIdx((v) => v + 1);
       timerRef.current = window.setTimeout(() => {
-        if (playingRef.current) playCurrent();
+        if (playingRef.current && run === generation.current) playCurrent();
       }, 50);
       return;
     }
     const finish = () => {
-      if (!playingRef.current) return;
+      if (!playingRef.current || run !== generation.current) return;
       clearTimer();
       advanceOrRepeat();
     };
     const afterChinese = () => {
-      if (!playingRef.current) return;
+      if (!playingRef.current || run !== generation.current) return;
       if (koVoice && koText) void speakKo(koText, { rate: koRate, voiceURI: koVoiceUri }).then(finish);
       else finish();
     };
@@ -130,7 +135,7 @@ export default function MarathonPlayer({
       voiceURI: ttsVoiceURI ?? undefined,
       onEnd: afterChinese,
       onError: () => {
-        if (!playingRef.current) return;
+        if (!playingRef.current || run !== generation.current) return;
         clearTimer();
         timerRef.current = window.setTimeout(() => setIdx((v) => v + 1), 300);
       },
@@ -193,16 +198,27 @@ export default function MarathonPlayer({
   }, [clearTimer]);
 
   const playAction = useCallback((): void => {
+    if (document.hidden && !backgroundPlaybackActive()) return;
     if (idxRef.current >= cardsRef.current.length) return;
+    playingRef.current = true;
     setPlaying(true);
     setMediaPlaybackState('playing');
   }, []);
 
   const pauseAction = useCallback((): void => {
+    generation.current++;
+    playingRef.current = false;
     ttsStop();
     setPlaying(false);
+    clearTimer();
     setMediaPlaybackState('paused');
-  }, []);
+  }, [clearTimer]);
+
+  useEffect(() => onPlaybackExit((event) => {
+    if (event.type === 'visibilitychange' && backgroundPlaybackActive()) return;
+    pauseAction();
+    endMediaSession();
+  }), [pauseAction]);
 
   const togglePlay = (): void => {
     if (!ttsSupported()) return;
@@ -213,7 +229,7 @@ export default function MarathonPlayer({
     }
     // 사용자 제스처 컨텍스트 — 무음 keep-alive의 자동재생 정책을 통과시킨다.
     // 단말 TTS 전용 모드(device)에서는 잠금 시 어차피 정지되므로 세션 자체를 켜지 않는다.
-    if (userMode === 'recorded') {
+    if (userMode === 'recorded' && allowBackground) {
       startMediaSession({
         play: playAction,
         pause: pauseAction,
@@ -225,9 +241,7 @@ export default function MarathonPlayer({
   };
 
   const exit = (): void => {
-    setPlaying(false);
-    ttsStop();
-    clearTimer();
+    pauseAction();
     endMediaSession();
     onExit();
   };
@@ -251,6 +265,17 @@ export default function MarathonPlayer({
           <Square size={12} aria-hidden /> 종료
         </button>
       </div>
+
+      {userMode === 'recorded' && <label className="flex items-center gap-2 text-sm text-fg">
+        <input type="checkbox" checked={allowBackground} onChange={(event) => {
+          const enabled = event.currentTarget.checked;
+          setAllowBackground(enabled);
+          if (enabled && playingRef.current) {
+            startMediaSession({ play: playAction, pause: pauseAction, previoustrack: prev, nexttrack: next });
+          } else if (!enabled) endMediaSession();
+        }} />
+        잠금화면에서 이어 듣기
+      </label>}
 
       <div className="w-full h-1 rounded-full bg-divider/50 overflow-hidden">
         <div className="h-full bg-primary transition-[width]" style={{ width: `${progress}%` }} />

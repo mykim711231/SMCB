@@ -18,6 +18,7 @@
  *  - 빈 매니페스트({})로도 호환 동작: 호출은 즉시 Web Speech 경로로 빠짐.
  *  - 매니페스트 콘텐츠는 빌드/배포 외부에서 채운다 (Piper/Edge TTS/Azure 등).
  */
+import { isSessionActive as backgroundPlaybackActive } from './mediaSession';
 import ttsManifest from '@/data/zh-tts-manifest.json';
 import { cleanVoices } from './voiceList';
 
@@ -748,7 +749,7 @@ export function getCachedVoice(): SpeechSynthesisVoice | null {
 
 if (typeof document !== 'undefined') {
   const stopOnHide = () => {
-    if (document.visibilityState === 'hidden') stop();
+    if (document.hidden && !backgroundPlaybackActive()) stop();
   };
   document.addEventListener('visibilitychange', stopOnHide);
   window.addEventListener('pagehide', stop);

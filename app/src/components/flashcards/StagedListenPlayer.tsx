@@ -6,6 +6,7 @@
  *   - '다시 듣기' 표시한 문장은 목록이 끝난 뒤 뒤쪽 단계만 한 번 더 재생한다.
  *   - 나눠 듣기(split): 전체 목록을 앞 단계로 한 바퀴 → 뒤 단계로 다시 한 바퀴.
  */
+import { onPlaybackExit } from '@/lib/playbackLifecycle';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pause, Play, SkipBack, SkipForward, Square, RotateCcw } from 'lucide-react';
 import { speak, speakKo, stop as ttsStop, unlock, isSupported as ttsSupported } from '@/lib/tts';
@@ -24,6 +25,7 @@ import { cardTextsOf } from './MarathonPlayer';
 import {
   startSession as startMediaSession,
   endSession as endMediaSession,
+  isSessionActive as backgroundPlaybackActive,
   setMetadata as setMediaMetadata,
   setPlaybackState as setMediaPlaybackState,
 } from '@/lib/mediaSession';
@@ -50,6 +52,7 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
   const { rubyPinyin, chunkLevel, koVoice, koRate, koVoiceUri } = useSettings();
   useChunkData(chunkLevel);
   const userMode = useSettings((s) => s.userMode);
+  const [allowBackground, setAllowBackground] = useState(false);
 
   const initialQueue = useMemo(() => buildQueue(cards, split), [cards, split]);
   const [queue, setQueue] = useState<Step[]>(initialQueue);
@@ -65,6 +68,7 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
   const queueRef = useRef(queue);
   const posRef = useRef(pos);
   const playingRef = useRef(playing);
+  const generation = useRef(0);
   const markedRef = useRef(marked);
   const retryAddedRef = useRef(false);
   const timerRef = useRef<number | null>(null);
@@ -96,6 +100,7 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
 
   const runStep = useCallback(() => {
     if (!playingRef.current) return;
+    const run = ++generation.current;
     let q = queueRef.current;
     const p = posRef.current;
     if (p >= q.length) {
@@ -120,12 +125,12 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
     if (!text) { setPhase('audio'); advance(); return; }
     const playAudio = (): void => {
     readDoneRef.current = null;
-    if (!playingRef.current) return;
+    if (!playingRef.current || run !== generation.current) return;
     clearTimer();
     setPhase('audio');
     const t0 = Date.now();
     const afterChinese = () => {
-        if (!playingRef.current) return;
+        if (!playingRef.current || run !== generation.current) return;
         clearTimer();
         const spoken = Date.now() - t0;
         const wait = stage.wait === 'shadow' ? shadowWaitMs(text, spoken, stage.slow)
@@ -135,11 +140,11 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
         setWaitKey((k) => k + 1);
         setPhase(stage.wait === 'shadow' ? 'shadow' : stage.wait === 'recall' ? 'recall' : 'wait');
         timerRef.current = window.setTimeout(() => {
-          if (!playingRef.current) return;
+          if (!playingRef.current || run !== generation.current) return;
           if (stage.reveal) {
             setPhase('reveal');
             timerRef.current = window.setTimeout(() => {
-              if (playingRef.current) advance();
+              if (playingRef.current && run === generation.current) advance();
             }, REVEAL_MS);
           } else {
             advance();
@@ -150,13 +155,13 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
       rate: Math.max(0.5, ttsRate * (stage.slow ? SLOW_FACTOR : 1)),
       voiceURI: ttsVoiceURI ?? undefined,
       onEnd: () => {
-        if (!playingRef.current) return;
+        if (!playingRef.current || run !== generation.current) return;
         const koText = cardTextsOf(card).ko;
         if (koVoice && koText) void speakKo(koText, { rate: koRate, voiceURI: koVoiceUri }).then(afterChinese);
         else afterChinese();
       },
       onError: () => {
-        if (!playingRef.current) return;
+        if (!playingRef.current || run !== generation.current) return;
         clearTimer();
         advance();
       },
@@ -235,14 +240,18 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
   }, [jump]);
 
   const playAction = useCallback((): void => {
+    if (document.hidden && !backgroundPlaybackActive()) return;
     // 끝까지 들은 뒤 다시 재생하면 처음부터
     if (posRef.current >= queueRef.current.length) { posRef.current = 0; setPos(0); }
     setFinished(false);
+    playingRef.current = true;
     setPlaying(true);
     setMediaPlaybackState('playing');
   }, []);
 
   const pauseAction = useCallback((): void => {
+    generation.current++;
+    playingRef.current = false;
     ttsStop();
     clearTimer();
     setPlaying(false);
@@ -250,20 +259,24 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
     setMediaPlaybackState('paused');
   }, [clearTimer]);
 
+  useEffect(() => onPlaybackExit((event) => {
+    if (event.type === 'visibilitychange' && backgroundPlaybackActive()) return;
+    pauseAction();
+    endMediaSession();
+  }), [pauseAction]);
+
   const togglePlay = (): void => {
     if (!ttsSupported()) return;
     unlock();
     if (playingRef.current) { pauseAction(); return; }
-    if (userMode === 'recorded') {
+    if (userMode === 'recorded' && allowBackground) {
       startMediaSession({ play: playAction, pause: pauseAction, previoustrack: prev, nexttrack: next });
     }
     playAction();
   };
 
   const exit = (): void => {
-    setPlaying(false);
-    ttsStop();
-    clearTimer();
+    pauseAction();
     endMediaSession();
     onExit();
   };
@@ -307,6 +320,17 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
           <Square size={12} aria-hidden /> 종료
         </button>
       </div>
+
+      {userMode === 'recorded' && <label className="flex items-center gap-2 text-sm text-fg">
+        <input type="checkbox" checked={allowBackground} onChange={(event) => {
+          const enabled = event.currentTarget.checked;
+          setAllowBackground(enabled);
+          if (enabled && playingRef.current) {
+            startMediaSession({ play: playAction, pause: pauseAction, previoustrack: prev, nexttrack: next });
+          } else if (!enabled) endMediaSession();
+        }} />
+        잠금화면에서 이어 듣기
+      </label>}
 
       <div className="w-full h-1 rounded-full bg-divider/50 overflow-hidden">
         <div className="h-full bg-primary transition-[width]" style={{ width: `${progress}%` }} />
