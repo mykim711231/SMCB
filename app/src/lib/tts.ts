@@ -19,6 +19,7 @@
  *  - 매니페스트 콘텐츠는 빌드/배포 외부에서 채운다 (Piper/Edge TTS/Azure 등).
  */
 import ttsManifest from '@/data/zh-tts-manifest.json';
+import { cleanVoices } from './voiceList';
 
 export type TTSStatus = 'idle' | 'speaking' | 'paused' | 'unsupported';
 
@@ -132,7 +133,7 @@ export function getVoices(): SpeechSynthesisVoice[] {
 
 export function pickMandarinVoice(preferredURI?: string): SpeechSynthesisVoice | null {
   if (!isSupported()) return null;
-  const voices = getVoices().filter((v) => typeof navigator === 'undefined' || navigator.onLine || v.localService);
+  const voices = cleanVoices(getVoices(), 'zh').filter((v) => typeof navigator === 'undefined' || navigator.onLine || v.localService !== false);
   if (voices.length === 0) return null;
   if (preferredURI) {
     const found = voices.find((v) => v.voiceURI === preferredURI);
@@ -464,7 +465,7 @@ export function speakKo(text: string, opts: KoreanSpeakOptions = {}): Promise<vo
   if (!text || !isSupported()) return Promise.resolve();
   const epoch = ++koEpoch;
   const voices = getVoices().filter((v) =>
-    v.lang.toLowerCase().startsWith('ko') && (navigator.onLine || v.localService));
+    v.lang.toLowerCase().startsWith('ko') && (navigator.onLine || v.localService !== false));
   const selected = opts.voiceURI
     ? voices.find((v) => v.voiceURI === opts.voiceURI) ?? null
     : null;

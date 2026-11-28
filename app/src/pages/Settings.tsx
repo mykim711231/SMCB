@@ -10,6 +10,7 @@ import { getStorageInfo, clearAllCaches, clearContentCaches, clearTTSAudioCache,
 import { dbClearAll, dbExportAll, dbImportAll, type DbBackup } from '@/lib/db';
 import { getVoices, speak, speakKo, isSupported, isIOS, isStandalonePWA } from '@/lib/tts';
 import { bulkDownloadAll, getManifestSize } from '@/lib/ttsBulkDownload';
+import { cleanVoices } from '@/lib/voiceList';
 import { cn } from '@/lib/cn';
 import SectionHeader from '@/components/SectionHeader';
 
@@ -41,8 +42,8 @@ export default function Settings(): JSX.Element {
     if (!isSupported()) return;
     const update = () => {
       const all = getVoices();
-      setVoices(all.filter((v) => v.lang.toLowerCase().startsWith('zh')));
-      setKoVoices(all.filter((v) => v.lang.toLowerCase().startsWith('ko')));
+      setVoices(cleanVoices(all, 'zh'));
+      setKoVoices(cleanVoices(all, 'ko'));
     };
     update();
     window.speechSynthesis.addEventListener('voiceschanged', update);
@@ -455,7 +456,7 @@ export default function Settings(): JSX.Element {
                 <option value="">자동</option>
                 {voices.map((v) => (
                   <option key={v.voiceURI} value={v.voiceURI}>
-                    {v.name} ({v.lang}) · {v.localService ? '기기' : '온라인'}
+                    {v.name} ({v.lang}) · {v.localService !== false ? '기기' : '온라인'}
                   </option>
                 ))}
               </select>
@@ -521,12 +522,12 @@ export default function Settings(): JSX.Element {
             <input type="range" min={0.6} max={1.4} step={0.05} value={s.koRate} className="w-40" aria-label="한국어 속도"
               onChange={(event) => s.setKoRate(Number(event.target.value))} />
           </Row>
-          <Row label="한국어 음성" stack description={koVoices.length ? 'Google 한국어·온라인 음성도 선택할 수 있어요. 온라인 음성은 인터넷 연결이 필요해요.' : '한국어 음성이 보이지 않으면 스마트폰의 음성 설정에서 한국어 음성팩을 설치해 주세요.'}>
+          <Row label="한국어 음성" stack description={koVoices.length ? `Google 한국어·온라인 음성도 선택할 수 있어요. 온라인 음성은 인터넷 연결이 필요해요.${isIOS() ? ' iPhone/Safari에서는 Google 온라인 음성이 제공되지 않아요.' : ''}` : '한국어 음성이 보이지 않으면 스마트폰의 음성 설정에서 한국어 음성팩을 설치해 주세요.'}>
             <select aria-label="한국어 음성 선택" value={s.koVoiceUri ?? ''}
               onChange={(event) => { s.setKoVoiceUri(event.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
               <option value="">자동</option>
-              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.localService ? '기기' : '온라인'}</option>)}
+              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.localService !== false ? '기기' : '온라인'}</option>)}
             </select>
           </Row>
           <Row label="음성 미리 듣기">
