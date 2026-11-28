@@ -615,19 +615,9 @@ function SettingsOverviewGuide(): JSX.Element {
       body: (
         <ul className="list-disc pl-5 space-y-2 text-fg/90">
           <li>
-            <b>테마</b> — 화면 바탕색을 고릅니다.
-            <ul className="list-[circle] pl-5 mt-1 text-xs text-muted space-y-0.5">
-              <li><b>라이트</b> · 하얀 종이처럼 환한 화면 (낮에 보기 좋아요)</li>
-              <li><b>다크</b> · 검은 바탕에 흰 글씨 (밤에 눈이 덜 부셔요)</li>
-              <li><b>세피아</b> · 누런 종이색 바탕 (눈부심이 적어 오래 읽기 좋아요)</li>
-              <li><b>웜다크</b> · 포근한 갈색빛 어두운 화면 (밤에 눈이 편안해요)</li>
-              <li><b>시스템</b> · 휴대폰 설정에 맞춰 자동으로 바뀝니다</li>
-            </ul>
-          </li>
-          <li>
             <b>청색광 차단</b> — <i>끄기 / 약하게 / 보통 / 강하게</i> 4단계로 화면 전체에 따뜻한 색을 덧입혀 파란빛을 줄입니다.
             <div className="text-xs text-muted mt-0.5">
-              단계가 높을수록 더 따뜻해지고 눈부심이 줄어요. 밤이나 오래 볼 때 눈이 덜 피로해요. 모든 테마에 함께 적용됩니다.
+              단계가 높을수록 더 따뜻해지고 눈부심이 줄어요. 밤이나 오래 볼 때 눈이 덜 피로해요.
             </div>
           </li>
           <li>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, RefreshCw, AlertTriangle, Info, ChevronRight, Download, Loader2, CheckCircle2, Upload, Save, Volume2 } from 'lucide-react';
-import { useSettings, type Theme, type FontSize, type FlashcardGrades, type FlashcardDirection, type BlueLightLevel } from '@/stores/settings';
+import { useSettings, type FontSize, type FlashcardGrades, type FlashcardDirection, type BlueLightLevel } from '@/stores/settings';
 import type { SRSAlgorithm } from '@/stores/srs';
 import { useProgress } from '@/stores/progress';
 import { useFavorites } from '@/stores/favorites';
@@ -111,32 +111,6 @@ export default function Settings(): JSX.Element {
       <section>
         <SectionHeader title="화면" />
         <div className="rounded-2xl border border-divider bg-surface divide-y divide-divider">
-          <Row
-            label="테마"
-            description="라이트는 흰 배경, 다크는 검은 배경, 세피아는 따뜻한 종이색, 웜다크는 포근한 어두운색, 시스템은 단말기 설정을 따라요."
-            stack
-          >
-            <Segmented
-              value={s.theme}
-              options={[
-                { v: 'light', l: '라이트' },
-                { v: 'dark', l: '다크' },
-                { v: 'sepia', l: '세피아' },
-                { v: 'warmdark', l: '웜다크' },
-                { v: 'system', l: '시스템' },
-              ]}
-              onChange={(v) => {
-                s.setTheme(v as Theme);
-                showToast(
-                  v === 'light' ? '밝은 흰 배경으로 바꿨어요.'
-                  : v === 'dark' ? '어두운 검은 배경으로 바꿨어요.'
-                  : v === 'sepia' ? '따뜻한 종이색 배경으로 바꿨어요.'
-                  : v === 'warmdark' ? '포근한 어두운 배경으로 바꿨어요.'
-                  : '단말기 설정에 따라 밝기가 자동으로 바뀌어요.',
-                );
-              }}
-            />
-          </Row>
           <Row label="글자 크기" description="본문 전체의 글자 크기예요." stack>
             <Segmented
               value={s.fontSize}
