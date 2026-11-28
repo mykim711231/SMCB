@@ -139,7 +139,7 @@ const DB_KEY = 'settings:v2';
 const DB_KEY_LEGACY = 'settings:v1';
 
 const DEFAULTS = {
-  theme: 'system' as Theme,
+  theme: 'light' as Theme,
   fontSize: 'md' as FontSize,
   showHanzi: true,
   showPinyin: true,
