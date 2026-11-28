@@ -10,7 +10,7 @@ import { getStorageInfo, clearAllCaches, clearContentCaches, clearTTSAudioCache,
 import { dbClearAll, dbExportAll, dbImportAll, type DbBackup } from '@/lib/db';
 import { getVoices, speak, speakKo, isSupported, isIOS, isStandalonePWA } from '@/lib/tts';
 import { bulkDownloadAll, getManifestSize } from '@/lib/ttsBulkDownload';
-import { cleanVoices } from '@/lib/voiceList';
+import { cleanVoices, watchVoices } from '@/lib/voiceList';
 import { cn } from '@/lib/cn';
 import SectionHeader from '@/components/SectionHeader';
 
@@ -45,10 +45,9 @@ export default function Settings(): JSX.Element {
       setVoices(cleanVoices(all, 'zh-CN'));
       setKoVoices(cleanVoices(all, 'ko-KR'));
     };
-    update();
-    window.speechSynthesis.addEventListener('voiceschanged', update);
+    const stopVoices = watchVoices(update);
     refreshStorage();
-    return () => window.speechSynthesis.removeEventListener('voiceschanged', update);
+    return () => stopVoices();
   }, []);
 
   const refreshStorage = (): void => {
@@ -456,7 +455,7 @@ export default function Settings(): JSX.Element {
                 <option value="">자동</option>
                 {voices.map((v) => (
                   <option key={v.voiceURI} value={v.voiceURI}>
-                    {v.name} ({v.lang}) · {v.localService !== false ? '기기' : '온라인'}
+                    {v.name} ({v.lang}){v.localService === false ? ' · 온라인' : ''}
                   </option>
                 ))}
               </select>
@@ -527,7 +526,7 @@ export default function Settings(): JSX.Element {
               onChange={(event) => { s.setKoVoiceUri(event.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
               <option value="">자동</option>
-              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.lang} · {voice.localService !== false ? '기기' : '온라인'}</option>)}
+              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.lang}{voice.localService === false ? ' · 온라인' : ''}</option>)}
             </select>
           </Row>
           <Row label="음성 미리 듣기">

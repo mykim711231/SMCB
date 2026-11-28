@@ -12,3 +12,6 @@ export function isInAppBrowser(): InAppInfo {
   if (/Instagram/i.test(ua)) return { kind: 'instagram', label: 'Instagram' };
   return { kind: null, label: null };
 }
+
+export const isAndroid = () => typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
+export const isSamsungBrowser = () => typeof navigator !== 'undefined' && /SamsungBrowser/i.test(navigator.userAgent);
