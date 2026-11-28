@@ -11,7 +11,9 @@ import { dbClearAll, dbExportAll, dbImportAll, type DbBackup } from '@/lib/db';
 import { getVoices, speak, speakKo, isSupported, isIOS, isStandalonePWA } from '@/lib/tts';
 import { bulkDownloadAll, getManifestSize } from '@/lib/ttsBulkDownload';
 import { cleanVoices, watchVoices } from '@/lib/voiceList';
+import { openInChromeUrl } from '@/lib/inapp';
 import { cn } from '@/lib/cn';
+import VoiceHelp from '@/components/VoiceHelp';
 import SectionHeader from '@/components/SectionHeader';
 
 export default function Settings(): JSX.Element {
@@ -511,6 +513,8 @@ export default function Settings(): JSX.Element {
         )}
       </section>
 
+      <VoiceHelp />
+
       <section>
         <SectionHeader title="한국어 뜻 읽기" subtitle="중국어 문장을 읽은 뒤 한국어 뜻을 이어서 읽어요." />
         <div className="rounded-2xl border border-divider bg-surface divide-y divide-divider">
@@ -558,6 +562,11 @@ export default function Settings(): JSX.Element {
             <RefreshCw size={14} aria-hidden /> 업데이트 확인
           </button>
         </div>
+      </section>
+
+      <section>
+        <SectionHeader title="Chrome에서 다시 설치" subtitle="Samsung Internet에서 설치한 앱은 삭제 후 Chrome에서 다시 설치하세요." />
+        <a href={openInChromeUrl(`${window.location.origin}${import.meta.env.BASE_URL}#/`)} className="inline-flex rounded-full border border-primary px-3 py-2 text-sm font-semibold text-primary">Chrome에서 열고 다시 설치</a>
       </section>
 
       <section>

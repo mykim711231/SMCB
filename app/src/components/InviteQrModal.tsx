@@ -1,5 +1,6 @@
 import { QRCodeSVG } from 'qrcode.react';
 import { X, Camera } from 'lucide-react';
+import { openInChromeUrl } from '@/lib/inapp';
 
 /**
  * QR 코드 초청 모달.
@@ -91,6 +92,15 @@ export default function InviteQrModal({
           <p className="text-sm text-fg font-medium break-all mt-1 select-all">{url}</p>
         </div>
 
+        <a
+          href={openInChromeUrl(url)}
+          className="mt-4 block w-full rounded-full border border-primary text-primary text-sm font-semibold py-2.5 text-center"
+        >
+          Chrome에서 열기
+        </a>
+        <p className="mt-2 text-xs text-muted text-center">
+          QR 스캔은 기본 브라우저로 열립니다. Chrome에서 설치하려면 위 버튼을 사용하세요.
+        </p>
         <button
           type="button"
           onClick={onClose}
