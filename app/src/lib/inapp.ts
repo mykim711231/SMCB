@@ -23,7 +23,7 @@ export function openInChromeUrl(url: string): string {
     const parsed = new URL(url);
     if (parsed.protocol !== 'https:') return url;
     const target = `${parsed.host}${parsed.pathname}${parsed.search}`;
-    return `intent://${target}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end`;
+    return `intent://${target}#Intent;scheme=https;package=com.android.chrome;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`;
   } catch {
     return url;
   }
