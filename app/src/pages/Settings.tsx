@@ -566,7 +566,7 @@ export default function Settings(): JSX.Element {
 
       <section>
         <SectionHeader title="Chrome에서 다시 설치" subtitle="Samsung Internet에서 설치한 앱은 삭제 후 Chrome에서 다시 설치하세요." />
-        <a href={openInChromeUrl(`${window.location.origin}${import.meta.env.BASE_URL}#/`)} className="inline-flex rounded-full border border-primary px-3 py-2 text-sm font-semibold text-primary">Chrome에서 열고 다시 설치</a>
+        <a href={openInChromeUrl(`${window.location.origin}${import.meta.env.BASE_URL}`)} className="inline-flex rounded-full border border-primary px-3 py-2 text-sm font-semibold text-primary">Chrome에서 열고 다시 설치</a>
       </section>
 
       <section>

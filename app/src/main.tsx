@@ -11,10 +11,13 @@ import { useUpdateStore } from './stores/useUpdateStore';
 import { requestPersistentStorage } from './lib/storage';
 import './styles/tokens.css';
 import './styles/index.css';
+import { maybeOpenInChrome } from './lib/inapp';
 
 // vite define 에서 주입 — 빌드 해시. iOS 중복 waiting worker 감지에 사용.
 declare const __BUILD_HASH__: string;
 const BUILD_HASH: string = typeof __BUILD_HASH__ !== 'undefined' ? __BUILD_HASH__ : 'dev';
+
+maybeOpenInChrome();
 
 // Hydrate IndexedDB stores before first paint of routed content.
 void useSettings.getState().hydrate();
