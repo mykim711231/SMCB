@@ -6,7 +6,7 @@
  */
 import { create } from 'zustand';
 import { dbGet, dbSet } from '@/lib/db';
-import { stop as stopTTS, setVoiceModeProvider } from '@/lib/tts';
+import { stop as stopTTS, setVoiceModeProvider, setVoiceURIProvider } from '@/lib/tts';
 import type { SRSAlgorithm } from '@/stores/srs';
 import { normalizeChunkLevel as normalizeChunkLevelValue, type ChunkLevel } from '@/lib/chunkMarks';
 
@@ -65,6 +65,10 @@ export type SettingsState = {
   // TTS
   ttsRate: number;
   ttsVoiceURI: string | null;
+  /** 중국어 뒤에 한국어 뜻을 읽는다. */
+  koVoice: boolean;
+  koRate: number;
+  koVoiceUri: string | null;
   // 플래시카드
   fcAlgorithm: SRSAlgorithm;
   fcGrades: FlashcardGrades;
@@ -106,6 +110,9 @@ export type SettingsState = {
   setBlueLight: (level: BlueLightLevel) => void;
   setTTSRate: (n: number) => void;
   setTTSVoiceURI: (uri: string | null) => void;
+  setKoVoice: (v: boolean) => void;
+  setKoRate: (n: number) => void;
+  setKoVoiceUri: (uri: string | null) => void;
   setFcAlgorithm: (a: SRSAlgorithm) => void;
   setFcGrades: (g: FlashcardGrades) => void;
   setFcDirection: (d: FlashcardDirection) => void;
@@ -136,6 +143,9 @@ const DEFAULTS = {
   blueLight: 0 as BlueLightLevel,
   ttsRate: 0.95,
   ttsVoiceURI: null as string | null,
+  koVoice: false,
+  koRate: 1,
+  koVoiceUri: null as string | null,
   fcAlgorithm: 'leitner' as SRSAlgorithm,
   fcGrades: 2 as FlashcardGrades,
   fcDirection: 'zh2ko' as FlashcardDirection,
@@ -156,7 +166,7 @@ type Persisted = Omit<
   | 'hydrated'
   | 'setTheme' | 'setFontSize'
   | 'toggleHanzi' | 'togglePinyin' | 'toggleKorean' | 'toggleRubyPinyin' | 'setChunkLevel' | 'setBlueLight'
-  | 'setTTSRate' | 'setTTSVoiceURI'
+  | 'setTTSRate' | 'setTTSVoiceURI' | 'setKoVoice' | 'setKoRate' | 'setKoVoiceUri'
   | 'setFcAlgorithm' | 'setFcGrades' | 'setFcDirection' | 'setFcAutoplay'
   | 'setFcCardTypes'
   | 'setFcPronInPairs' | 'setFcAppendixVocab'
@@ -177,6 +187,9 @@ function pickPersisted(s: SettingsState): Persisted {
     blueLight: s.blueLight,
     ttsRate: s.ttsRate,
     ttsVoiceURI: s.ttsVoiceURI,
+    koVoice: s.koVoice,
+    koRate: s.koRate,
+    koVoiceUri: s.koVoiceUri,
     fcAlgorithm: s.fcAlgorithm,
     fcGrades: s.fcGrades,
     fcDirection: s.fcDirection,
@@ -304,6 +317,9 @@ export const useSettings = create<SettingsState>((set, get) => ({
   setBlueLight: (level) => { set({ blueLight: level }); void persist({ ...get(), blueLight: level }); applyBlueLight(level); },
   setTTSRate: (n) => { set({ ttsRate: n }); void persist({ ...get(), ttsRate: n }); },
   setTTSVoiceURI: (uri) => { set({ ttsVoiceURI: uri }); void persist({ ...get(), ttsVoiceURI: uri }); },
+  setKoVoice: (v) => { set({ koVoice: v }); void persist({ ...get(), koVoice: v }); },
+  setKoRate: (n) => { set({ koRate: n }); void persist({ ...get(), koRate: n }); },
+  setKoVoiceUri: (uri) => { set({ koVoiceUri: uri }); void persist({ ...get(), koVoiceUri: uri }); },
 
   setFcAlgorithm: (a) => { set({ fcAlgorithm: a }); void persist({ ...get(), fcAlgorithm: a }); },
   setFcGrades: (g) => { set({ fcGrades: g }); void persist({ ...get(), fcGrades: g }); },
@@ -416,6 +432,7 @@ setVoiceModeProvider(() => {
   const m = useSettings.getState().userMode;
   return m === 'device' || m === 'recorded' ? m : null;
 });
+setVoiceURIProvider(() => useSettings.getState().ttsVoiceURI);
 
 // React to system theme changes when `theme === 'system'`.
 if (typeof window !== 'undefined' && window.matchMedia) {

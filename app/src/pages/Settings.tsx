@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Trash2, RefreshCw, AlertTriangle, Info, ChevronRight, Download, Loader2, CheckCircle2, Upload, Save } from 'lucide-react';
+import { Trash2, RefreshCw, AlertTriangle, Info, ChevronRight, Download, Loader2, CheckCircle2, Upload, Save, Volume2 } from 'lucide-react';
 import { useSettings, type Theme, type FontSize, type FlashcardGrades, type FlashcardDirection, type BlueLightLevel } from '@/stores/settings';
 import type { SRSAlgorithm } from '@/stores/srs';
 import { useProgress } from '@/stores/progress';
@@ -8,7 +8,7 @@ import { useFavorites } from '@/stores/favorites';
 import { useSRS } from '@/stores/srs';
 import { getStorageInfo, clearAllCaches, clearContentCaches, clearTTSAudioCache, type StorageInfo } from '@/lib/storage';
 import { dbClearAll, dbExportAll, dbImportAll, type DbBackup } from '@/lib/db';
-import { awaitVoices, isSupported, isIOS, isStandalonePWA } from '@/lib/tts';
+import { getVoices, speak, speakKo, isSupported, isIOS, isStandalonePWA } from '@/lib/tts';
 import { bulkDownloadAll, getManifestSize } from '@/lib/ttsBulkDownload';
 import { cn } from '@/lib/cn';
 import SectionHeader from '@/components/SectionHeader';
@@ -16,6 +16,7 @@ import SectionHeader from '@/components/SectionHeader';
 export default function Settings(): JSX.Element {
   const s = useSettings();
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [koVoices, setKoVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [storage, setStorage] = useState<StorageInfo | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [backupMsg, setBackupMsg] = useState<{ text: string; error?: boolean } | null>(null);
@@ -37,12 +38,16 @@ export default function Settings(): JSX.Element {
   );
 
   useEffect(() => {
-    if (isSupported()) {
-      void awaitVoices().then((vs) => {
-        setVoices(vs.filter((v) => v.lang.toLowerCase().startsWith('zh')));
-      });
-    }
+    if (!isSupported()) return;
+    const update = () => {
+      const all = getVoices();
+      setVoices(all.filter((v) => v.lang.toLowerCase().startsWith('zh')));
+      setKoVoices(all.filter((v) => v.lang.toLowerCase().startsWith('ko')));
+    };
+    update();
+    window.speechSynthesis.addEventListener('voiceschanged', update);
     refreshStorage();
+    return () => window.speechSynthesis.removeEventListener('voiceschanged', update);
   }, []);
 
   const refreshStorage = (): void => {
@@ -275,7 +280,7 @@ export default function Settings(): JSX.Element {
       </section>
 
       <section>
-        <SectionHeader title="음성 (TTS)" subtitle="미리 녹음된 mp3로 재생합니다. 단말기 중국어 음성팩은 보조용이에요." />
+        <SectionHeader title="음성 (TTS)" subtitle="기기 음성 모드에서는 기기·Google 온라인 음성을 선택할 수 있어요. 녹음 음성은 mp3를 우선 재생해요." />
         <div className="rounded-2xl border border-divider bg-surface divide-y divide-divider">
           <Row label={`속도: ${s.ttsRate.toFixed(2)}×`}>
             <input
@@ -314,13 +319,22 @@ export default function Settings(): JSX.Element {
                 <option value="">자동</option>
                 {voices.map((v) => (
                   <option key={v.voiceURI} value={v.voiceURI}>
-                    {v.name} ({v.lang})
+                    {v.name} ({v.lang}) · {v.localService ? '기기' : '온라인'}
                   </option>
                 ))}
               </select>
             ) : (
               <span className="text-sm text-muted">중국어 음성 없음 / 미지원</span>
             )}
+          </Row>
+          <Row label="음성 미리 듣기" description="선택한 음성으로 짧은 중국어 문장을 읽어요. Google 온라인 음성은 인터넷 연결이 필요해요.">
+            <button
+              type="button"
+              className="inline-flex items-center gap-1.5 rounded-full border border-primary px-3 py-1.5 text-sm font-semibold text-primary"
+              onClick={() => speak('你好，欢迎学习中文。', { rate: s.ttsRate, voiceMode: 'device' })}
+            >
+              <Volume2 size={16} aria-hidden /> 미리 듣기
+            </button>
           </Row>
         </div>
         {voices.length === 0 && isSupported() && (
@@ -498,6 +512,55 @@ export default function Settings(): JSX.Element {
       </section>
 
       <section>
+        <SectionHeader title="한국어 뜻 읽기" subtitle="중국어 문장을 읽은 뒤 한국어 뜻을 이어서 읽어요." />
+        <div className="rounded-2xl border border-divider bg-surface divide-y divide-divider">
+          <Row label="한국어 뜻 읽기" description="이어듣기·단계 듣기에서 중국어 다음에 한국어 뜻을 읽어요.">
+            <Toggle on={s.koVoice} onClick={() => { s.setKoVoice(!s.koVoice); showToast(s.koVoice ? '한국어 뜻 읽기를 껐어요.' : '한국어 뜻 읽기를 켰어요.'); }} />
+          </Row>
+          <Row label={`한국어 속도: ${s.koRate.toFixed(2)}×`} description="처음 배울 때는 0.80× 정도를 권해요.">
+            <input type="range" min={0.6} max={1.4} step={0.05} value={s.koRate} className="w-40" aria-label="한국어 속도"
+              onChange={(event) => s.setKoRate(Number(event.target.value))} />
+          </Row>
+          <Row label="한국어 음성" stack description={koVoices.length ? 'Google 한국어·온라인 음성도 선택할 수 있어요. 온라인 음성은 인터넷 연결이 필요해요.' : '한국어 음성이 보이지 않으면 스마트폰의 음성 설정에서 한국어 음성팩을 설치해 주세요.'}>
+            <select aria-label="한국어 음성 선택" value={s.koVoiceUri ?? ''}
+              onChange={(event) => { s.setKoVoiceUri(event.target.value || null); }}
+              className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
+              <option value="">자동</option>
+              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.localService ? '기기' : '온라인'}</option>)}
+            </select>
+          </Row>
+          <Row label="음성 미리 듣기">
+            <button type="button" className="inline-flex items-center gap-1.5 rounded-full border border-primary px-3 py-1.5 text-sm font-semibold text-primary"
+              onClick={() => void speakKo('안녕하세요. 오늘도 중국어를 배워 봅시다.', { rate: s.koRate, voiceURI: s.koVoiceUri })}>
+              <Volume2 size={16} aria-hidden /> 미리 듣기
+            </button>
+          </Row>
+        </div>
+      </section>
+
+      <section>
+        <SectionHeader title="앱 업데이트" subtitle="새 버전을 자동으로 확인해요. 설치한 앱은 새로 설치할 필요 없어요." />
+        <div className="rounded-2xl border border-divider bg-surface p-4 space-y-2">
+          <p className="text-sm text-fg">현재 앱 버전 {__APP_VERSION__}</p>
+          <p className="text-xs text-muted">새 버전이 준비되면 다음 실행 때 적용돼요.</p>
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary px-3 py-2 text-sm font-semibold text-primary"
+            onClick={() => {
+              if (!('serviceWorker' in navigator)) { showToast('이 브라우저에서는 앱 업데이트를 확인할 수 없어요.'); return; }
+              void navigator.serviceWorker.getRegistration().then(async (registration) => {
+                if (!registration) { showToast('서비스 워커를 준비 중이에요. 앱을 다시 열어 확인해 주세요.'); return; }
+                await registration.update();
+                showToast('새 버전이 있으면 다음 실행 때 적용돼요.');
+              }).catch(() => showToast('업데이트를 확인하지 못했어요. 연결 후 다시 시도해 주세요.'));
+            }}
+          >
+            <RefreshCw size={14} aria-hidden /> 업데이트 확인
+          </button>
+        </div>
+      </section>
+
+      <section>
         <SectionHeader
           title="학습 진행상황 백업"
           subtitle="진도·즐겨찾기·플래시카드 기록을 파일로 저장하거나, 새 기기·재설치 후 복원할 수 있어요."
@@ -599,6 +662,16 @@ export default function Settings(): JSX.Element {
             <span className="inline-flex items-center gap-2">
               <Info size={16} className="text-primary" aria-hidden />
               앱 정보 · SMCB 소개
+            </span>
+            <ChevronRight size={16} className="text-muted" aria-hidden />
+          </Link>
+          <Link
+            to="/help"
+            className="flex items-center justify-between gap-3 px-4 py-3 text-fg hover:bg-primary-soft"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Info size={16} className="text-primary" aria-hidden />
+              도움말 · 음성·업데이트 안내
             </span>
             <ChevronRight size={16} className="text-muted" aria-hidden />
           </Link>

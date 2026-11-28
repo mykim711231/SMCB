@@ -9,7 +9,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pause, Play, SkipBack, SkipForward, Square, Minus, Plus } from 'lucide-react';
-import { speak, stop as ttsStop, unlock, isSupported as ttsSupported } from '@/lib/tts';
+import { speak, speakKo, stop as ttsStop, unlock, isSupported as ttsSupported } from '@/lib/tts';
 import {
   type CardSource, speakTextOf, cardIdOf,
 } from '@/lib/flashcard-items';
@@ -49,7 +49,7 @@ export default function MarathonPlayer({
   cards, ttsRate, ttsVoiceURI, onExit,
   show = { zh: true, pinyin: true, ko: true },
 }: Props): JSX.Element {
-  const { rubyPinyin, chunkLevel } = useSettings();
+  const { rubyPinyin, chunkLevel, koVoice, koRate, koVoiceUri } = useSettings();
   useChunkData(chunkLevel);
   // userMode === 'recorded'일 때만 잠금화면 keep-alive를 켠다.
   // 'device' 모드는 단말 TTS 전용 — iOS 화면 잠금 시 표준적으로 정지되므로
@@ -107,6 +107,7 @@ export default function MarathonPlayer({
       return;
     }
     const text = speakTextOf(list[i]);
+    const koText = cardTextsOf(list[i]).ko;
     if (!text) {
       setIdx((v) => v + 1);
       timerRef.current = window.setTimeout(() => {
@@ -114,21 +115,27 @@ export default function MarathonPlayer({
       }, 50);
       return;
     }
+    const finish = () => {
+      if (!playingRef.current) return;
+      clearTimer();
+      advanceOrRepeat();
+    };
+    const afterChinese = () => {
+      if (!playingRef.current) return;
+      if (koVoice && koText) void speakKo(koText, { rate: koRate, voiceURI: koVoiceUri }).then(finish);
+      else finish();
+    };
     speak(text, {
       rate: ttsRate,
       voiceURI: ttsVoiceURI ?? undefined,
-      onEnd: () => {
-        if (!playingRef.current) return;
-        clearTimer();
-        advanceOrRepeat();
-      },
+      onEnd: afterChinese,
       onError: () => {
         if (!playingRef.current) return;
         clearTimer();
         timerRef.current = window.setTimeout(() => setIdx((v) => v + 1), 300);
       },
     });
-  }, [ttsRate, ttsVoiceURI, advanceOrRepeat, clearTimer]);
+  }, [ttsRate, ttsVoiceURI, koVoice, koRate, koVoiceUri, advanceOrRepeat, clearTimer]);
 
   // when playing turns on, or idx changes while playing, kick off speak
   useEffect(() => {

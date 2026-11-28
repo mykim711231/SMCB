@@ -8,7 +8,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pause, Play, SkipBack, SkipForward, Square, RotateCcw } from 'lucide-react';
-import { speak, stop as ttsStop, unlock, isSupported as ttsSupported } from '@/lib/tts';
+import { speak, speakKo, stop as ttsStop, unlock, isSupported as ttsSupported } from '@/lib/tts';
 import { type CardSource, speakTextOf, cardIdOf } from '@/lib/flashcard-items';
 import {
   planOf, buildQueue, buildRetry, shadowWaitMs, readWaitMs, type Step, type StageShow,
@@ -47,7 +47,7 @@ const SHOW_FLAGS: Record<StageShow, { zh: boolean; pinyin: boolean; ko: boolean 
 };
 
 export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI, onExit }: Props): JSX.Element {
-  const { rubyPinyin, chunkLevel } = useSettings();
+  const { rubyPinyin, chunkLevel, koVoice, koRate, koVoiceUri } = useSettings();
   useChunkData(chunkLevel);
   const userMode = useSettings((s) => s.userMode);
 
@@ -124,10 +124,7 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
     clearTimer();
     setPhase('audio');
     const t0 = Date.now();
-    speak(text, {
-      rate: Math.max(0.5, ttsRate * (stage.slow ? SLOW_FACTOR : 1)),
-      voiceURI: ttsVoiceURI ?? undefined,
-      onEnd: () => {
+    const afterChinese = () => {
         if (!playingRef.current) return;
         clearTimer();
         const spoken = Date.now() - t0;
@@ -148,6 +145,15 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
             advance();
           }
         }, wait);
+    };
+    speak(text, {
+      rate: Math.max(0.5, ttsRate * (stage.slow ? SLOW_FACTOR : 1)),
+      voiceURI: ttsVoiceURI ?? undefined,
+      onEnd: () => {
+        if (!playingRef.current) return;
+        const koText = cardTextsOf(card).ko;
+        if (koVoice && koText) void speakKo(koText, { rate: koRate, voiceURI: koVoiceUri }).then(afterChinese);
+        else afterChinese();
       },
       onError: () => {
         if (!playingRef.current) return;
@@ -167,7 +173,7 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
     } else {
       playAudio();
     }
-  }, [cards, ttsRate, ttsVoiceURI, advance, clearTimer]);
+  }, [cards, ttsRate, ttsVoiceURI, koVoice, koRate, koVoiceUri, advance, clearTimer]);
 
   // 재생 시작 / 단계 이동 시 현재 단계 재생
   useEffect(() => {

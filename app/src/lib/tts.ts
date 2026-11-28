@@ -53,6 +53,7 @@ let currentAudio: HTMLAudioElement | null = null;
 //   - awaitVoices 도착 시점에 사용자가 stop() — 그래도 language-unavailable이 발화
 //   - userMode 변경 시 (settings.setUserMode → stop() 호출) 직전 speech가 살아남음
 let speakEpoch = 0;
+let koEpoch = 0;
 
 // Chrome/Edge 보이스 비동기 로드 워밍업.
 //  - 일부 Chromium 엔진은 `voiceschanged` 리스너가 한 번이라도 붙어 있어야
@@ -131,7 +132,7 @@ export function getVoices(): SpeechSynthesisVoice[] {
 
 export function pickMandarinVoice(preferredURI?: string): SpeechSynthesisVoice | null {
   if (!isSupported()) return null;
-  const voices = getVoices();
+  const voices = getVoices().filter((v) => typeof navigator === 'undefined' || navigator.onLine || v.localService);
   if (voices.length === 0) return null;
   if (preferredURI) {
     const found = voices.find((v) => v.voiceURI === preferredURI);
@@ -209,6 +210,19 @@ let voiceModeProvider: (() => VoiceMode | null) | null = null;
 export function setVoiceModeProvider(fn: (() => VoiceMode | null) | null): void {
   voiceModeProvider = fn;
 }
+let voiceURIProvider: (() => string | null) | null = null;
+export function setVoiceURIProvider(fn: (() => string | null) | null): void {
+  voiceURIProvider = fn;
+}
+function resolveVoiceURI(explicit: string | undefined): string | undefined {
+  if (explicit) return explicit;
+  try {
+    return voiceURIProvider?.() ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function resolveVoiceMode(explicit: VoiceMode | undefined): VoiceMode {
   if (explicit) return explicit;
   try {
@@ -436,6 +450,36 @@ export function prefetchAudio(text: string, voiceMode?: VoiceMode): void {
  *  - if no zh voice is installed, iOS fires onerror with
  *    'language-unavailable'; surface it so callers can guide the user.
  */
+export type KoreanSpeakOptions = {
+  rate?: number;
+  voiceURI?: string | null;
+};
+
+/** 중국어 뒤에 읽는 한국어 뜻 — 사전 녹음 없이 브라우저 기기/온라인 음성을 쓴다. */
+export function speakKo(text: string, opts: KoreanSpeakOptions = {}): Promise<void> {
+  if (!text || !isSupported()) return Promise.resolve();
+  const epoch = ++koEpoch;
+  const voices = getVoices().filter((v) =>
+    v.lang.toLowerCase().startsWith('ko') && (navigator.onLine || v.localService));
+  const selected = opts.voiceURI
+    ? voices.find((v) => v.voiceURI === opts.voiceURI) ?? null
+    : null;
+  const exact = voices.find((v) => v.lang.toLowerCase().replace('_', '-') === 'ko-kr') ?? voices[0];
+  const voice = selected ?? exact;
+  if (!voice) return Promise.resolve();
+  try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
+  return new Promise((resolve) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = voice;
+    u.lang = voice.lang;
+    u.rate = opts.rate ?? 1;
+    u.onend = () => { if (epoch === koEpoch) resolve(); };
+    u.onerror = () => { if (epoch === koEpoch) resolve(); };
+    try { window.speechSynthesis.speak(u); } catch { resolve(); }
+    if (epoch !== koEpoch) resolve();
+  });
+}
+
 export function speak(text: string, opts: SpeakOptions = {}): void {
   if (!text) return;
   const epoch = ++speakEpoch;
@@ -526,7 +570,7 @@ function speakSynth(text: string, opts: SpeakOptions, epoch: number): void {
       /* ignore */
     }
   }
-  const voice = pickMandarinVoice(opts.voiceURI);
+  const voice = pickMandarinVoice(resolveVoiceURI(opts.voiceURI));
   // Chrome/Edge cold-start 회피:
   //   getVoices()는 `voiceschanged` 이벤트가 발화되기 전까지 빈 배열을 반환한다.
   //   페이지 로드 직후 첫 클릭이면 voice가 null이지만 음성팩은 설치돼 있을 수 있다.
@@ -540,7 +584,7 @@ function speakSynth(text: string, opts: SpeakOptions, epoch: number): void {
       const retryVoice =
         voices.length === 0
           ? null
-          : pickMandarinVoice(opts.voiceURI);
+          : pickMandarinVoice(resolveVoiceURI(opts.voiceURI));
       if (!retryVoice) {
         // 실제로 zh 음성이 없는 환경 — 가이드(음성팩 설치 안내)를 띄울 수 있도록
         // language-unavailable로 통지. Windows SAPI5처럼 ko voice가 한자를
@@ -679,6 +723,7 @@ export function diagnose(): TTSDiagnostic {
 }
 
 export function stop(): void {
+  koEpoch++;
   // epoch 증가로 모든 in-flight 비동기 분기(awaitVoices, audio.onerror retry,
   // SpeechSynthesisUtterance onend/onerror)를 무효화한다.
   speakEpoch++;
