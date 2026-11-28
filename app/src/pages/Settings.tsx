@@ -235,144 +235,6 @@ export default function Settings(): JSX.Element {
       </section>
 
       <section>
-        <SectionHeader
-          title="음성 재생 방식"
-          subtitle="기기에 설치된 음성을 쓸지, 미리 녹음된 음성을 받아 쓸지 고를 수 있어요."
-        />
-        <div className="rounded-2xl border border-divider bg-surface divide-y divide-divider">
-          <Row
-            label="재생 방식"
-            description="기기 음성은 단말기 음성팩을, 녹음 음성은 미리 녹음된 mp3를 사용합니다. 잘 모르겠으면 '녹음 음성'을 권해요."
-            stack
-          >
-            <Segmented
-              value={s.userMode ?? 'recorded'}
-              options={[
-                { v: 'device', l: '기기 음성' },
-                { v: 'recorded', l: '녹음 음성' },
-              ]}
-              onChange={(v) => {
-                // Segmented 옵션은 'device'|'recorded'만 노출되므로 narrow 가능.
-                // UserMode는 null도 포함하지만 사용자가 null로 되돌리는 UI 없음.
-                if (v === 'device' || v === 'recorded') {
-                  s.setUserMode(v);
-                  showToast(
-                    v === 'device'
-                      ? '기기에 설치된 음성으로 읽어줘요. 음성팩이 필요해요.'
-                      : '미리 녹음된 음성으로 읽어줘요. 음성팩 없이도 들려요.',
-                  );
-                }
-              }}
-            />
-          </Row>
-        </div>
-        {(s.userMode ?? 'recorded') === 'recorded' && <TTSBulkCard />}
-        {s.userMode === 'device' && (
-          <p className="mt-2 text-xs text-muted px-1">
-            기기에 중국어(zh-CN) 음성팩이 설치되어 있어야 정상 재생됩니다.
-            음성팩이 없으면{' '}
-            <Link to="/help" className="text-primary font-semibold underline">
-              도움말의 음성 진단
-            </Link>
-            을 참고해 주세요.
-          </p>
-        )}
-      </section>
-
-      <section>
-        <SectionHeader title="음성 (TTS)" subtitle="기기 음성 모드에서는 기기·Google 온라인 음성을 선택할 수 있어요. 녹음 음성은 mp3를 우선 재생해요." />
-        <div className="rounded-2xl border border-divider bg-surface divide-y divide-divider">
-          <Row label={`속도: ${s.ttsRate.toFixed(2)}×`}>
-            <input
-              type="range"
-              min={0.6}
-              max={1.4}
-              step={0.05}
-              value={s.ttsRate}
-              onChange={(e) => {
-                const rate = Number(e.target.value);
-                s.setTTSRate(rate);
-                showToast(
-                  rate === 1
-                    ? '음성 속도를 기본(1.00×)으로 맞췄어요.'
-                    : `음성 속도를 ${rate.toFixed(2)}×로 맞췄어요. (${rate < 1 ? '느리게' : '빠르게'})`,
-                );
-              }}
-              className="w-40"
-              aria-label="음성 속도"
-            />
-          </Row>
-          <Row label="음성 선택">
-            {voices.length > 0 ? (
-              <select
-                value={s.ttsVoiceURI ?? ''}
-                onChange={(e) => {
-                  s.setTTSVoiceURI(e.target.value || null);
-                  showToast(
-                    e.target.value
-                      ? '선택한 음성으로 읽어줘요.'
-                      : '음성을 자동 선택으로 맞췄어요.',
-                  );
-                }}
-                className="rounded-lg border border-divider bg-bg text-fg px-2 py-1 text-sm max-w-[60vw]"
-              >
-                <option value="">자동</option>
-                {voices.map((v) => (
-                  <option key={v.voiceURI} value={v.voiceURI}>
-                    {v.name} ({v.lang}) · {v.localService ? '기기' : '온라인'}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <span className="text-sm text-muted">중국어 음성 없음 / 미지원</span>
-            )}
-          </Row>
-          <Row label="음성 미리 듣기" description="선택한 음성으로 짧은 중국어 문장을 읽어요. Google 온라인 음성은 인터넷 연결이 필요해요.">
-            <button
-              type="button"
-              className="inline-flex items-center gap-1.5 rounded-full border border-primary px-3 py-1.5 text-sm font-semibold text-primary"
-              onClick={() => speak('你好，欢迎学习中文。', { rate: s.ttsRate, voiceMode: 'device' })}
-            >
-              <Volume2 size={16} aria-hidden /> 미리 듣기
-            </button>
-          </Row>
-        </div>
-        {voices.length === 0 && isSupported() && (
-          <div className="mt-3 rounded-2xl border border-accent/30 bg-accent/10 p-4 text-sm text-fg">
-            <p className="font-bold mb-2 inline-flex items-center gap-1.5"><AlertTriangle size={16} aria-hidden /> 중국어 음성이 감지되지 않았습니다</p>
-            {isIOS() ? (
-              <>
-                <p className="mb-2">아이폰에서 중국어 음성팩을 다운로드해 주세요:</p>
-                <ol className="list-decimal pl-5 space-y-1 text-muted">
-                  <li>설정 → 손쉬운 사용</li>
-                  <li>음성 콘텐츠 → 음성</li>
-                  <li>중국어 → "중국어(중국 본토)" 또는 "보통화" 다운로드</li>
-                  <li>완료 후 이 앱을 다시 열어 주세요</li>
-                </ol>
-              </>
-            ) : (
-              <>
-                <p className="mb-2">단말기에서 중국어(zh-CN) 음성팩을 설치해 주세요:</p>
-                <ul className="list-disc pl-5 space-y-1 text-muted">
-                  <li>안드로이드: 설정 → 일반 관리 → 언어 → 음성 → Google 음성 → 언어 설치 → 중국어</li>
-                  <li>윈도우: 설정 → 시간 및 언어 → 언어 → 중국어 추가 → 음성 패키지 포함</li>
-                </ul>
-              </>
-            )}
-          </div>
-        )}
-        {isIOS() && isStandalonePWA() && voices.length > 0 && (
-          <div className="mt-3 rounded-2xl border border-divider bg-primary-soft p-4 text-sm text-fg">
-            <p className="font-bold mb-1 inline-flex items-center gap-1.5"><Info size={16} aria-hidden /> 음성이 재생되지 않으면</p>
-            <p className="text-muted">
-              아이폰에서 홈 화면 앱(PWA)으로 열면 iOS 17.4 미만 버전은 음성 재생이 막힐 수 있습니다.
-              그럴 땐 Safari로 페이지를 다시 열어 시도해 주세요.
-            </p>
-          </div>
-        )}
-      </section>
-
-      <section>
         <SectionHeader title="플래시카드" subtitle="복습 알고리즘과 채점 방식을 조절합니다." />
         <div className="rounded-2xl border border-divider bg-surface divide-y divide-divider">
           <Row
@@ -509,6 +371,144 @@ export default function Settings(): JSX.Element {
             />
           </Row>
         </div>
+      </section>
+
+      <section>
+        <SectionHeader
+          title="음성 재생 방식"
+          subtitle="기기에 설치된 음성을 쓸지, 미리 녹음된 음성을 받아 쓸지 고를 수 있어요."
+        />
+        <div className="rounded-2xl border border-divider bg-surface divide-y divide-divider">
+          <Row
+            label="재생 방식"
+            description="기기 음성은 단말기 음성팩을, 녹음 음성은 미리 녹음된 mp3를 사용합니다. 잘 모르겠으면 '녹음 음성'을 권해요."
+            stack
+          >
+            <Segmented
+              value={s.userMode ?? 'recorded'}
+              options={[
+                { v: 'device', l: '기기 음성' },
+                { v: 'recorded', l: '녹음 음성' },
+              ]}
+              onChange={(v) => {
+                // Segmented 옵션은 'device'|'recorded'만 노출되므로 narrow 가능.
+                // UserMode는 null도 포함하지만 사용자가 null로 되돌리는 UI 없음.
+                if (v === 'device' || v === 'recorded') {
+                  s.setUserMode(v);
+                  showToast(
+                    v === 'device'
+                      ? '기기에 설치된 음성으로 읽어줘요. 음성팩이 필요해요.'
+                      : '미리 녹음된 음성으로 읽어줘요. 음성팩 없이도 들려요.',
+                  );
+                }
+              }}
+            />
+          </Row>
+        </div>
+        {(s.userMode ?? 'recorded') === 'recorded' && <TTSBulkCard />}
+        {s.userMode === 'device' && (
+          <p className="mt-2 text-xs text-muted px-1">
+            기기에 중국어(zh-CN) 음성팩이 설치되어 있어야 정상 재생됩니다.
+            음성팩이 없으면{' '}
+            <Link to="/help" className="text-primary font-semibold underline">
+              도움말의 음성 진단
+            </Link>
+            을 참고해 주세요.
+          </p>
+        )}
+      </section>
+
+      <section>
+        <SectionHeader title="음성 (TTS)" subtitle="기기 음성 모드에서는 기기·Google 온라인 음성을 선택할 수 있어요. 녹음 음성은 mp3를 우선 재생해요." />
+        <div className="rounded-2xl border border-divider bg-surface divide-y divide-divider">
+          <Row label={`속도: ${s.ttsRate.toFixed(2)}×`}>
+            <input
+              type="range"
+              min={0.6}
+              max={1.4}
+              step={0.05}
+              value={s.ttsRate}
+              onChange={(e) => {
+                const rate = Number(e.target.value);
+                s.setTTSRate(rate);
+                showToast(
+                  rate === 1
+                    ? '음성 속도를 기본(1.00×)으로 맞췄어요.'
+                    : `음성 속도를 ${rate.toFixed(2)}×로 맞췄어요. (${rate < 1 ? '느리게' : '빠르게'})`,
+                );
+              }}
+              className="w-40"
+              aria-label="음성 속도"
+            />
+          </Row>
+          <Row label="음성 선택">
+            {voices.length > 0 ? (
+              <select
+                value={s.ttsVoiceURI ?? ''}
+                onChange={(e) => {
+                  s.setTTSVoiceURI(e.target.value || null);
+                  showToast(
+                    e.target.value
+                      ? '선택한 음성으로 읽어줘요.'
+                      : '음성을 자동 선택으로 맞췄어요.',
+                  );
+                }}
+                className="rounded-lg border border-divider bg-bg text-fg px-2 py-1 text-sm max-w-[60vw]"
+              >
+                <option value="">자동</option>
+                {voices.map((v) => (
+                  <option key={v.voiceURI} value={v.voiceURI}>
+                    {v.name} ({v.lang}) · {v.localService ? '기기' : '온라인'}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <span className="text-sm text-muted">중국어 음성 없음 / 미지원</span>
+            )}
+          </Row>
+          <Row label="음성 미리 듣기" description="선택한 음성으로 짧은 중국어 문장을 읽어요. Google 온라인 음성은 인터넷 연결이 필요해요.">
+            <button
+              type="button"
+              className="inline-flex items-center gap-1.5 rounded-full border border-primary px-3 py-1.5 text-sm font-semibold text-primary"
+              onClick={() => speak('你好，欢迎学习中文。', { rate: s.ttsRate, voiceMode: 'device' })}
+            >
+              <Volume2 size={16} aria-hidden /> 미리 듣기
+            </button>
+          </Row>
+        </div>
+        {voices.length === 0 && isSupported() && (
+          <div className="mt-3 rounded-2xl border border-accent/30 bg-accent/10 p-4 text-sm text-fg">
+            <p className="font-bold mb-2 inline-flex items-center gap-1.5"><AlertTriangle size={16} aria-hidden /> 중국어 음성이 감지되지 않았습니다</p>
+            {isIOS() ? (
+              <>
+                <p className="mb-2">아이폰에서 중국어 음성팩을 다운로드해 주세요:</p>
+                <ol className="list-decimal pl-5 space-y-1 text-muted">
+                  <li>설정 → 손쉬운 사용</li>
+                  <li>음성 콘텐츠 → 음성</li>
+                  <li>중국어 → "중국어(중국 본토)" 또는 "보통화" 다운로드</li>
+                  <li>완료 후 이 앱을 다시 열어 주세요</li>
+                </ol>
+              </>
+            ) : (
+              <>
+                <p className="mb-2">단말기에서 중국어(zh-CN) 음성팩을 설치해 주세요:</p>
+                <ul className="list-disc pl-5 space-y-1 text-muted">
+                  <li>안드로이드: 설정 → 일반 관리 → 언어 → 음성 → Google 음성 → 언어 설치 → 중국어</li>
+                  <li>윈도우: 설정 → 시간 및 언어 → 언어 → 중국어 추가 → 음성 패키지 포함</li>
+                </ul>
+              </>
+            )}
+          </div>
+        )}
+        {isIOS() && isStandalonePWA() && voices.length > 0 && (
+          <div className="mt-3 rounded-2xl border border-divider bg-primary-soft p-4 text-sm text-fg">
+            <p className="font-bold mb-1 inline-flex items-center gap-1.5"><Info size={16} aria-hidden /> 음성이 재생되지 않으면</p>
+            <p className="text-muted">
+              아이폰에서 홈 화면 앱(PWA)으로 열면 iOS 17.4 미만 버전은 음성 재생이 막힐 수 있습니다.
+              그럴 땐 Safari로 페이지를 다시 열어 시도해 주세요.
+            </p>
+          </div>
+        )}
       </section>
 
       <section>
