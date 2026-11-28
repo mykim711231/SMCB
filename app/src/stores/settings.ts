@@ -6,7 +6,7 @@
  */
 import { create } from 'zustand';
 import { dbGet, dbSet } from '@/lib/db';
-import { stop as stopTTS, setVoiceModeProvider, setVoiceURIProvider } from '@/lib/tts';
+import { stop as stopTTS, setVoiceModeProvider, setVoiceURIProvider, setTTSVolumeProvider } from '@/lib/tts';
 import type { SRSAlgorithm } from '@/stores/srs';
 import { normalizeChunkLevel as normalizeChunkLevelValue, type ChunkLevel } from '@/lib/chunkMarks';
 
@@ -62,8 +62,11 @@ export type SettingsState = {
   chunkLevel: ChunkLevel;
   /** 청색광 차단(블루라이트 필터) 단계. 0=끄기 / 1~3 단계별로 호박색 multiply 오버레이 강도 ↑. */
   blueLight: BlueLightLevel;
+  keepAwake: boolean;
+  wifiOnlyDownloads: boolean;
   // TTS
   ttsRate: number;
+  ttsVolume: number;
   ttsVoiceURI: string | null;
   /** 중국어 뒤에 한국어 뜻을 읽는다. */
   koVoice: boolean;
@@ -108,7 +111,10 @@ export type SettingsState = {
   toggleRubyPinyin: () => void;
   setChunkLevel: (l: ChunkLevel) => void;
   setBlueLight: (level: BlueLightLevel) => void;
+  setKeepAwake: (v: boolean) => void;
+  setWifiOnlyDownloads: (v: boolean) => void;
   setTTSRate: (n: number) => void;
+  setTTSVolume: (n: number) => void;
   setTTSVoiceURI: (uri: string | null) => void;
   setKoVoice: (v: boolean) => void;
   setKoRate: (n: number) => void;
@@ -141,7 +147,10 @@ const DEFAULTS = {
   rubyPinyin: true,
   chunkLevel: 'off' as ChunkLevel,
   blueLight: 0 as BlueLightLevel,
+  keepAwake: false,
+  wifiOnlyDownloads: false,
   ttsRate: 0.95,
+  ttsVolume: 1,
   ttsVoiceURI: null as string | null,
   koVoice: false,
   koRate: 1,
@@ -166,7 +175,7 @@ type Persisted = Omit<
   | 'hydrated'
   | 'setTheme' | 'setFontSize'
   | 'toggleHanzi' | 'togglePinyin' | 'toggleKorean' | 'toggleRubyPinyin' | 'setChunkLevel' | 'setBlueLight'
-  | 'setTTSRate' | 'setTTSVoiceURI' | 'setKoVoice' | 'setKoRate' | 'setKoVoiceUri'
+  | 'setTTSRate' | 'setTTSVoiceURI' | 'setTTSVolume' | 'setKeepAwake' | 'setWifiOnlyDownloads' | 'setKoVoice' | 'setKoRate' | 'setKoVoiceUri'
   | 'setFcAlgorithm' | 'setFcGrades' | 'setFcDirection' | 'setFcAutoplay'
   | 'setFcCardTypes'
   | 'setFcPronInPairs' | 'setFcAppendixVocab'
@@ -185,7 +194,10 @@ function pickPersisted(s: SettingsState): Persisted {
     rubyPinyin: s.rubyPinyin,
     chunkLevel: s.chunkLevel,
     blueLight: s.blueLight,
+    keepAwake: s.keepAwake,
+    wifiOnlyDownloads: s.wifiOnlyDownloads,
     ttsRate: s.ttsRate,
+    ttsVolume: s.ttsVolume,
     ttsVoiceURI: s.ttsVoiceURI,
     koVoice: s.koVoice,
     koRate: s.koRate,
@@ -316,6 +328,9 @@ export const useSettings = create<SettingsState>((set, get) => ({
   setChunkLevel: (l) => { set({ chunkLevel: l }); void persist({ ...get(), chunkLevel: l }); },
   setBlueLight: (level) => { set({ blueLight: level }); void persist({ ...get(), blueLight: level }); applyBlueLight(level); },
   setTTSRate: (n) => { set({ ttsRate: n }); void persist({ ...get(), ttsRate: n }); },
+  setTTSVolume: (n) => { set({ ttsVolume: n }); void persist({ ...get(), ttsVolume: n }); },
+  setKeepAwake: (v) => { set({ keepAwake: v }); void persist({ ...get(), keepAwake: v }); },
+  setWifiOnlyDownloads: (v) => { set({ wifiOnlyDownloads: v }); void persist({ ...get(), wifiOnlyDownloads: v }); },
   setTTSVoiceURI: (uri) => { set({ ttsVoiceURI: uri }); void persist({ ...get(), ttsVoiceURI: uri }); },
   setKoVoice: (v) => { set({ koVoice: v }); void persist({ ...get(), koVoice: v }); },
   setKoRate: (n) => { set({ koRate: n }); void persist({ ...get(), koRate: n }); },
@@ -433,6 +448,7 @@ setVoiceModeProvider(() => {
   return m === 'device' || m === 'recorded' ? m : null;
 });
 setVoiceURIProvider(() => useSettings.getState().ttsVoiceURI);
+setTTSVolumeProvider(() => useSettings.getState().ttsVolume);
 
 // React to system theme changes when `theme === 'system'`.
 if (typeof window !== 'undefined' && window.matchMedia) {

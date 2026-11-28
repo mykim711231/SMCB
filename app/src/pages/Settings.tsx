@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, RefreshCw, AlertTriangle, Info, ChevronRight, Download, Loader2, CheckCircle2, Upload, Save, Volume2 } from 'lucide-react';
-import { useSettings, type FontSize, type FlashcardGrades, type FlashcardDirection, type BlueLightLevel } from '@/stores/settings';
+import { useSettings, type Theme, type FontSize, type FlashcardGrades, type FlashcardDirection, type BlueLightLevel } from '@/stores/settings';
 import type { SRSAlgorithm } from '@/stores/srs';
 import { useProgress } from '@/stores/progress';
 import { useFavorites } from '@/stores/favorites';
@@ -111,6 +111,22 @@ export default function Settings(): JSX.Element {
       <section>
         <SectionHeader title="화면" />
         <div className="rounded-2xl border border-divider bg-surface divide-y divide-divider">
+          <Row
+            label="화면 테마"
+            description="라이트·세피아·다크·시스템 중에서 고릅니다."
+            stack
+          >
+            <Segmented
+              value={s.theme}
+              options={[
+                { v: 'light', l: '라이트' },
+                { v: 'sepia', l: '세피아' },
+                { v: 'dark', l: '다크' },
+                { v: 'system', l: '시스템' },
+              ]}
+              onChange={(v) => s.setTheme(v as Theme)}
+            />
+          </Row>
           <Row label="글자 크기" description="본문 전체의 글자 크기예요." stack>
             <Segmented
               value={s.fontSize}
@@ -204,6 +220,9 @@ export default function Settings(): JSX.Element {
                 );
               }}
             />
+          </Row>
+          <Row label="재생 중 화면 꺼짐 방지" description="듣기 학습 중 화면이 자동으로 꺼지지 않게 해요.">
+            <Toggle on={s.keepAwake} onClick={() => s.setKeepAwake(!s.keepAwake)} />
           </Row>
         </div>
       </section>
@@ -415,6 +434,10 @@ export default function Settings(): JSX.Element {
               aria-label="음성 속도"
             />
           </Row>
+          <Row label={`TTS 음량: ${Math.round(s.ttsVolume * 100)}%`} description="기기 음성과 녹음 음성에 함께 적용돼요.">
+            <input type="range" min={0.3} max={1} step={0.05} value={s.ttsVolume} className="w-40" aria-label="TTS 음량"
+              onChange={(e) => s.setTTSVolume(Number(e.target.value))} />
+          </Row>
           <Row label="음성 선택">
             {voices.length > 0 ? (
               <select
@@ -439,6 +462,9 @@ export default function Settings(): JSX.Element {
             ) : (
               <span className="text-sm text-muted">중국어 음성 없음 / 미지원</span>
             )}
+          </Row>
+          <Row label="Wi-Fi에서만 음원 받기" description="모바일 데이터 사용을 줄이고 Wi-Fi에서만 오프라인 음원을 받아요.">
+            <Toggle on={s.wifiOnlyDownloads} onClick={() => s.setWifiOnlyDownloads(!s.wifiOnlyDownloads)} />
           </Row>
           <Row label="음성 미리 듣기" description="선택한 음성으로 짧은 중국어 문장을 읽어요. Google 온라인 음성은 인터넷 연결이 필요해요.">
             <button

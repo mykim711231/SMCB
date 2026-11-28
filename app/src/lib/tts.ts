@@ -211,6 +211,9 @@ export function setVoiceModeProvider(fn: (() => VoiceMode | null) | null): void 
   voiceModeProvider = fn;
 }
 let voiceURIProvider: (() => string | null) | null = null;
+let ttsVolumeProvider: (() => number) | null = null;
+export function setTTSVolumeProvider(fn: (() => number) | null): void { ttsVolumeProvider = fn; }
+function ttsVolume(): number { try { return ttsVolumeProvider?.() ?? 1; } catch { return 1; } }
 export function setVoiceURIProvider(fn: (() => string | null) | null): void {
   voiceURIProvider = fn;
 }
@@ -319,6 +322,7 @@ function playPrerecorded(url: string, opts: SpeakOptions, epoch: number, fallbac
   a.preload = 'auto';
   a.src = url;
   a.playbackRate = opts.rate ?? 1;
+  a.volume = ttsVolume();
   a.onended = (): void => {
     if (currentAudio === a) currentAudio = null;
     if (epoch !== speakEpoch) return;
@@ -473,6 +477,7 @@ export function speakKo(text: string, opts: KoreanSpeakOptions = {}): Promise<vo
     u.voice = voice;
     u.lang = voice.lang;
     u.rate = opts.rate ?? 1;
+    u.volume = ttsVolume();
     u.onend = () => { if (epoch === koEpoch) resolve(); };
     u.onerror = () => { if (epoch === koEpoch) resolve(); };
     try { window.speechSynthesis.speak(u); } catch { resolve(); }
@@ -618,6 +623,7 @@ function emitUtterance(
   cachedZhVoice = voice;
   u.rate = opts.rate ?? 1;
   u.pitch = opts.pitch ?? 1;
+  u.volume = ttsVolume();
 
   // iOS PWA silent-fail 워치독 (critical):
   //   iOS 17.4 미만, iOS 26.0~26.1 회귀 구간에서 standalone PWA가 synth.speak()

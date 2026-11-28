@@ -1,8 +1,9 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import UpdateToast from './components/UpdateToast';
 import ErrorBoundary from './components/ErrorBoundary';
+import { useSettings } from './stores/settings';
 
 const Home = lazy(() => import('./pages/Home'));
 const Toc = lazy(() => import('./pages/Toc'));
@@ -24,6 +25,19 @@ function LoadingFallback(): JSX.Element {
 }
 
 export default function App(): JSX.Element {
+  const keepAwake = useSettings((state) => state.keepAwake);
+  useEffect(() => {
+    if (!keepAwake || typeof navigator === 'undefined') return;
+    const wakeLock = (navigator as Navigator & { wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> } }).wakeLock;
+    if (!wakeLock) return;
+    let lock: { release: () => Promise<void> } | null = null;
+    let active = true;
+    const request = async () => { if (active) { try { lock = await wakeLock.request('screen'); } catch { /* ignore */ } } };
+    void request();
+    const onVisibility = () => { if (document.visibilityState === 'visible') void request(); };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => { active = false; document.removeEventListener('visibilitychange', onVisibility); void lock?.release().catch(() => undefined); };
+  }, [keepAwake]);
   return (
     <>
       <Layout>
