@@ -48,14 +48,14 @@ export default function InviteQrModal({
         </div>
 
         <p className="text-base text-fg font-semibold">
-          휴대폰 카메라로 아래 그림을 비추면 설치 화면이 열려요. Android에서는 Chrome으로 바로 열립니다. iPhone은 주소를 복사해 Safari에서 열어 주세요.
+          휴대폰 카메라로 아래 그림을 비추면 설치 화면이 열려요. QR은 휴대폰 기본 브라우저로 열립니다. 설치 화면에서 Chrome에서 설치를 눌러 주세요.
         </p>
 
         {/* QR — 스캐너 인식을 위해 항상 흰 배경/검은 모듈 고정 */}
         <div className="mt-4 flex justify-center">
           <div className="bg-white rounded-2xl p-4 border border-divider">
             <QRCodeSVG
-              value={openInChromeUrl(url)}
+              value={url}
               size={224}
               level="M"
               marginSize={2}
