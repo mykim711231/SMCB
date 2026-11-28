@@ -745,3 +745,11 @@ export function stop(): void {
 export function getCachedVoice(): SpeechSynthesisVoice | null {
   return cachedZhVoice;
 }
+
+if (typeof document !== 'undefined') {
+  const stopOnHide = () => {
+    if (document.visibilityState === 'hidden') stop();
+  };
+  document.addEventListener('visibilitychange', stopOnHide);
+  window.addEventListener('pagehide', stop);
+}
