@@ -1,6 +1,6 @@
 import { QRCodeSVG } from 'qrcode.react';
 import { X, Camera } from 'lucide-react';
-import { openInChromeUrl, chromeQrUrl } from '@/lib/inapp';
+import { openInChromeUrl } from '@/lib/inapp';
 
 /**
  * QR 코드 초청 모달.
@@ -48,14 +48,14 @@ export default function InviteQrModal({
         </div>
 
         <p className="text-base text-fg font-semibold">
-          휴대폰 카메라로 아래 그림을 비추면 설치 화면이 열려요. Android에서는 Chrome으로 열리고, iPhone은 기본 브라우저로 열려요.
+          휴대폰 카메라로 아래 그림을 비추면 설치 화면이 열려요. Android는 Chrome으로 열립니다. iPhone은 아래 주소를 복사해 Safari에서 열어 주세요.
         </p>
 
         {/* QR — 스캐너 인식을 위해 항상 흰 배경/검은 모듈 고정 */}
         <div className="mt-4 flex justify-center">
           <div className="bg-white rounded-2xl p-4 border border-divider">
             <QRCodeSVG
-              value={chromeQrUrl(url)}
+              value={openInChromeUrl(url)}
               size={224}
               level="M"
               marginSize={2}

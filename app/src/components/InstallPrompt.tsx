@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Share, Plus, X, ChevronDown, Download, Lightbulb, Monitor, Smartphone, HelpCircle } from 'lucide-react';
 import AppleLogo from '@/components/AppleLogo';
 import AndroidLogo from '@/components/AndroidLogo';
+import { openInChromeUrl } from '@/lib/inapp';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -134,8 +135,8 @@ export default function InstallPrompt({ defaultExpanded = false }: InstallPrompt
       return;
     }
     // 삼성 인터넷 — 자동 설치 프롬프트가 없으면 수동 가이드 모달
-    if (samsungAvailable && !promptAvailable) {
-      setSamsungModal(true);
+    if (samsungAvailable) {
+      window.location.href = openInChromeUrl(`${window.location.origin}${import.meta.env.BASE_URL}`);
       return;
     }
     void handlePromptInstall();
