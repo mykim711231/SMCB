@@ -1151,7 +1151,7 @@ function TTSDiagnostic(): JSX.Element {
             <ul className="mt-2 text-xs text-muted space-y-1">
               {voices.map((v) => (
                 <li key={v.voiceURI}>
-                  • {v.name} ({v.lang}) {v.localService ? '· 로컬' : '· 네트워크'}
+                  • {v.name} ({v.lang}) {v.localService !== false ? '· 로컬' : '· 네트워크'}
                 </li>
               ))}
             </ul>
