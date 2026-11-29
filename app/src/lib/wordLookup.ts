@@ -3,6 +3,7 @@ import { FORCED_JOINS, segmentChineseWords } from '@/lib/zh-tokenize';
 import { canonicalHan, hanVariants } from '@/lib/hanNormalize';
 import type { Lesson, VocabEntry } from '@/types/lesson';
 import wordSenses from '@/data/word-senses.json';
+import aiGlossData from '../../../Doc/Dictionary/ai-glosses.json';
 
 const HAN = /^\p{Script=Han}+$/u;
 const NO_DECOMPOSE = new Set(['主要', '主要是', '了解', '省得', '人流']);
@@ -14,8 +15,27 @@ type WordGroup = { word?: LookupWord; tokens: RubyToken[] };
 export type VocabMatch = { vocab: VocabEntry; lesson: Lesson };
 type WordSense = { pinyin: string; meaning: string; source?: VocabMatch };
 export type LookupComponent = { word: string; pinyin: string; meaning: string; source?: VocabMatch };
+export type AiGlossEntry = {
+  term: string;
+  glosses: string[];
+  pinyin?: string;
+  pos?: string;
+  aiGenerated: true;
+  source: 'ai-context';
+  approvedBy: string;
+  languageExpertVerified: false;
+};
+type AiGlossData = { entries: AiGlossEntry[] };
 const dictionary: Partial<Record<string, Record<string, string[]>>> = wordSenses;
 const dictionaryWords = Object.keys(dictionary);
+
+const aiGlosses = aiGlossData as unknown as AiGlossData;
+const aiGlossIndex = new Map<string, AiGlossEntry>();
+for (const entry of aiGlosses.entries) {
+  if (!entry.aiGenerated || entry.source !== 'ai-context' || entry.languageExpertVerified !== false) continue;
+  if (entry.glosses.length === 0) continue;
+  aiGlossIndex.set(canonicalHan(entry.term), entry);
+}
 
 export function pinyinKey(pinyin: string): string {
   return pinyin.normalize('NFC').toLowerCase().replace(/[\s'’-]/g, '');
@@ -116,6 +136,12 @@ export function findWordSenses(word: LookupWord, exact: VocabMatch[]): WordSense
     }
   }
   return [...senses, ...additional];
+}
+
+/** AI 문맥 초안 — 교재·사전에 한국어 뜻이 없을 때만 호출한다. */
+export function findAiGloss(word: LookupWord): AiGlossEntry | null {
+  const entry = aiGlossIndex.get(canonicalHan(word.zh)) ?? aiGlossIndex.get(word.zh);
+  return entry && entry.glosses.length > 0 ? entry : null;
 }
 
 export function findLookupComponents(word: string, lessons: Lesson[], current: Lesson): LookupComponent[] {

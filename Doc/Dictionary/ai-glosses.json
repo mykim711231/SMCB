@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 1,
+  "app": "SMCB",
+  "generatedAt": "2026-11-29",
+  "source": "ai-context",
+  "aiGenerated": true,
+  "approvedBy": "user-product-owner",
+  "languageExpertVerified": false,
+  "notice": "AI 생성 뜻 · 틀릴 수 있음",
+  "inputs": [
+    "reports/wordbook/gloss-review/SMCB.json",
+    "reports/wordbook/gloss-review/SMCB-resolved.json"
+  ],
+  "counts": {
+    "candidates": 50,
+    "accepted": 44,
+    "fromCrossReview": 35,
+    "fromResolved": 9,
+    "stillNeedsContext": 5,
+    "rejected": 1
+  },
+  "entries": [
+    {
+      "rank": 1,
+      "term": "他",
+      "glosses": [
+        "그, 그분",
+        "그를, 그에게"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 2,
+      "term": "我们",
+      "glosses": [
+        "우리",
+        "우리를, 우리에게"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 3,
+      "term": "我",
+      "glosses": [
+        "나, 저",
+        "나를, 내가"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 5,
+      "term": "什么",
+      "glosses": [
+        "무엇",
+        "무슨",
+        "어떤"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 6,
+      "term": "这",
+      "glosses": [
+        "이, 이것"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 7,
+      "term": "他们",
+      "glosses": [
+        "그들",
+        "그들을, 그들에게"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 9,
+      "term": "就是",
+      "glosses": [
+        "바로 …이다",
+        "…이 곧 …이다",
+        "단지 …일 뿐이다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 12,
+      "term": "他的",
+      "glosses": [
+        "그의",
+        "그분의"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 14,
+      "term": "时候",
+      "glosses": [
+        "때, 시간",
+        "…할 때"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 15,
+      "term": "那",
+      "glosses": [
+        "그, 저",
+        "그러면, 그럼",
+        "그때"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 16,
+      "term": "为什么",
+      "glosses": [
+        "왜, 어째서"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 17,
+      "term": "自己",
+      "glosses": [
+        "자기, 자신",
+        "스스로"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 18,
+      "term": "因为",
+      "glosses": [
+        "왜냐하면",
+        "…때문에, …이기 때문에"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 19,
+      "term": "心里",
+      "glosses": [
+        "마음속, 마음에",
+        "속으로"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 21,
+      "term": "我的",
+      "glosses": [
+        "나의, 내",
+        "제"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 23,
+      "term": "圣经",
+      "glosses": [
+        "성경"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 25,
+      "term": "生命",
+      "glosses": [
+        "생명, 목숨",
+        "삶 (문맥에 따른 확장)"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 27,
+      "term": "平安",
+      "glosses": [
+        "평안, 평화",
+        "탈 없음, 안녕 (안전·무사)"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 28,
+      "term": "死",
+      "glosses": [
+        "죽다, 죽음"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 30,
+      "term": "可以",
+      "glosses": [
+        "…할 수 있다",
+        "…해도 된다",
+        "괜찮다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 32,
+      "term": "这个",
+      "glosses": [
+        "이것, 이",
+        "이 사람"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 34,
+      "term": "不是",
+      "glosses": [
+        "…이 아니다",
+        "아니요",
+        "…이 아니라"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 35,
+      "term": "知道",
+      "glosses": [
+        "알다, 알게 되다",
+        "깨닫다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 37,
+      "term": "赐给",
+      "glosses": [
+        "주시다, 내려 주다",
+        "베풀어 주다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 38,
+      "term": "儿子",
+      "glosses": [
+        "아들"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 39,
+      "term": "谁",
+      "glosses": [
+        "누구",
+        "누가"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 40,
+      "term": "挺",
+      "glosses": [
+        "꽤, 제법, 상당히"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 41,
+      "term": "那里",
+      "glosses": [
+        "거기, 그곳",
+        "그쪽"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 44,
+      "term": "一切",
+      "glosses": [
+        "모든 것, 전부",
+        "온갖"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 45,
+      "term": "愿意",
+      "glosses": [
+        "…하려고 하다, 기꺼이 …하다",
+        "원하다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 46,
+      "term": "特别",
+      "glosses": [
+        "특별히, 특히",
+        "유난히",
+        "특별하다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 47,
+      "term": "朋友",
+      "glosses": [
+        "친구",
+        "벗"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 48,
+      "term": "很",
+      "glosses": [
+        "매우, 아주, 정말"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 49,
+      "term": "两",
+      "glosses": [
+        "둘, 두 개",
+        "두 사람"
+      ],
+      "category": "function-word",
+      "confidence": "medium",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 50,
+      "term": "怎样",
+      "glosses": [
+        "어떻게, 어떤",
+        "어떤 식으로"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "cross-review",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 4,
+      "term": "你",
+      "glosses": [
+        "너",
+        "네가, 너를"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "resolved",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 8,
+      "term": "一个",
+      "glosses": [
+        "하나",
+        "한 (수 관형사)",
+        "(문맥에 따라 생략)"
+      ],
+      "category": "phrase",
+      "confidence": "medium",
+      "origin": "resolved",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 11,
+      "term": "怎么",
+      "glosses": [
+        "어떻게",
+        "어떤 (怎么样)"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "resolved",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 13,
+      "term": "你们",
+      "glosses": [
+        "너희 / 너희를, 너희에게 (성경·설교)",
+        "여러분 / 여러분을, 여러분에게 (일반 존대)"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "resolved",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 20,
+      "term": "不",
+      "glosses": [
+        "안",
+        "…지 않다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "resolved",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 22,
+      "term": "你的",
+      "glosses": [
+        "네, 너의",
+        "(문맥에 따라 생략 / 너에게)"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "resolved",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 26,
+      "term": "看见",
+      "glosses": [
+        "보다, 눈에 보이다",
+        "깨닫다, 알아차리다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "resolved",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 33,
+      "term": "吧",
+      "glosses": [
+        "…하자, …할래? (권유)",
+        "…하세요, …해 줘 (요청)",
+        "…겠지, …겠네 (추측)"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "resolved",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "rank": 36,
+      "term": "不要",
+      "glosses": [
+        "…하지 마라",
+        "…지 마세요"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "resolved",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    }
+  ]
+}

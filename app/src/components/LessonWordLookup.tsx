@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { loadAllLessons } from '@/data/loaders';
-import { findLookupComponents, findVocabulary, findWordSenses, lookupTerms, pinyinKey, type LookupWord } from '@/lib/wordLookup';
+import { findAiGloss, findLookupComponents, findVocabulary, findWordSenses, lookupTerms, pinyinKey, type LookupWord } from '@/lib/wordLookup';
 import type { Lesson } from '@/types/lesson';
 import TTSButton from './TTSButton';
 
@@ -59,11 +59,16 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
   }, []);
 
   const { exact, related } = findVocabulary(word.zh, lessons ?? [], lesson);
-  const senses = findWordSenses(word, exact);
-  const components = senses.length === 0 ? findLookupComponents(word.zh, lessons ?? [], lesson) : [];
+  const senses = findWordSenses(word, exact).filter((sense) => sense.meaning.trim().length > 0);
+  const hasKoreanSense = senses.length > 0;
+  const lookupReady = lessons !== null || loadFailed;
+  const aiGloss = !hasKoreanSense && lookupReady ? findAiGloss(word) : null;
+  const components = hasKoreanSense ? [] : findLookupComponents(word.zh, lessons ?? [], lesson);
   const primary = senses[0];
   const otherSenses = senses.slice(1);
-  const pinyin = word.pinyin || primary?.pinyin || '';
+  const aiPrimary = aiGloss?.glosses[0] ?? '';
+  const aiOtherGlosses = aiGloss?.glosses.slice(1) ?? [];
+  const pinyin = word.pinyin || primary?.pinyin || aiGloss?.pinyin || '';
   const activeReading = pinyinKey(pinyin);
   const primarySource = primary?.source;
   const hanjaNote = primarySource?.vocab.hanjaNote;
@@ -132,6 +137,26 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
         </div>
         <div className="space-y-3 px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
           {primary && <p className="text-base font-medium">{primary.meaning}</p>}
+          {aiGloss && (
+            <section aria-label="AI 생성 뜻" className="rounded-xl border border-accent/50 bg-accent/10 p-3">
+              <p className="text-xs font-semibold text-accent">AI 생성 뜻 · 틀릴 수 있음</p>
+              <p className="mt-1 text-base font-medium">{aiPrimary}</p>
+              {aiOtherGlosses.length > 0 && (
+                <details className="group mt-1">
+                  <summary className={disclosureClassName}>
+                    <span className="group-open:hidden">다른 뜻 {aiOtherGlosses.length}개</span>
+                    <span className="hidden group-open:inline">다른 뜻 접기</span>
+                  </summary>
+                  <ol aria-label="AI 생성 다른 뜻" className="mt-1 list-decimal space-y-2 pl-5 marker:text-muted">
+                    {aiOtherGlosses.map((gloss, index) => (
+                      <li key={`${gloss}:${index}`} className="text-sm">{gloss}</li>
+                    ))}
+                  </ol>
+                </details>
+              )}
+              <p className="mt-2 text-xs text-muted">AI가 문맥을 바탕으로 만든 초안이며 언어 전문가 검증 전입니다.</p>
+            </section>
+          )}
           {hanjaNote && <p className="text-sm text-muted">{hanjaNote}</p>}
           {otherSenses.length > 0 && (
             <details className="group">
@@ -154,7 +179,7 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
           {components.length > 0 && (
             <section className="space-y-2">
               <h3 className="text-sm font-semibold text-muted">구성 어휘</h3>
-              <p className="text-xs text-muted">표제어 뜻이 없어 구성 단어의 뜻을 보여 줍니다.</p>
+              <p className="text-xs text-muted">표제어 뜻을 찾지 못해 구성 단어의 뜻을 함께 보여 줍니다.</p>
               <ul className="space-y-2">
                 {components.map((component, index) => (
                   <li key={`${component.word}:${index}`} className="rounded-xl border border-divider bg-surface p-3">
@@ -199,7 +224,7 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
           )}
           {lessons === null && !loadFailed && <p role="status" className="text-sm text-muted">어휘 찾는 중…</p>}
           {loadFailed && <p role="status" className="text-sm text-muted">다른 과의 어휘를 불러오지 못했어요.</p>}
-          {(lessons !== null || loadFailed) && senses.length === 0 && components.length === 0 && related.length === 0 && (
+          {(lessons !== null || loadFailed) && !hasKoreanSense && !aiGloss && components.length === 0 && related.length === 0 && (
             <p className="text-sm text-muted">{loadFailed ? '이 과에' : '교재에'} 등록된 어휘가 없어요.</p>
           )}
         </div>
