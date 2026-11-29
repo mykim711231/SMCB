@@ -1,0 +1,2176 @@
+{
+  "schemaVersion": 1,
+  "app": "SMCB",
+  "entries": [
+    {
+      "entryId": "vol1_02_v3",
+      "word": "拜拜",
+      "hanjaNote": "음역: 영어 bye-bye를 음차한 인사말",
+      "example": {
+        "zh": "老师，拜拜！",
+        "pinyin": "Lǎoshī, bàibài!",
+        "ko": "선생님, 안녕히 계세요!"
+      }
+    },
+    {
+      "entryId": "vol1_02_v5",
+      "word": "造",
+      "hanjaNote": "造(지을 조) → 짓다, 만들다"
+    },
+    {
+      "entryId": "vol1_02_v9",
+      "word": "靠",
+      "hanjaNote": "靠(기댈 고) → 기대다, 의지하다"
+    },
+    {
+      "entryId": "vol1_03_v6",
+      "word": "所V的",
+      "hanjaNote": "문형: 所(바 소)+동사+的(어조사 적) → …하는 바(것)"
+    },
+    {
+      "entryId": "vol1_04_v3",
+      "word": "为的是",
+      "hanjaNote": "문형: 为(위할 위)+的(어조사 적)+是(이 시) → …하기 위해서이다"
+    },
+    {
+      "entryId": "vol1_04_v6",
+      "word": "舍己",
+      "hanjaNote": "舍(버릴 사) + 己(자기 기) → 자신을 버리다, 자기희생하다"
+    },
+    {
+      "entryId": "vol1_05_v3",
+      "word": "至",
+      "hanjaNote": "至(이를 지) → 이르다, …에 이르기까지"
+    },
+    {
+      "entryId": "vol1_08_v2",
+      "word": "得到(得着)",
+      "hanjaNote": "得(얻을 득) + 到(이를 도) → 얻다; 得着의 着은 着(붙을 착)"
+    },
+    {
+      "entryId": "vol1_09_v2",
+      "word": "为…祷告",
+      "hanjaNote": "为(위할 위) + 祷(빌 도) + 告(아뢸 고) → …을 위해 기도하다",
+      "example": {
+        "zh": "我为我的家人祷告。",
+        "pinyin": "Wǒ wèi wǒ de jiārén dǎogào.",
+        "ko": "나는 가족을 위해 기도합니다."
+      }
+    },
+    {
+      "entryId": "vol1_12_v1",
+      "word": "曾经V过",
+      "hanjaNote": "문형: 曾(일찍 증)+经(지날 경)+동사+过(지날 과) → …한 적이 있다"
+    },
+    {
+      "entryId": "vol1_12_v3",
+      "word": "乃是",
+      "hanjaNote": "乃(이에 내) + 是(이 시) → 바로 …이다"
+    },
+    {
+      "entryId": "vol1_12_v8",
+      "word": "尽量",
+      "hanjaNote": "尽(다할 진) + 量(헤아릴 량) → 되도록, 가능한 한"
+    },
+    {
+      "entryId": "vol1_12_v10",
+      "word": "为~祷告",
+      "hanjaNote": "为(위할 위) + 祷(빌 도) + 告(아뢸 고) → …을 위해 기도하다"
+    },
+    {
+      "entryId": "vol1_13_v5",
+      "word": "奉献",
+      "hanjaNote": "奉(받들 봉) + 献(드릴 헌) → 바치다, 헌신하다",
+      "example": {
+        "zh": "他把一生奉献给神。",
+        "pinyin": "Tā bǎ yìshēng fèngxiàn gěi Shén.",
+        "ko": "그는 일생을 하나님께 바쳤습니다."
+      }
+    },
+    {
+      "entryId": "vol1_13_v6",
+      "word": "献(给)",
+      "hanjaNote": "献(드릴 헌) + 给(줄 급) → (…에게) 바치다"
+    },
+    {
+      "entryId": "vol1_13_v8",
+      "word": "洗礼",
+      "hanjaNote": "洗(씻을 세) + 礼(예도 례) → 세례",
+      "example": {
+        "zh": "耶稣受了洗礼。",
+        "pinyin": "Yēsū shòu le xǐlǐ.",
+        "ko": "예수님께서 세례를 받으셨습니다."
+      }
+    },
+    {
+      "entryId": "vol1_13_v11",
+      "word": "众人",
+      "hanjaNote": "众(무리 중) + 人(사람 인) → 많은 사람, 모든 사람"
+    },
+    {
+      "entryId": "vol1_13_v12",
+      "word": "面前",
+      "hanjaNote": "面(낯 면) + 前(앞 전) → 앞, 면전"
+    },
+    {
+      "entryId": "vol1_14_v4",
+      "word": "基督教",
+      "hanjaNote": "基督(基 터 기·督 감독할 독) + 教(가르칠 교) → 기독교"
+    },
+    {
+      "entryId": "vol1_14_v7",
+      "word": "改",
+      "hanjaNote": "改(고칠 개) → 고치다, 바꾸다"
+    },
+    {
+      "entryId": "vol1_14_v9",
+      "word": "启示录",
+      "hanjaNote": "启(열 계) + 示(보일 시) + 录(기록할 록) → 계시록(요한계시록)",
+      "example": {
+        "zh": "启示录是圣经的最后一卷。",
+        "pinyin": "Qǐshìlù shì Shèngjīng de zuìhòu yí juàn.",
+        "ko": "요한계시록은 성경의 마지막 책입니다."
+      }
+    },
+    {
+      "entryId": "vol1_15_v3",
+      "word": "约翰一书",
+      "hanjaNote": "约翰(约 맺을 약·翰 날개 한) + 一(한 일) + 书(글 서) → 요한일서"
+    },
+    {
+      "entryId": "vol1_16_v3",
+      "word": "钉死",
+      "hanjaNote": "钉(못 정) + 死(죽을 사) → 십자가에 못 박아 죽이다"
+    },
+    {
+      "entryId": "vol1_16_v6",
+      "word": "之",
+      "hanjaNote": "之(갈 지) → …의"
+    },
+    {
+      "entryId": "vol1_16_v9",
+      "word": "当",
+      "hanjaNote": "当(마땅 당) → 마땅히 …해야 하다; …일 때",
+      "example": {
+        "zh": "我们当孝敬父母。",
+        "pinyin": "Wǒmen dāng xiàojìng fùmǔ.",
+        "ko": "우리는 마땅히 부모를 공경해야 합니다."
+      }
+    },
+    {
+      "entryId": "vol2_02_v4",
+      "word": "能够",
+      "hanjaNote": "能(능할 능) + 够(넉넉할 구) → …할 수 있다"
+    },
+    {
+      "entryId": "vol2_02_v7",
+      "word": "暗",
+      "hanjaNote": "暗(어두울 암) → 어둡다",
+      "example": {
+        "zh": "天暗了，我们回家吧。",
+        "pinyin": "Tiān àn le, wǒmen huí jiā ba.",
+        "ko": "날이 어두워졌으니 집에 갑시다."
+      }
+    },
+    {
+      "entryId": "vol2_02_v9",
+      "word": "感到",
+      "hanjaNote": "感(느낄 감) + 到(이를 도) → 느끼다"
+    },
+    {
+      "entryId": "vol2_02_v10",
+      "word": "片",
+      "hanjaNote": "片(조각 편) → 조각, 편",
+      "example": {
+        "zh": "他吃了一片面包。",
+        "pinyin": "Tā chī le yí piàn miànbāo.",
+        "ko": "그는 빵 한 조각을 먹었습니다."
+      }
+    },
+    {
+      "entryId": "vol2_02_v13",
+      "word": "亮",
+      "hanjaNote": "亮(밝을 량) → 밝다"
+    },
+    {
+      "entryId": "vol2_03_v4",
+      "word": "感觉到",
+      "hanjaNote": "感(느낄 감) + 觉(깨달을 각) + 到(이를 도) → 느끼다"
+    },
+    {
+      "entryId": "vol2_03_v10",
+      "word": "足够",
+      "hanjaNote": "足(족할 족) + 够(넉넉할 구) → 충분하다",
+      "example": {
+        "zh": "这些食物足够了。",
+        "pinyin": "Zhèxiē shíwù zúgòu le.",
+        "ko": "이 음식은 충분합니다."
+      }
+    },
+    {
+      "entryId": "vol2_03_v11",
+      "word": "不足",
+      "hanjaNote": "不(아닐 불) + 足(족할 족) → 부족하다"
+    },
+    {
+      "entryId": "vol2_03_v13",
+      "word": "快乐",
+      "hanjaNote": "快(쾌할 쾌) + 乐(즐길 락) → 즐겁다, 행복하다"
+    },
+    {
+      "entryId": "vol2_04_v1",
+      "word": "地上的事",
+      "hanjaNote": "地(땅 지) + 上(위 상) + 事(일 사) → 땅의 일, 세상 일"
+    },
+    {
+      "entryId": "vol2_04_v2",
+      "word": "以…为念",
+      "hanjaNote": "문형: 以(써 이)…为(삼을 위)念(생각할 념) → …을 마음에 두다",
+      "example": {
+        "zh": "我们要以别人的需要为念。",
+        "pinyin": "Wǒmen yào yǐ biérén de xūyào wéi niàn.",
+        "ko": "우리는 다른 사람의 필요를 마음에 두어야 합니다."
+      }
+    },
+    {
+      "entryId": "vol2_04_v4",
+      "word": "许多",
+      "hanjaNote": "许(허락 허) + 多(많을 다) → 많은"
+    },
+    {
+      "entryId": "vol2_04_v6",
+      "word": "直到",
+      "hanjaNote": "直(곧을 직) + 到(이를 도) → …까지"
+    },
+    {
+      "entryId": "vol2_04_v8",
+      "word": "亲爱",
+      "hanjaNote": "亲(친할 친) + 爱(사랑 애) → 사랑하는",
+      "example": {
+        "zh": "亲爱的弟兄，你好！",
+        "pinyin": "Qīn'ài de dìxiōng, nǐ hǎo!",
+        "ko": "사랑하는 형제님, 안녕하세요!"
+      }
+    },
+    {
+      "entryId": "vol2_05_v5",
+      "word": "变",
+      "hanjaNote": "变(변할 변) → 변하다",
+      "example": {
+        "zh": "天气变了。",
+        "pinyin": "Tiānqì biàn le.",
+        "ko": "날씨가 변했습니다."
+      }
+    },
+    {
+      "entryId": "vol2_05_v6",
+      "word": "变成",
+      "hanjaNote": "变(변할 변) + 成(이룰 성) → …이 되다",
+      "example": {
+        "zh": "水变成了酒。",
+        "pinyin": "Shuǐ biànchéng le jiǔ.",
+        "ko": "물이 포도주가 되었습니다."
+      }
+    },
+    {
+      "entryId": "vol2_05_v7",
+      "word": "改变",
+      "hanjaNote": "改(고칠 개) + 变(변할 변) → 변화시키다, 바꾸다"
+    },
+    {
+      "entryId": "vol2_05_v10",
+      "word": "如何",
+      "hanjaNote": "如(같을 여) + 何(어찌 하) → 어떻게"
+    },
+    {
+      "entryId": "vol2_06_v2",
+      "word": "判死刑",
+      "hanjaNote": "判(판결할 판) + 死(죽을 사) + 刑(형벌 형) → 사형을 선고하다"
+    },
+    {
+      "entryId": "vol2_06_v5",
+      "word": "眼睛",
+      "hanjaNote": "眼(눈 안) + 睛(눈동자 정) → 눈"
+    },
+    {
+      "entryId": "vol2_06_v6",
+      "word": "在…的眼中",
+      "hanjaNote": "在(있을 재) + 眼(눈 안) + 中(가운데 중) → …의 눈에, …의 관점에서",
+      "example": {
+        "zh": "在神的眼中，我们都是宝贵的。",
+        "pinyin": "Zài Shén de yǎnzhōng, wǒmen dōu shì bǎoguì de.",
+        "ko": "하나님의 눈에 우리는 모두 소중합니다."
+      }
+    },
+    {
+      "entryId": "vol2_06_v9",
+      "word": "场",
+      "hanjaNote": "场(마당 장) → 장면, 차례"
+    },
+    {
+      "entryId": "vol2_07_v4",
+      "word": "行神迹",
+      "hanjaNote": "行(행할 행) + 神(귀신 신) + 迹(자취 적) → 기적을 행하다",
+      "example": {
+        "zh": "耶稣在城里行神迹。",
+        "pinyin": "Yēsū zài chéng lǐ xíng shénjì.",
+        "ko": "예수님께서 성에서 기적을 행하셨습니다."
+      }
+    },
+    {
+      "entryId": "vol2_07_v7",
+      "word": "医治",
+      "hanjaNote": "医(의원 의) + 治(다스릴 치) → 치료하다"
+    },
+    {
+      "entryId": "vol2_07_v10",
+      "word": "矢丧",
+      "hanjaNote": "오기 추정: 矢(화살 시)는 失(잃을 실)의 오기이고 丧(잃을 상) → 상실하다",
+      "example": {
+        "zh": "人子来寻找失丧的人。",
+        "pinyin": "Rénzǐ lái xúnzhǎo shīsàng de rén.",
+        "ko": "인자가 잃어버린 자를 찾으러 오셨습니다."
+      }
+    },
+    {
+      "entryId": "vol2_08_v1",
+      "word": "受死",
+      "hanjaNote": "受(받을 수) + 死(죽을 사) → 죽음을 당하다",
+      "example": {
+        "zh": "基督为我们受死。",
+        "pinyin": "Jīdū wèi wǒmen shòusǐ.",
+        "ko": "그리스도께서 우리를 위해 죽음을 당하셨습니다."
+      }
+    },
+    {
+      "entryId": "vol2_08_v3",
+      "word": "不至于",
+      "hanjaNote": "不(아닐 불) + 至(이를 지) + 于(어조사 우) → …에 이르지 않다",
+      "example": {
+        "zh": "信他的人不至于灭亡。",
+        "pinyin": "Xìn tā de rén bú zhìyú mièwáng.",
+        "ko": "그를 믿는 사람은 멸망에 이르지 않습니다."
+      }
+    },
+    {
+      "entryId": "vol2_08_v5",
+      "word": "反(而)",
+      "hanjaNote": "反(돌이킬 반) + 而(말 이을 이) → 오히려",
+      "example": {
+        "zh": "他不但没有生气，反而笑了。",
+        "pinyin": "Tā búdàn méiyǒu shēngqì, fǎn'ér xiào le.",
+        "ko": "그는 화내지 않았을 뿐 아니라 오히려 웃었습니다."
+      }
+    },
+    {
+      "entryId": "vol2_08_v7",
+      "word": "流",
+      "hanjaNote": "流(흐를 류) → 흐르다"
+    },
+    {
+      "entryId": "vol2_08_v11",
+      "word": "成为",
+      "hanjaNote": "成(이룰 성) + 为(될 위) → …이 되다"
+    },
+    {
+      "entryId": "vol2_08_v12",
+      "word": "伟大",
+      "hanjaNote": "伟(클 위) + 大(큰 대) → 위대하다"
+    },
+    {
+      "entryId": "vol2_10_v2",
+      "word": "与",
+      "hanjaNote": "与(더불 여) → …와 / 과"
+    },
+    {
+      "entryId": "vol2_10_v3",
+      "word": "一起",
+      "hanjaNote": "一(한 일) + 起(일어날 기) → 함께"
+    },
+    {
+      "entryId": "vol2_10_v5",
+      "word": "后来",
+      "hanjaNote": "后(뒤 후) + 来(올 래) → 그 후, 뒤에"
+    },
+    {
+      "entryId": "vol2_11_v3",
+      "word": "人生",
+      "hanjaNote": "人(사람 인) + 生(날 생) → 인생"
+    },
+    {
+      "entryId": "vol2_12_v7",
+      "word": "极大",
+      "hanjaNote": "极(다할 극) + 大(큰 대) → 매우 크다, 지극하다"
+    },
+    {
+      "entryId": "vol2_12_v8",
+      "word": "它",
+      "hanjaNote": "它(그것 타) → 그것"
+    },
+    {
+      "entryId": "vol2_13_v2",
+      "word": "过去",
+      "hanjaNote": "过(지날 과) + 去(갈 거) → 과거; 지나가다"
+    },
+    {
+      "entryId": "vol2_14_v1",
+      "word": "步",
+      "hanjaNote": "步(걸음 보) → 걸음",
+      "example": {
+        "zh": "他向前走了一步。",
+        "pinyin": "Tā xiàng qián zǒu le yí bù.",
+        "ko": "그는 앞으로 한 걸음 걸었습니다."
+      }
+    },
+    {
+      "entryId": "vol2_15_v3",
+      "word": "扣门",
+      "hanjaNote": "扣(두드릴 구) + 门(문 문) → 문을 두드리다",
+      "example": {
+        "zh": "有人在扣门。",
+        "pinyin": "Yǒu rén zài kòumén.",
+        "ko": "누군가 문을 두드리고 있습니다."
+      }
+    },
+    {
+      "entryId": "vol2_16_v4",
+      "word": "永不+v",
+      "hanjaNote": "문형: 永(길 영)+不(아닐 불)+동사 → 결코 …하지 않다",
+      "example": {
+        "zh": "神的话永不改变。",
+        "pinyin": "Shén de huà yǒng bù gǎibiàn.",
+        "ko": "하나님의 말씀은 결코 변하지 않습니다."
+      }
+    },
+    {
+      "entryId": "vol2_17_v2",
+      "word": "不断地",
+      "hanjaNote": "不(아닐 불) + 断(끊을 단) + 地(어조사 지) → 끊임없이"
+    },
+    {
+      "entryId": "vol2_17_v5",
+      "word": "证据",
+      "hanjaNote": "证(증거 증) + 据(근거 거) → 증거",
+      "example": {
+        "zh": "这就是他爱我们的证据。",
+        "pinyin": "Zhè jiùshì tā ài wǒmen de zhèngjù.",
+        "ko": "이것이 그분께서 우리를 사랑하신 증거입니다."
+      }
+    },
+    {
+      "entryId": "vol3_01_v1",
+      "word": "马太",
+      "hanjaNote": "음역: 马太(马 말 마·太 클 태) → 마태(Matthew)"
+    },
+    {
+      "entryId": "vol3_01_v3",
+      "word": "母亲",
+      "hanjaNote": "母(어미 모) + 亲(친할 친) → 어머니"
+    },
+    {
+      "entryId": "vol3_01_v4",
+      "word": "马利亚",
+      "hanjaNote": "음역: 马利亚(马 말 마·利 이로울 리·亚 버금 아) → 마리아(Maria)"
+    },
+    {
+      "entryId": "vol3_01_v7",
+      "word": "给起名叫",
+      "hanjaNote": "给(줄 급) + 起(일으킬 기) + 名(이름 명) + 叫(부를 규) → …라고 이름을 지어 주다",
+      "example": {
+        "zh": "他们给他起名叫耶稣。",
+        "pinyin": "Tāmen gěi tā qǐmíng jiào Yēsū.",
+        "ko": "그들은 그에게 예수라고 이름을 지어 주었습니다."
+      }
+    },
+    {
+      "entryId": "vol3_01_v9",
+      "word": "天主教",
+      "hanjaNote": "天(하늘 천) + 主(주인 주) + 教(가르칠 교) → 천주교"
+    },
+    {
+      "entryId": "vol3_02_v1",
+      "word": "约瑟",
+      "hanjaNote": "음역: 约瑟(约 맺을 약·瑟 큰 거문고 슬) → 요셉(Joseph)"
+    },
+    {
+      "entryId": "vol3_02_v2",
+      "word": "丈夫",
+      "hanjaNote": "丈(어른 장) + 夫(사내 부) → 남편"
+    },
+    {
+      "entryId": "vol3_02_v3",
+      "word": "娶",
+      "hanjaNote": "娶(장가들 취) → (아내를) 맞이하다, 장가들다"
+    },
+    {
+      "entryId": "vol3_02_v5",
+      "word": "休妻",
+      "hanjaNote": "休(그칠 휴) + 妻(아내 처) → 아내를 내쫓다, 이혼하다"
+    },
+    {
+      "entryId": "vol3_02_v6",
+      "word": "思念",
+      "hanjaNote": "思(생각 사) + 念(생각 념) → 생각하다, 그리워하다"
+    },
+    {
+      "entryId": "vol3_02_v8",
+      "word": "梦",
+      "hanjaNote": "梦(꿈 몽) → 꿈"
+    },
+    {
+      "entryId": "vol3_02_v10",
+      "word": "妻子",
+      "hanjaNote": "妻(아내 처) + 子(아들 자) → 아내"
+    },
+    {
+      "entryId": "vol3_02_v11",
+      "word": "同房",
+      "hanjaNote": "同(같을 동) + 房(방 방) → 동침하다"
+    },
+    {
+      "entryId": "vol3_02_v12",
+      "word": "等",
+      "hanjaNote": "等(기다릴 등) → 기다리다"
+    },
+    {
+      "entryId": "vol3_03_v1",
+      "word": "犹太国",
+      "hanjaNote": "犹太(犹 오히려 유·太 클 태) + 国(나라 국) → 유대국"
+    },
+    {
+      "entryId": "vol3_03_v2",
+      "word": "犹太人",
+      "hanjaNote": "犹太(犹 오히려 유·太 클 태) + 人(사람 인) → 유대인"
+    },
+    {
+      "entryId": "vol3_03_v3",
+      "word": "当中",
+      "hanjaNote": "当(당할 당) + 中(가운데 중) → 가운데"
+    },
+    {
+      "entryId": "vol3_03_v4",
+      "word": "耶路撒冷",
+      "hanjaNote": "음역: 히브리어 '예루살렘'을 한자로 옮긴 성경 지명"
+    },
+    {
+      "entryId": "vol3_03_v5",
+      "word": "京",
+      "hanjaNote": "京(서울 경) → 서울, 수도",
+      "example": {
+        "zh": "他们进了京城。",
+        "pinyin": "Tāmen jìn le jīngchéng.",
+        "ko": "그들은 수도에 들어갔습니다."
+      }
+    },
+    {
+      "entryId": "vol3_03_v8",
+      "word": "星(星)",
+      "hanjaNote": "星(별 성) → 별",
+      "example": {
+        "zh": "天上有很多星星。",
+        "pinyin": "Tiānshàng yǒu hěn duō xīngxing.",
+        "ko": "하늘에 별이 많이 있습니다."
+      }
+    },
+    {
+      "entryId": "vol3_03_v9",
+      "word": "像",
+      "hanjaNote": "像(모양 상) → 닮은 모습, …처럼",
+      "example": {
+        "zh": "他长得像他父亲。",
+        "pinyin": "Tā zhǎng de xiàng tā fùqīn.",
+        "ko": "그는 아버지를 닮았습니다."
+      }
+    },
+    {
+      "entryId": "vol3_03_v10",
+      "word": "往",
+      "hanjaNote": "往(갈 왕) → 가다, …쪽으로"
+    },
+    {
+      "entryId": "vol3_03_v12",
+      "word": "彼此对问",
+      "hanjaNote": "彼(저 피) 此(이 차) 對(대할 대) 問(물을 문) → 서로 묻다"
+    },
+    {
+      "entryId": "vol3_04_v5",
+      "word": "直",
+      "hanjaNote": "直(곧을 직) → 곧다, 곧장",
+      "example": {
+        "zh": "你直走就到了。",
+        "pinyin": "Nǐ zhí zǒu jiù dào le.",
+        "ko": "곧장 가면 도착합니다."
+      }
+    },
+    {
+      "entryId": "vol3_04_v6",
+      "word": "直行到",
+      "hanjaNote": "直(곧을 직) 行(갈 행) 到(이를 도) → 곧장 가서 …에 이르다"
+    },
+    {
+      "entryId": "vol3_04_v7",
+      "word": "停",
+      "hanjaNote": "停(머무를 정) → 멈추다"
+    },
+    {
+      "entryId": "vol3_04_v9",
+      "word": "进",
+      "hanjaNote": "進(나아갈 진) → 나아가다, 들어가다"
+    },
+    {
+      "entryId": "vol3_04_v10",
+      "word": "拿",
+      "hanjaNote": "拿(잡을 나) → 잡다, 가지다",
+      "example": {
+        "zh": "他手里拿着一本书。",
+        "pinyin": "Tā shǒu lǐ ná zhe yì běn shū.",
+        "ko": "그는 손에 책 한 권을 들고 있습니다."
+      }
+    },
+    {
+      "entryId": "vol3_05_v1",
+      "word": "带",
+      "hanjaNote": "帶(띠 대) → 띠, 데리고 가다"
+    },
+    {
+      "entryId": "vol3_05_v2",
+      "word": "逃跑",
+      "hanjaNote": "逃(도망할 도) 跑(달릴 포) → 도망쳐 달아나다"
+    },
+    {
+      "entryId": "vol3_05_v6",
+      "word": "岁",
+      "hanjaNote": "歲(해 세) → 해, 나이"
+    },
+    {
+      "entryId": "vol3_05_v7",
+      "word": "尽",
+      "hanjaNote": "盡(다할 진) → 다하다, 모두"
+    },
+    {
+      "entryId": "vol3_05_v8",
+      "word": "杀尽",
+      "hanjaNote": "殺(죽일 살) 盡(다할 진) → 다 죽이다"
+    },
+    {
+      "entryId": "vol3_05_v10",
+      "word": "害",
+      "hanjaNote": "害(해할 해) → 해치다",
+      "example": {
+        "zh": "你不要害别人。",
+        "pinyin": "Nǐ búyào hài biéren.",
+        "ko": "남을 해치지 마세요."
+      }
+    },
+    {
+      "entryId": "vol3_06_v1",
+      "word": "从前",
+      "hanjaNote": "從(좇을 종) 前(앞 전) → 앞서 지나간 때, 옛날"
+    },
+    {
+      "entryId": "vol3_06_v3",
+      "word": "省",
+      "hanjaNote": "省(살필 성) → 살피다; 행정 구역 '성'"
+    },
+    {
+      "entryId": "vol3_06_v4",
+      "word": "犹大",
+      "hanjaNote": "음역: '유다(Judah)'를 한자로 옮긴 성경 인명·지명"
+    },
+    {
+      "entryId": "vol3_06_v5",
+      "word": "撒玛利亚",
+      "hanjaNote": "음역: '사마리아(Samaria)'를 한자로 옮긴 지명"
+    },
+    {
+      "entryId": "vol3_06_v6",
+      "word": "加利利",
+      "hanjaNote": "음역: '갈릴리(Galilee)'를 한자로 옮긴 지명"
+    },
+    {
+      "entryId": "vol3_06_v7",
+      "word": "座",
+      "hanjaNote": "座(자리 좌) → 자리, 건물을 세는 단위",
+      "example": {
+        "zh": "这座教堂很大。",
+        "pinyin": "Zhè zuò jiàotáng hěn dà.",
+        "ko": "이 교회당은 매우 큽니다."
+      }
+    },
+    {
+      "entryId": "vol3_06_v8",
+      "word": "一座城",
+      "hanjaNote": "一(한 일) 座(자리 좌) 城(성 성) → 한 채의 성, 한 도시"
+    },
+    {
+      "entryId": "vol3_06_v9",
+      "word": "拿撒勒",
+      "hanjaNote": "음역: '나사렛(Nazareth)'를 한자로 옮긴 지명"
+    },
+    {
+      "entryId": "vol3_06_v10",
+      "word": "长",
+      "hanjaNote": "長(길 장) → 길다, 자라다",
+      "example": {
+        "zh": "小树长高了。",
+        "pinyin": "Xiǎoshù zhǎng gāo le.",
+        "ko": "어린 나무가 자랐습니다."
+      }
+    },
+    {
+      "entryId": "vol3_06_v12",
+      "word": "河",
+      "hanjaNote": "河(물 하) → 강"
+    },
+    {
+      "entryId": "vol3_07_v1",
+      "word": "领",
+      "hanjaNote": "領(거느릴 령) → 거느리다, 인도하다",
+      "example": {
+        "zh": "耶稣领他们上山。",
+        "pinyin": "Yēsū lǐng tāmen shàng shān.",
+        "ko": "예수님께서 그들을 산으로 인도하셨습니다."
+      }
+    },
+    {
+      "entryId": "vol3_07_v2",
+      "word": "领洗",
+      "hanjaNote": "領(거느릴 령) 洗(씻을 세) → 씻는 예를 받다, 세례를 받다"
+    },
+    {
+      "entryId": "vol3_07_v4",
+      "word": "留下",
+      "hanjaNote": "留(머무를 류) 下(아래 하) → 남겨 두다"
+    },
+    {
+      "entryId": "vol3_07_v6",
+      "word": "表明",
+      "hanjaNote": "表(겉 표) 明(밝을 명) → 겉으로 밝히다, 나타내다"
+    },
+    {
+      "entryId": "vol3_07_v8",
+      "word": "保罗",
+      "hanjaNote": "음역: '바울(Paulus)'을 한자로 옮긴 인명"
+    },
+    {
+      "entryId": "vol3_07_v9",
+      "word": "罗马书",
+      "hanjaNote": "음역: '로마(Roma)' + 書(글 서) → 로마서",
+      "example": {
+        "zh": "我们正在读罗马书。",
+        "pinyin": "Wǒmen zhèngzài dú Luómǎshū.",
+        "ko": "우리는 지금 로마서를 읽고 있습니다."
+      }
+    },
+    {
+      "entryId": "vol3_07_v10",
+      "word": "岂",
+      "hanjaNote": "豈(어찌 기) → 어찌",
+      "example": {
+        "zh": "神的爱岂会改变？",
+        "pinyin": "Shén de ài qǐ huì gǎibiàn?",
+        "ko": "하나님의 사랑이 어찌 변하겠습니까?"
+      }
+    },
+    {
+      "entryId": "vol3_07_v11",
+      "word": "岂不知",
+      "hanjaNote": "豈(어찌 기) 不(아니 불) 知(알 지) → 어찌 알지 못하겠는가"
+    },
+    {
+      "entryId": "vol3_07_v12",
+      "word": "归入",
+      "hanjaNote": "歸(돌아갈 귀) 入(들 입) → 돌아 들어가다, 귀속되다"
+    },
+    {
+      "entryId": "vol3_07_v13",
+      "word": "洗礼",
+      "hanjaNote": "洗(씻을 세) 禮(예도 례) → 씻는 예식, 세례",
+      "example": {
+        "zh": "他接受了洗礼。",
+        "pinyin": "Tā jiēshòu le xǐlǐ.",
+        "ko": "그는 세례를 받았습니다."
+      }
+    },
+    {
+      "entryId": "vol3_07_v14",
+      "word": "礼",
+      "hanjaNote": "禮(예도 례) → 예, 예식"
+    },
+    {
+      "entryId": "vol3_07_v15",
+      "word": "当",
+      "hanjaNote": "문형: 當(마땅 당) → 마땅히 …해야 하다; …일 때",
+      "example": {
+        "zh": "当你有困难时，可以祷告。",
+        "pinyin": "Dāng nǐ yǒu kùnnan shí, kěyǐ dǎogào.",
+        "ko": "어려울 때 기도할 수 있습니다."
+      }
+    },
+    {
+      "entryId": "vol3_07_v16",
+      "word": "实实在在地",
+      "hanjaNote": "實(열매 실)과 在(있을 재)를 겹친 實實在在에 地(어조사 지)를 붙여 → 참으로, 실로"
+    },
+    {
+      "entryId": "vol3_08_v1",
+      "word": "引到",
+      "hanjaNote": "引(끌 인) 到(이를 도) → 이끌어 …에 이르게 하다"
+    },
+    {
+      "entryId": "vol3_08_v5",
+      "word": "饿",
+      "hanjaNote": "餓(주릴 아) → 배고프다"
+    },
+    {
+      "entryId": "vol3_08_v6",
+      "word": "石头",
+      "hanjaNote": "石(돌 석) 頭(머리 두) → 돌"
+    },
+    {
+      "entryId": "vol3_08_v7",
+      "word": "变",
+      "hanjaNote": "變(변할 변) → 변하다",
+      "example": {
+        "zh": "世界一直在变。",
+        "pinyin": "Shìjiè yìzhí zài biàn.",
+        "ko": "세상은 계속 변하고 있습니다."
+      }
+    },
+    {
+      "entryId": "vol3_08_v8",
+      "word": "变成",
+      "hanjaNote": "變(변할 변) 成(이룰 성) → 변하여 …이 되다",
+      "example": {
+        "zh": "他变成了一个新的人。",
+        "pinyin": "Tā biànchéng le yí ge xīn de rén.",
+        "ko": "그는 새로운 사람이 되었습니다."
+      }
+    },
+    {
+      "entryId": "vol3_08_v11",
+      "word": "(倚)靠",
+      "hanjaNote": "倚(의지할 의) 靠(의지할 고) → 의지하다",
+      "example": {
+        "zh": "我们要依靠神。",
+        "pinyin": "Wǒmen yào yīkào Shén.",
+        "ko": "우리는 하나님을 의지해야 합니다."
+      }
+    },
+    {
+      "entryId": "vol3_09_v1",
+      "word": "马可",
+      "hanjaNote": "음역: '마가(Marcus)'를 한자로 옮긴 인명",
+      "example": {
+        "zh": "马可写了马可福音。",
+        "pinyin": "Mǎkě xiě le Mǎkě Fúyīn.",
+        "ko": "마가는 마가복음을 썼습니다."
+      }
+    },
+    {
+      "entryId": "vol3_09_v3",
+      "word": "海边",
+      "hanjaNote": "海(바다 해) 邊(가 변) → 바닷가"
+    },
+    {
+      "entryId": "vol3_09_v4",
+      "word": "西门",
+      "hanjaNote": "음역: '시몬(Simeon)'을 한자로 옮긴 인명"
+    },
+    {
+      "entryId": "vol3_09_v5",
+      "word": "兄弟",
+      "hanjaNote": "兄(형 형) 弟(아우 제) → 형제"
+    },
+    {
+      "entryId": "vol3_09_v7",
+      "word": "安得烈",
+      "hanjaNote": "음역: '안드레(Andreas)'를 한자로 옮긴 인명"
+    },
+    {
+      "entryId": "vol3_09_v8",
+      "word": "网",
+      "hanjaNote": "網(그물 망) → 그물"
+    },
+    {
+      "entryId": "vol3_09_v10",
+      "word": "本是",
+      "hanjaNote": "本(근본 본) 是(이 시) → 본래 …이다"
+    },
+    {
+      "entryId": "vol3_09_v11",
+      "word": "打鱼的",
+      "hanjaNote": "打(칠 타) 魚(물고기 어) 的(어조사 적) → 고기 잡는 사람, 어부"
+    },
+    {
+      "entryId": "vol3_09_v12",
+      "word": "打鱼",
+      "hanjaNote": "打(칠 타) 魚(물고기 어) → 고기를 잡다"
+    },
+    {
+      "entryId": "vol3_09_v14",
+      "word": "叫",
+      "hanjaNote": "叫(부를 규) → 부르다",
+      "example": {
+        "zh": "耶稣叫了他的门徒。",
+        "pinyin": "Yēsū jiào le tā de méntú.",
+        "ko": "예수님께서 제자들을 부르셨습니다."
+      }
+    },
+    {
+      "entryId": "vol3_09_v15",
+      "word": "如",
+      "hanjaNote": "如(같을 여) → …처럼, …같이"
+    },
+    {
+      "entryId": "vol3_09_v16",
+      "word": "得人如得鱼",
+      "hanjaNote": "得(얻을 득) 人(사람 인) 如(같을 여) 得(얻을 득) 魚(물고기 어) → 사람 얻기를 물고기 얻듯 하다"
+    },
+    {
+      "entryId": "vol3_09_v17",
+      "word": "刻",
+      "hanjaNote": "刻(새길 각) → 새기다; 새긴 눈금만큼의 짧은 시간, 순간",
+      "example": {
+        "zh": "那一刻，他哭了。",
+        "pinyin": "Nà yíkè, tā kū le.",
+        "ko": "그 순간, 그는 울었습니다."
+      }
+    },
+    {
+      "entryId": "vol3_09_v19",
+      "word": "舍网",
+      "hanjaNote": "捨(버릴 사) 網(그물 망) → 그물을 버리다",
+      "example": {
+        "zh": "他们立刻舍网跟从耶稣。",
+        "pinyin": "Tāmen lìkè shě wǎng gēncóng Yēsū.",
+        "ko": "그들은 즉시 그물을 버리고 예수를 따랐습니다."
+      }
+    },
+    {
+      "entryId": "vol3_09_v20",
+      "word": "立",
+      "hanjaNote": "立(설 립) → 서다, 세우다",
+      "example": {
+        "zh": "神立了这约。",
+        "pinyin": "Shén lì le zhè yuē.",
+        "ko": "하나님께서 이 언약을 세우셨습니다."
+      }
+    },
+    {
+      "entryId": "vol3_09_v22",
+      "word": "亲爱",
+      "hanjaNote": "親(친할 친) 愛(사랑 애) → 친하고 사랑하는",
+      "example": {
+        "zh": "亲爱的朋友，平安！",
+        "pinyin": "Qīn'ài de péngyou, píng'ān!",
+        "ko": "사랑하는 친구여, 평안하세요!"
+      }
+    },
+    {
+      "entryId": "vol3_09_v23",
+      "word": "路加",
+      "hanjaNote": "음역: '누가(Lucas)'를 한자로 옮긴 인명",
+      "example": {
+        "zh": "路加是一位医生。",
+        "pinyin": "Lùjiā shì yí wèi yīshēng.",
+        "ko": "누가는 의사였습니다."
+      }
+    },
+    {
+      "entryId": "vol3_10_v1",
+      "word": "奇",
+      "hanjaNote": "奇(기이할 기) → 기이하다, 놀랍다",
+      "example": {
+        "zh": "耶稣在这人身上行了奇事。",
+        "pinyin": "Yēsū zài zhè rén shēnshang xíngle qí shì.",
+        "ko": "예수님께서 이 사람에게 놀라운 일을 행하셨다."
+      }
+    },
+    {
+      "entryId": "vol3_10_v3",
+      "word": "奇怪",
+      "hanjaNote": "奇(기이할 기) 怪(괴이할 괴) → 이상하다"
+    },
+    {
+      "entryId": "vol3_10_v4",
+      "word": "耶利哥",
+      "hanjaNote": "음역: '여리고(Jericho)'를 한자로 옮긴 지명"
+    },
+    {
+      "entryId": "vol3_10_v6",
+      "word": "瞎眼",
+      "hanjaNote": "瞎(눈멀 할) 眼(눈 안) → 소경의 눈",
+      "example": {
+        "zh": "耶稣开了那瞎眼人的眼睛。",
+        "pinyin": "Yēsū kāile nà xiāyǎn rén de yǎnjing.",
+        "ko": "예수님께서 그 소경의 눈을 뜨게 하셨다."
+      }
+    },
+    {
+      "entryId": "vol3_10_v7",
+      "word": "旁",
+      "hanjaNote": "旁(곁 방) → 곁, 옆"
+    },
+    {
+      "entryId": "vol3_10_v8",
+      "word": "声",
+      "hanjaNote": "聲(소리 성) → 소리",
+      "example": {
+        "zh": "天上有声音说。",
+        "pinyin": "Tiānshàng yǒu shēngyīn shuō.",
+        "ko": "하늘에서 소리가 말하였다."
+      }
+    },
+    {
+      "entryId": "vol3_10_v9",
+      "word": "大声",
+      "hanjaNote": "大(큰 대) 聲(소리 성) → 큰 소리, 큰 소리로"
+    },
+    {
+      "entryId": "vol3_10_v11",
+      "word": "大卫",
+      "hanjaNote": "음역: '다윗(David)'을 한자로 옮긴 인명"
+    },
+    {
+      "entryId": "vol3_10_v12",
+      "word": "子孙",
+      "hanjaNote": "子(아들 자) 孫(손자 손) → 자손"
+    },
+    {
+      "entryId": "vol3_10_v14",
+      "word": "罢",
+      "hanjaNote": "문형: 罷(그칠 파) → 그치다; 문장 끝에서 '…하자, …하라'"
+    },
+    {
+      "entryId": "vol3_10_v15",
+      "word": "放心",
+      "hanjaNote": "放(놓을 방) 心(마음 심) → 마음을 놓다, 안심하다"
+    },
+    {
+      "entryId": "vol3_10_v16",
+      "word": "信",
+      "hanjaNote": "信(믿을 신) → 믿다"
+    },
+    {
+      "entryId": "vol3_10_v19",
+      "word": "一路",
+      "hanjaNote": "一(한 일) 路(길 로) → 한길, 가는 길 내내"
+    },
+    {
+      "entryId": "vol3_10_v20",
+      "word": "归…与(给)",
+      "hanjaNote": "문형: 歸(돌아갈 귀) 與(줄 여)·給(줄 급) → …에게 돌리다",
+      "example": {
+        "zh": "愿荣耀归与神。",
+        "pinyin": "Yuàn róngyào guī yǔ Shén.",
+        "ko": "영광이 하나님께 돌아가기를 원합니다."
+      }
+    },
+    {
+      "entryId": "vol3_10_v21",
+      "word": "希奇",
+      "hanjaNote": "希(드물 희) 奇(기이할 기) → 드물고 기이하다, 신기하다"
+    },
+    {
+      "entryId": "vol3_11_v1",
+      "word": "管",
+      "hanjaNote": "管(관리할 관) → 관리하다, 맡다"
+    },
+    {
+      "entryId": "vol3_11_v2",
+      "word": "会堂",
+      "hanjaNote": "會(모일 회) 堂(집 당) → 모이는 집, 회당"
+    },
+    {
+      "entryId": "vol3_11_v4",
+      "word": "按",
+      "hanjaNote": "按(누를 안) → 누르다, 손을 얹다",
+      "example": {
+        "zh": "耶稣按手在他身上。",
+        "pinyin": "Yēsū àn shǒu zài tā shēnshang.",
+        "ko": "예수님께서 그에게 손을 얹으셨다."
+      }
+    },
+    {
+      "entryId": "vol3_11_v5",
+      "word": "家",
+      "hanjaNote": "家(집 가) → 집"
+    },
+    {
+      "entryId": "vol3_11_v6",
+      "word": "哭",
+      "hanjaNote": "哭(울 곡) → 울다"
+    },
+    {
+      "entryId": "vol3_11_v7",
+      "word": "睡着了",
+      "hanjaNote": "睡(졸릴 수) 著(붙을 착) 了(마칠 료) → 잠들었다"
+    },
+    {
+      "entryId": "vol3_11_v10",
+      "word": "撵出去",
+      "hanjaNote": "攆(쫓을 년) 出(날 출) 去(갈 거) → 쫓아내다"
+    },
+    {
+      "entryId": "vol3_11_v11",
+      "word": "所在的",
+      "hanjaNote": "所(바 소) + 在(있을 재) + 的(어조사 적) → 있는 곳"
+    },
+    {
+      "entryId": "vol3_12_v2",
+      "word": "处",
+      "hanjaNote": "处(곳 처) → 곳, 장소",
+      "example": {
+        "zh": "耶稣到了那处就停下来。",
+        "pinyin": "Yēsū dào le nà chù jiù tíng xiàlái.",
+        "ko": "예수님께서 그곳에 이르러 멈추셨다."
+      }
+    },
+    {
+      "entryId": "vol3_12_v4",
+      "word": "早已",
+      "hanjaNote": "早(이를 조) + 已(이미 이) → 이미 오래전에"
+    },
+    {
+      "entryId": "vol3_12_v5",
+      "word": "告诉",
+      "hanjaNote": "告(고할 고) + 诉(하소연할 소) → 알리다, 말하다"
+    },
+    {
+      "entryId": "vol3_12_v6",
+      "word": "原是",
+      "hanjaNote": "原(근원 원) + 是(이 시) → 본래 …이다"
+    },
+    {
+      "entryId": "vol3_12_v8",
+      "word": "再",
+      "hanjaNote": "再(두 재) → 다시"
+    },
+    {
+      "entryId": "vol3_12_v9",
+      "word": "接",
+      "hanjaNote": "接(이을 접) → 맞이하다, 받다"
+    },
+    {
+      "entryId": "vol3_13_v4",
+      "word": "望着天",
+      "hanjaNote": "望(바랄 망) + 着(붙을 착) + 天(하늘 천) → 하늘을 바라보다"
+    },
+    {
+      "entryId": "vol3_13_v6",
+      "word": "递给",
+      "hanjaNote": "递(보낼 체) + 给(줄 급) → 건네주다"
+    },
+    {
+      "entryId": "vol3_14_v1",
+      "word": "提到",
+      "hanjaNote": "提(끌 제) + 到(이를 도) → 언급하다"
+    },
+    {
+      "entryId": "vol3_14_v3",
+      "word": "教门",
+      "hanjaNote": "教(가르칠 교) + 门(문 문) → 교파"
+    },
+    {
+      "entryId": "vol3_14_v5",
+      "word": "守",
+      "hanjaNote": "守(지킬 수) → 지키다"
+    },
+    {
+      "entryId": "vol3_14_v6",
+      "word": "摩西",
+      "hanjaNote": "음역: 히브리어 인명 Moshe를 한자로 옮긴 표기"
+    },
+    {
+      "entryId": "vol3_14_v10",
+      "word": "夫子",
+      "hanjaNote": "夫(사내 부) + 子(아들 자) → 선생"
+    },
+    {
+      "entryId": "vol3_14_v11",
+      "word": "奸淫",
+      "hanjaNote": "奸(간사할 간) + 淫(음란할 음) → 간음"
+    },
+    {
+      "entryId": "vol3_14_v12",
+      "word": "按着",
+      "hanjaNote": "按(누를 안) + 着(붙을 착) → …에 따라"
+    },
+    {
+      "entryId": "vol3_14_v13",
+      "word": "再三的",
+      "hanjaNote": "再(두 재) + 三(석 삼) + 的(어조사 적) → 거듭, 여러 번"
+    },
+    {
+      "entryId": "vol3_14_v14",
+      "word": "从老到少",
+      "hanjaNote": "从(좇을 종) + 老(늙을 로) + 到(이를 도) + 少(젊을 소) → 늙은이로부터 젊은이까지"
+    },
+    {
+      "entryId": "vol3_14_v16",
+      "word": "从此",
+      "hanjaNote": "从(좇을 종) + 此(이 차) → 이로부터"
+    },
+    {
+      "entryId": "vol3_15_v1",
+      "word": "加大拉",
+      "hanjaNote": "음역: 지명 Gadara를 한자로 옮긴 표기"
+    },
+    {
+      "entryId": "vol3_15_v2",
+      "word": "被鬼附着",
+      "hanjaNote": "被(입을 피) + 鬼(귀신 귀) + 附(붙을 부) + 着(붙을 착) → 귀신이 들려 있다"
+    },
+    {
+      "entryId": "vol3_15_v3",
+      "word": "鬼",
+      "hanjaNote": "鬼(귀신 귀) → 귀신"
+    },
+    {
+      "entryId": "vol3_15_v5",
+      "word": "迎着",
+      "hanjaNote": "迎(맞이할 영) + 着(붙을 착) → 마주 나아가다"
+    },
+    {
+      "entryId": "vol3_15_v6",
+      "word": "迎",
+      "hanjaNote": "迎(맞이할 영) → 맞이하다"
+    },
+    {
+      "entryId": "vol3_15_v9",
+      "word": "猪",
+      "hanjaNote": "猪(돼지 저) → 돼지"
+    },
+    {
+      "entryId": "vol3_15_v10",
+      "word": "一群猪",
+      "hanjaNote": "一(한 일) + 群(무리 군) + 猪(돼지 저) → 한 떼의 돼지"
+    },
+    {
+      "entryId": "vol3_15_v11",
+      "word": "吃食",
+      "hanjaNote": "吃(먹을 흘) + 食(먹을 식) → 먹이를 먹다"
+    },
+    {
+      "entryId": "vol3_15_v12",
+      "word": "赶出去",
+      "hanjaNote": "赶(쫓을 간) + 出(날 출) + 去(갈 거) → 쫓아내다"
+    },
+    {
+      "entryId": "vol3_15_v13",
+      "word": "全",
+      "hanjaNote": "全(온전할 전) → 전부, 온"
+    },
+    {
+      "entryId": "vol3_15_v14",
+      "word": "全群",
+      "hanjaNote": "全(온전할 전) + 群(무리 군) → 떼 전체"
+    },
+    {
+      "entryId": "vol3_15_v16",
+      "word": "淹",
+      "hanjaNote": "淹(담글 엄) → 빠지다, 잠기다",
+      "example": {
+        "zh": "大水淹了那片田。",
+        "pinyin": "Dàshuǐ yānle nà piàn tián.",
+        "ko": "큰물이 그 밭을 잠기게 했다."
+      }
+    },
+    {
+      "entryId": "vol3_15_v17",
+      "word": "放猪的人",
+      "hanjaNote": "放(놓을 방) + 猪(돼지 저) + 的(어조사 적) + 人(사람 인) → 돼지 치는 사람"
+    },
+    {
+      "entryId": "vol3_15_v18",
+      "word": "放猪",
+      "hanjaNote": "放(놓을 방) + 猪(돼지 저) → 돼지를 치다"
+    },
+    {
+      "entryId": "vol3_15_v19",
+      "word": "害怕",
+      "hanjaNote": "害(해할 해) + 怕(두려워할 파) → 무서워하다, 두려워하다",
+      "example": {
+        "zh": "门徒在船上很害怕。",
+        "pinyin": "Méntú zài chuánshàng hěn hàipà.",
+        "ko": "제자들은 배 위에서 몹시 두려워했다."
+      }
+    },
+    {
+      "entryId": "vol3_16_v1",
+      "word": "肯",
+      "hanjaNote": "肯(즐길 긍) → 기꺼이 …하다"
+    },
+    {
+      "entryId": "vol3_16_v4",
+      "word": "财物",
+      "hanjaNote": "财(재물 재) + 物(물건 물) → 재물"
+    },
+    {
+      "entryId": "vol3_16_v8",
+      "word": "盖",
+      "hanjaNote": "盖(덮을 개) → 짓다, 세우다"
+    },
+    {
+      "entryId": "vol3_16_v9",
+      "word": "好",
+      "hanjaNote": "好(좋을 호) → 좋다",
+      "example": {
+        "zh": "神看这一切都很好。",
+        "pinyin": "Shén kàn zhè yíqiè dōu hěn hǎo.",
+        "ko": "하나님께서 보시기에 모든 것이 좋았다."
+      }
+    },
+    {
+      "entryId": "vol3_16_v10",
+      "word": "然后",
+      "hanjaNote": "然(그럴 연) + 后(뒤 후) → 그런 후에, 그리고 나서"
+    },
+    {
+      "entryId": "vol3_16_v14",
+      "word": "发财",
+      "hanjaNote": "发(필 발) + 财(재물 재) → 돈을 벌다, 부자가 되다"
+    },
+    {
+      "entryId": "vol3_17_v2",
+      "word": "良善",
+      "hanjaNote": "良(어질 량) + 善(착할 선) → 선하다, 어질다",
+      "example": {
+        "zh": "他是一个良善的人。",
+        "pinyin": "Tā shì yí ge liángshàn de rén.",
+        "ko": "그는 선한 사람이다."
+      }
+    },
+    {
+      "entryId": "vol3_17_v5",
+      "word": "假（的）",
+      "hanjaNote": "假(거짓 가) + 的(어조사 적) → 거짓의, 가짜의",
+      "example": {
+        "zh": "那是假的见证。",
+        "pinyin": "Nà shì jiǎ de jiànzhèng.",
+        "ko": "그것은 거짓 증언이다."
+      }
+    },
+    {
+      "entryId": "vol3_17_v6",
+      "word": "见证",
+      "hanjaNote": "见(볼 견) + 证(증거 증) → 간증",
+      "example": {
+        "zh": "他讲了自己的见证。",
+        "pinyin": "Tā jiǎngle zìjǐ de jiànzhèng.",
+        "ko": "그는 자신의 간증을 나누었다."
+      }
+    },
+    {
+      "entryId": "vol3_17_v7",
+      "word": "孝",
+      "hanjaNote": "孝(효도 효) → 효, 효도",
+      "example": {
+        "zh": "孝敬父母是神的诫命。",
+        "pinyin": "Xiàojìng fùmǔ shì Shén de jièmìng.",
+        "ko": "부모를 공경하는 것은 하나님의 계명이다."
+      }
+    },
+    {
+      "entryId": "vol3_17_v9",
+      "word": "爱人如己",
+      "hanjaNote": "爱(사랑 애) + 人(사람 인) + 如(같을 여) + 己(자기 기) → 이웃을 자기 몸 같이 사랑하라"
+    },
+    {
+      "entryId": "vol3_17_v10",
+      "word": "少年人",
+      "hanjaNote": "少(젊을 소) + 年(해 년) + 人(사람 인) → 청년, 젊은이"
+    },
+    {
+      "entryId": "vol3_17_v13",
+      "word": "穷",
+      "hanjaNote": "穷(다할 궁) → 가난하다"
+    },
+    {
+      "entryId": "vol3_18_v1",
+      "word": "中间",
+      "hanjaNote": "中(가운데 중) + 间(사이 간) → 가운데"
+    },
+    {
+      "entryId": "vol3_18_v2",
+      "word": "只",
+      "hanjaNote": "只(다만 지) → 다만, 오직",
+      "example": {
+        "zh": "我们只有五个饼。",
+        "pinyin": "Wǒmen zhǐ yǒu wǔ ge bǐng.",
+        "ko": "우리에게는 떡이 다섯 개밖에 없다."
+      }
+    },
+    {
+      "entryId": "vol3_18_v6",
+      "word": "欢欢喜喜地",
+      "hanjaNote": "欢(기쁠 환) + 喜(기쁠 희) + 地(땅 지) → 기뻐하며 (欢欢喜喜 반복)"
+    },
+    {
+      "entryId": "vol3_18_v8",
+      "word": "正如",
+      "hanjaNote": "正(바를 정) + 如(같을 여) → …와 같다, …대로"
+    },
+    {
+      "entryId": "vol3_18_v10",
+      "word": "放羊",
+      "hanjaNote": "放(놓을 방) + 羊(양 양) → 양을 치다"
+    },
+    {
+      "entryId": "vol3_19_v2",
+      "word": "动刀兵",
+      "hanjaNote": "动(움직일 동) + 刀(칼 도) + 兵(군사 병) → 전쟁을 일으키다"
+    },
+    {
+      "entryId": "vol3_19_v3",
+      "word": "刀",
+      "hanjaNote": "刀(칼 도) → 칼",
+      "example": {
+        "zh": "彼得拔出刀来。",
+        "pinyin": "Bǐdé báchū dāo lái.",
+        "ko": "베드로가 칼을 뽑았다."
+      }
+    },
+    {
+      "entryId": "vol3_19_v4",
+      "word": "兵",
+      "hanjaNote": "兵(군사 병) → 군사, 병사"
+    },
+    {
+      "entryId": "vol3_19_v7",
+      "word": "婆婆",
+      "hanjaNote": "婆(할미 파) → 시어머니 (겹친 婆婆)"
+    },
+    {
+      "entryId": "vol3_19_v9",
+      "word": "过于",
+      "hanjaNote": "过(지날 과) + 于(어조사 어) → 지나치게, …보다 더"
+    },
+    {
+      "entryId": "vol3_19_v11",
+      "word": "不配",
+      "hanjaNote": "不(아니 불) + 配(짝 배) → 자격이 없다, 합당하지 않다"
+    },
+    {
+      "entryId": "vol3_19_v13",
+      "word": "彼得",
+      "hanjaNote": "음역: 그리스어 인명 Petros를 한자로 옮긴 표기"
+    },
+    {
+      "entryId": "vol3_19_v14",
+      "word": "倍",
+      "hanjaNote": "倍(곱 배) → 배, 곱절",
+      "example": {
+        "zh": "他偿还了四倍。",
+        "pinyin": "Tā chánghuánle sì bèi.",
+        "ko": "그가 네 배로 갚았다."
+      }
+    },
+    {
+      "entryId": "vol3_19_v15",
+      "word": "百倍",
+      "hanjaNote": "百(일백 백) + 倍(곱 배) → 백 배"
+    },
+    {
+      "entryId": "vol3_19_v17",
+      "word": "然而",
+      "hanjaNote": "然(그럴 연) + 而(말 이을 이) → 그러나"
+    },
+    {
+      "entryId": "vol3_20_v1",
+      "word": "麻",
+      "hanjaNote": "麻(삼 마) → 마(삼)",
+      "example": {
+        "zh": "他们用麻布包了身体。",
+        "pinyin": "Tāmen yòng mábù bāole shītǐ.",
+        "ko": "그들은 삼베로 시신을 쌌다."
+      }
+    },
+    {
+      "entryId": "vol3_20_v2",
+      "word": "疯",
+      "hanjaNote": "疯(미칠 풍) → 미치다",
+      "example": {
+        "zh": "有人说保罗疯了。",
+        "pinyin": "Yǒu rén shuō Bǎoluó fēng le.",
+        "ko": "어떤 사람들은 바울이 미쳤다고 말했다."
+      }
+    },
+    {
+      "entryId": "vol3_20_v3",
+      "word": "大麻疯病",
+      "hanjaNote": "大(큰 대) + 麻(삼 마) + 疯(미칠 풍) + 病(병 병) → 나병, 문둥병"
+    },
+    {
+      "entryId": "vol3_20_v4",
+      "word": "(大)麻疯病",
+      "hanjaNote": "大(큰 대) + 麻(삼 마) + 疯(미칠 풍) + 病(병 병) → 나병, 문둥병",
+      "example": {
+        "zh": "那人得了麻疯病。",
+        "pinyin": "Nà rén déle máfēngbìng.",
+        "ko": "그 사람은 나병에 걸렸다."
+      }
+    },
+    {
+      "entryId": "vol3_20_v5",
+      "word": "迎面而来",
+      "hanjaNote": "迎(맞이할 영) + 面(낯 면) + 而(말 이을 이) + 来(올 래) → 마주 오다"
+    },
+    {
+      "entryId": "vol3_20_v6",
+      "word": "高声",
+      "hanjaNote": "高(높을 고) + 声(소리 성) → 큰 소리로"
+    },
+    {
+      "entryId": "vol3_20_v8",
+      "word": "察",
+      "hanjaNote": "察(살필 찰) → 살피다, 조사하다",
+      "example": {
+        "zh": "我们要察看神的作为。",
+        "pinyin": "Wǒmen yào chákàn Shén de zuòwéi.",
+        "ko": "우리는 하나님의 하신 일을 살펴야 한다."
+      }
+    },
+    {
+      "entryId": "vol3_20_v12",
+      "word": "脚",
+      "hanjaNote": "脚(발 각) → 발"
+    },
+    {
+      "entryId": "vol3_21_v1",
+      "word": "愿",
+      "hanjaNote": "愿(원할 원) → 원하다, 바라다"
+    },
+    {
+      "entryId": "vol3_21_v2",
+      "word": "回答",
+      "hanjaNote": "回(돌 회) + 答(대답 답) → 대답하다"
+    },
+    {
+      "entryId": "vol3_21_v5",
+      "word": "君",
+      "hanjaNote": "君(임금 군) → 임금, 왕",
+      "example": {
+        "zh": "君王听见就害怕。",
+        "pinyin": "Jūnwáng tīngjiàn jiù hàipà.",
+        "ko": "임금이 듣고 두려워했다."
+      }
+    },
+    {
+      "entryId": "vol3_22_v2",
+      "word": "银",
+      "hanjaNote": "银(은 은) → 은",
+      "example": {
+        "zh": "他收了三十块银子。",
+        "pinyin": "Tā shōule sānshí kuài yínzi.",
+        "ko": "그가 은 삼십 개를 받았다."
+      }
+    },
+    {
+      "entryId": "vol3_22_v3",
+      "word": "银钱",
+      "hanjaNote": "银(은 은) + 钱(돈 전) → 은전, 돈"
+    },
+    {
+      "entryId": "vol3_22_v4",
+      "word": "投",
+      "hanjaNote": "投(던질 투) → 던져 넣다"
+    },
+    {
+      "entryId": "vol3_22_v7",
+      "word": "小钱",
+      "hanjaNote": "小(작을 소) + 钱(돈 전) → 동전, 작은 돈"
+    },
+    {
+      "entryId": "vol3_22_v8",
+      "word": "余",
+      "hanjaNote": "余(남을 여) → 남다, 나머지"
+    },
+    {
+      "entryId": "vol3_22_v9",
+      "word": "足",
+      "hanjaNote": "足(발 족) → 충분하다",
+      "example": {
+        "zh": "五饼二鱼也足够了。",
+        "pinyin": "Wǔ bǐng èr yú yě zúgòu le.",
+        "ko": "떡 다섯 개와 물고기 두 마리로도 충분했다."
+      }
+    },
+    {
+      "entryId": "vol3_22_v11",
+      "word": "善事",
+      "hanjaNote": "善(착할 선) + 事(일 사) → 선한 일"
+    },
+    {
+      "entryId": "vol3_22_v12",
+      "word": "行善",
+      "hanjaNote": "行(행할 행) + 善(착할 선) → 선을 행하다"
+    },
+    {
+      "entryId": "vol3_22_v13",
+      "word": "赏",
+      "hanjaNote": "赏(상줄 상) → 상을 주다",
+      "example": {
+        "zh": "主人赏了仆人银子。",
+        "pinyin": "Zhǔrén shǎngle púrén yínzi.",
+        "ko": "주인이 종에게 은을 상으로 주었다."
+      }
+    },
+    {
+      "entryId": "vol3_22_v16",
+      "word": "必然",
+      "hanjaNote": "必(반드시 필) + 然(그럴 연) → 반드시"
+    },
+    {
+      "entryId": "vol3_23_v1",
+      "word": "应得的",
+      "hanjaNote": "应(응할 응) + 得(얻을 득) + 的(어조사 적) → 마땅히 받아야 할 몫"
+    },
+    {
+      "entryId": "vol3_23_v3",
+      "word": "收拾",
+      "hanjaNote": "收(거둘 수) + 拾(주울 습) → 정리하다, 챙기다"
+    },
+    {
+      "entryId": "vol3_23_v4",
+      "word": "远方",
+      "hanjaNote": "遠(멀 원) + 方(방향 방) → 먼 곳"
+    },
+    {
+      "entryId": "vol3_23_v6",
+      "word": "酒席",
+      "hanjaNote": "酒(술 주) + 席(자리 석) → 술자리, 잔치 자리"
+    },
+    {
+      "entryId": "vol3_23_v7",
+      "word": "花",
+      "hanjaNote": "花(꽃 화) → 꽃, 전용되어 (돈·시간을) 쓰다",
+      "example": {
+        "zh": "她花了很多钱买香膏。",
+        "pinyin": "Tā huāle hěn duō qián mǎi xiānggāo.",
+        "ko": "그녀는 향유를 사는 데 많은 돈을 썼다."
+      }
+    },
+    {
+      "entryId": "vol3_23_v9",
+      "word": "于是",
+      "hanjaNote": "于(어조사 어) + 是(이 시) → 이에, 그래서"
+    },
+    {
+      "entryId": "vol3_23_v11",
+      "word": "田",
+      "hanjaNote": "田(밭 전) → 밭",
+      "example": {
+        "zh": "农民在田里撒种。",
+        "pinyin": "Nóngmín zài tián lǐ sǎ zhǒng.",
+        "ko": "농부가 밭에 씨를 뿌렸다."
+      }
+    },
+    {
+      "entryId": "vol3_23_v13",
+      "word": "口粮",
+      "hanjaNote": "口(입 구) + 糧(양식 량) → 입에 대는 양식, 식량"
+    },
+    {
+      "entryId": "vol3_24_v1",
+      "word": "以利亚",
+      "hanjaNote": "음역: Elijah(히브리어 선지자 이름) → 엘리야",
+      "example": {
+        "zh": "以利亚在山上祷告。",
+        "pinyin": "Yǐlìyà zài shānshàng dǎogào.",
+        "ko": "엘리야가 산에서 기도했다."
+      }
+    },
+    {
+      "entryId": "vol3_24_v3",
+      "word": "必须",
+      "hanjaNote": "必(반드시 필) + 須(모름지기 수) → 반드시 …해야 한다"
+    },
+    {
+      "entryId": "vol3_24_v7",
+      "word": "万不可如此",
+      "hanjaNote": "萬(일만 만) + 不可(…할 수 없다) + 如此(이와 같다) → 결코 그리해서는 안 된다"
+    },
+    {
+      "entryId": "vol3_24_v9",
+      "word": "转过来",
+      "hanjaNote": "轉(구를 전) + 過(지날 과) + 來(올 래) → 돌이켜 오다, 돌아서다"
+    },
+    {
+      "entryId": "vol3_24_v11",
+      "word": "退",
+      "hanjaNote": "退(물러날 퇴) → 물러가다",
+      "example": {
+        "zh": "撒但，退我后边去吧。",
+        "pinyin": "Sàdàn, tuì wǒ hòubiān qù ba.",
+        "ko": "사탄아, 내 뒤로 물러가라."
+      }
+    },
+    {
+      "entryId": "vol3_25_v1",
+      "word": "吃席",
+      "hanjaNote": "吃(먹을 흘) + 席(자리 석) → 잔치 자리에서 먹다"
+    },
+    {
+      "entryId": "vol3_25_v2",
+      "word": "甚",
+      "hanjaNote": "甚(심할 심) → 매우, 몹시",
+      "example": {
+        "zh": "他心里甚是忧愁。",
+        "pinyin": "Tā xīnlǐ shèn shì yōuchóu.",
+        "ko": "그의 마음이 몹시 근심되었다."
+      }
+    },
+    {
+      "entryId": "vol3_25_v4",
+      "word": "盘子",
+      "hanjaNote": "盤(소반 반) + 子(접미사 자) → 접시"
+    },
+    {
+      "entryId": "vol3_25_v6",
+      "word": "祝",
+      "hanjaNote": "祝(빌 축) → 축복하다, 빌다"
+    },
+    {
+      "entryId": "vol3_25_v8",
+      "word": "祝谢",
+      "hanjaNote": "祝(빌 축) + 謝(사례할 사) → 빌며 감사하다, 감사 기도하다"
+    },
+    {
+      "entryId": "vol3_25_v11",
+      "word": "赦",
+      "hanjaNote": "赦(용서할 사) → 사하다, 용서하다"
+    },
+    {
+      "entryId": "vol3_25_v12",
+      "word": "得赦",
+      "hanjaNote": "得(얻을 득) + 赦(용서할 사) → 사함을 받다"
+    },
+    {
+      "entryId": "vol3_25_v13",
+      "word": "葡萄",
+      "hanjaNote": "葡(포도 포) + 萄(포도 도) → 포도",
+      "example": {
+        "zh": "葡萄园的主人来了。",
+        "pinyin": "Pútaoyuán de zhǔrén lái le.",
+        "ko": "포도원 주인이 왔다."
+      }
+    },
+    {
+      "entryId": "vol3_25_v14",
+      "word": "汁",
+      "hanjaNote": "汁(즙 즙) → 즙, 액",
+      "example": {
+        "zh": "他喝了葡萄汁。",
+        "pinyin": "Tā hēle pútaozhī.",
+        "ko": "그가 포도즙을 마셨다."
+      }
+    },
+    {
+      "entryId": "vol3_25_v15",
+      "word": "商量",
+      "hanjaNote": "商(헤아릴 상) + 量(헤아릴 량) → 서로 헤아려 의논하다"
+    },
+    {
+      "entryId": "vol3_25_v16",
+      "word": "交给",
+      "hanjaNote": "交(사귈 교) + 給(줄 급) → 건네주다, 넘겨주다"
+    },
+    {
+      "entryId": "vol3_26_v2",
+      "word": "园",
+      "hanjaNote": "園(동산 원) → 동산, 정원"
+    },
+    {
+      "entryId": "vol3_26_v3",
+      "word": "(带)领",
+      "hanjaNote": "帶(띠 대) + 領(거느릴 령) → 거느리고 이끌다",
+      "example": {
+        "zh": "神带领百姓出埃及。",
+        "pinyin": "Shén dàilǐng bǎixìng chū Āijí.",
+        "ko": "하나님이 백성을 이끌어 이집트에서 나오게 하셨다."
+      }
+    },
+    {
+      "entryId": "vol3_26_v4",
+      "word": "一队兵",
+      "hanjaNote": "一(한 일) + 隊(떼 대) + 兵(병사 병) → 한 떼의 병사",
+      "example": {
+        "zh": "一队兵来到园子里。",
+        "pinyin": "Yí duì bīng lái dào yuánzi lǐ.",
+        "ko": "한 떼의 병사가 동산에 왔다."
+      }
+    },
+    {
+      "entryId": "vol3_26_v5",
+      "word": "曾",
+      "hanjaNote": "曾(일찍 증) → 일찍이, 전에"
+    },
+    {
+      "entryId": "vol3_26_v7",
+      "word": "嘴",
+      "hanjaNote": "嘴(부리 취) → 입(구어)",
+      "example": {
+        "zh": "他用嘴亲了耶稣。",
+        "pinyin": "Tā yòng zuǐ qīnle Yēsū.",
+        "ko": "그가 입으로 예수님께 입을 맞추었다."
+      }
+    },
+    {
+      "entryId": "vol3_26_v9",
+      "word": "随即",
+      "hanjaNote": "隨(따를 수) + 即(곧 즉) → 곧바로, 즉시"
+    },
+    {
+      "entryId": "vol3_26_v10",
+      "word": "下手",
+      "hanjaNote": "下(아래 하) + 手(손 수) → 손을 대다, 착수하다"
+    },
+    {
+      "entryId": "vol3_26_v11",
+      "word": "大祭司",
+      "hanjaNote": "大(큰 대) + 祭(제사 제) + 司(맡을 사) → 대제사장"
+    },
+    {
+      "entryId": "vol3_27_v1",
+      "word": "早晨",
+      "hanjaNote": "早(이를 조) + 晨(새벽 신) → 아침"
+    },
+    {
+      "entryId": "vol3_27_v3",
+      "word": "商议",
+      "hanjaNote": "商(헤아릴 상) + 議(의논할 의) → 의논하다"
+    },
+    {
+      "entryId": "vol3_27_v5",
+      "word": "解",
+      "hanjaNote": "解(풀 해) → 풀다; 전용되어 (죄인을) 끌고 가다"
+    },
+    {
+      "entryId": "vol3_27_v7",
+      "word": "告",
+      "hanjaNote": "告(고할 고) → 고발하다, 알리다"
+    },
+    {
+      "entryId": "vol3_27_v8",
+      "word": "仍(然)",
+      "hanjaNote": "仍(인할 잉) + 然(그럴 연) → 여전히, 그래도",
+      "example": {
+        "zh": "他仍然相信神。",
+        "pinyin": "Tā réngrán xiāngxìn Shén.",
+        "ko": "그는 여전히 하나님을 믿었다."
+      }
+    },
+    {
+      "entryId": "vol3_27_v9",
+      "word": "以致",
+      "hanjaNote": "以(써 이) + 致(이를 치) → …에 이르게 하다, 그리하여"
+    },
+    {
+      "entryId": "vol3_27_v10",
+      "word": "觉得",
+      "hanjaNote": "覺(깨달을 각) + 得(얻을 득) → 느끼다, …라고 여기다"
+    },
+    {
+      "entryId": "vol3_27_v14",
+      "word": "归",
+      "hanjaNote": "歸(돌아갈 귀) → 돌아가다; 돌리다"
+    },
+    {
+      "entryId": "vol3_28_v2",
+      "word": "当下",
+      "hanjaNote": "當(당할 당) + 下(아래 하) → 바로 그 자리에서, 즉시"
+    },
+    {
+      "entryId": "vol3_28_v3",
+      "word": "晓得",
+      "hanjaNote": "曉(깨달을 효) + 得(얻을 득) → 알다, 깨닫다",
+      "example": {
+        "zh": "我们晓得神爱我们。",
+        "pinyin": "Wǒmen xiǎode Shén ài wǒmen.",
+        "ko": "우리는 하나님이 우리를 사랑하심을 안다."
+      }
+    },
+    {
+      "entryId": "vol3_28_v4",
+      "word": "姓",
+      "hanjaNote": "姓(성 성) → 성(姓)",
+      "example": {
+        "zh": "他问那人姓什么。",
+        "pinyin": "Tā wèn nà rén xìng shénme.",
+        "ko": "그가 그 사람의 성이 무엇인지 물었다."
+      }
+    },
+    {
+      "entryId": "vol3_28_v6",
+      "word": "观看",
+      "hanjaNote": "觀(볼 관) + 看(볼 간) → 바라보며 구경하다"
+    },
+    {
+      "entryId": "vol3_28_v7",
+      "word": "观",
+      "hanjaNote": "觀(볼 관) → 보다, 관찰하다",
+      "example": {
+        "zh": "他站在远处观看。",
+        "pinyin": "Tā zhàn zài yuǎnchù guānkàn.",
+        "ko": "그가 멀리 서서 바라보았다."
+      }
+    },
+    {
+      "entryId": "vol3_28_v8",
+      "word": "丁",
+      "hanjaNote": "丁(장정 정) → 장정, 병정",
+      "example": {
+        "zh": "兵丁把耶稣带走了。",
+        "pinyin": "Bīngdīng bǎ Yēsū dàizǒu le.",
+        "ko": "병정들이 예수님을 끌고 갔다."
+      }
+    },
+    {
+      "entryId": "vol3_28_v13",
+      "word": "责备",
+      "hanjaNote": "責(꾸짖을 책) + 備(갖출 비) → 꾸짖어 나무라다"
+    },
+    {
+      "entryId": "vol3_28_v14",
+      "word": "刑罚",
+      "hanjaNote": "刑(형벌 형) + 罰(벌할 벌) → 형벌",
+      "example": {
+        "zh": "他担当了我们的刑罚。",
+        "pinyin": "Tā dāndāngle wǒmen de xíngfá.",
+        "ko": "그가 우리의 형벌을 담당하셨다."
+      }
+    },
+    {
+      "entryId": "vol3_28_v15",
+      "word": "受刑",
+      "hanjaNote": "受(받을 수) + 刑(형벌 형) → 형벌을 받다"
+    },
+    {
+      "entryId": "vol3_29_v1",
+      "word": "遍地",
+      "hanjaNote": "遍(두루 편) + 地(땅 지) → 온 땅에 두루"
+    },
+    {
+      "entryId": "vol3_29_v3",
+      "word": "断",
+      "hanjaNote": "斷(끊을 단) → 끊다, 끊어지다"
+    },
+    {
+      "entryId": "vol3_29_v4",
+      "word": "断气",
+      "hanjaNote": "斷(끊을 단) + 氣(기운 기) → 숨이 끊어지다"
+    },
+    {
+      "entryId": "vol3_29_v8",
+      "word": "地震",
+      "hanjaNote": "地(땅 지) + 震(진동할 진) → 땅이 흔들림, 지진"
+    },
+    {
+      "entryId": "vol3_29_v10",
+      "word": "崩",
+      "hanjaNote": "崩(무너질 붕) → 무너지다",
+      "example": {
+        "zh": "山石崩裂了。",
+        "pinyin": "Shānshí bēngliè le.",
+        "ko": "바위가 무너져 갈라졌다."
+      }
+    },
+    {
+      "entryId": "vol3_29_v11",
+      "word": "崩裂",
+      "hanjaNote": "崩(무너질 붕) + 裂(찢어질 렬) → 갈라져 무너지다"
+    },
+    {
+      "entryId": "vol3_29_v13",
+      "word": "看守",
+      "hanjaNote": "看(볼 간) + 守(지킬 수) → 지키다, 보초를 서다"
+    },
+    {
+      "entryId": "vol3_29_v14",
+      "word": "经历",
+      "hanjaNote": "經(지날 경) + 歷(겪을 력) → 지나며 겪다, 경험하다"
+    },
+    {
+      "entryId": "vol3_29_v15",
+      "word": "极",
+      "hanjaNote": "極(다할 극) → 극히, 매우",
+      "example": {
+        "zh": "众人极其惊奇。",
+        "pinyin": "Zhòngrén jíqí jīngqí.",
+        "ko": "무리가 극히 놀랐다."
+      }
+    },
+    {
+      "entryId": "vol3_29_v16",
+      "word": "害怕",
+      "hanjaNote": "害(해할 해) + 怕(두려워할 파) → 무서워하다, 두려워하다",
+      "example": {
+        "zh": "他们害怕得不敢说话。",
+        "pinyin": "Tāmen hàipà de bù gǎn shuōhuà.",
+        "ko": "그들은 무서워서 말을 못 했다."
+      }
+    },
+    {
+      "entryId": "vol3_30_v1",
+      "word": "取",
+      "hanjaNote": "取(가질 취) → 가져가다, 취하다"
+    },
+    {
+      "entryId": "vol3_30_v2",
+      "word": "细",
+      "hanjaNote": "細(가늘 세) → 가늘다, 고운"
+    },
+    {
+      "entryId": "vol3_30_v3",
+      "word": "麻布",
+      "hanjaNote": "麻(삼 마) + 布(베 포) → 삼베, 세마포"
+    },
+    {
+      "entryId": "vol3_30_v5",
+      "word": "安放",
+      "hanjaNote": "安(편안 안) + 放(놓을 방) → 편안히 놓아 두다, 안치하다"
+    },
+    {
+      "entryId": "vol3_30_v6",
+      "word": "墓",
+      "hanjaNote": "墓(무덤 묘) → 무덤"
+    },
+    {
+      "entryId": "vol3_30_v9",
+      "word": "滚",
+      "hanjaNote": "滾(굴릴 곤) → 굴리다, 굴러가다",
+      "example": {
+        "zh": "石头从门口滚开了。",
+        "pinyin": "Shítou cóng ménkǒu gǔn kāi le.",
+        "ko": "돌이 문 앞에서 굴러 떨어졌다."
+      }
+    },
+    {
+      "entryId": "vol3_30_v10",
+      "word": "大人",
+      "hanjaNote": "大(큰 대) + 人(사람 인) → 어른; 전용되어 관리, 높은 사람"
+    },
+    {
+      "entryId": "vol3_30_v11",
+      "word": "因此",
+      "hanjaNote": "因(인할 인) + 此(이 차) → 이로 인하여, 그러므로"
+    },
+    {
+      "entryId": "vol3_30_v14",
+      "word": "不然",
+      "hanjaNote": "不(아니 불) + 然(그럴 연) → 그렇지 않으면"
+    },
+    {
+      "entryId": "vol3_30_v15",
+      "word": "尽…所能",
+      "hanjaNote": "盡(다할 진) + 所(바 소) + 能(능할 능) → 능한 바를 다하다",
+      "example": {
+        "zh": "尽你所能去帮助人。",
+        "pinyin": "Jìn nǐ suǒ néng qù bāngzhù rén.",
+        "ko": "네 힘닿는 대로 사람들을 도와라."
+      }
+    },
+    {
+      "entryId": "vol3_31_v2",
+      "word": "香",
+      "hanjaNote": "香(향기 향) → 향기롭다; 향"
+    },
+    {
+      "entryId": "vol3_31_v3",
+      "word": "膏",
+      "hanjaNote": "膏(기름 고) → 기름; 전용되어 (향유를) 바르다"
+    },
+    {
+      "entryId": "vol3_31_v4",
+      "word": "清",
+      "hanjaNote": "清(맑을 청) → 맑다, 깨끗하다",
+      "example": {
+        "zh": "那水很清。",
+        "pinyin": "Nà shuǐ hěn qīng.",
+        "ko": "그 물은 매우 맑다."
+      }
+    },
+    {
+      "entryId": "vol3_31_v5",
+      "word": "清早",
+      "hanjaNote": "清(맑을 청) + 早(이를 조) → 맑은 이른 아침"
+    },
+    {
+      "entryId": "vol3_31_v6",
+      "word": "太阳",
+      "hanjaNote": "太(클 태) + 陽(볕 양) → 태양, 해"
+    },
+    {
+      "entryId": "vol3_31_v8",
+      "word": "袍",
+      "hanjaNote": "袍(도포 포) → 긴옷, 도포"
+    },
+    {
+      "entryId": "vol3_31_v10",
+      "word": "以先",
+      "hanjaNote": "以(써 이) + 先(먼저 선) → 먼저, 앞서"
+    },
+    {
+      "entryId": "vol3_31_v12",
+      "word": "惊奇",
+      "hanjaNote": "驚(놀랄 경) + 奇(기이할 기) → 놀랍고 신기하다"
+    },
+    {
+      "entryId": "vol3_32_v1",
+      "word": "乡下",
+      "hanjaNote": "鄉(시골 향) + 下(아래 하) → 시골"
+    },
+    {
+      "entryId": "vol3_32_v3",
+      "word": "变了形象",
+      "hanjaNote": "變(변할 변) + 了(…하게 됨) + 形象(形 모양 형 + 象 모양 상) → 모습을 바꾸다"
+    },
+    {
+      "entryId": "vol3_32_v4",
+      "word": "其余的",
+      "hanjaNote": "其(그 기) + 餘(남을 여) + 的(…의 적) → 나머지의, 그 밖의 것"
+    },
+    {
+      "entryId": "vol3_32_v5",
+      "word": "坐席",
+      "hanjaNote": "坐(앉을 좌) + 席(자리 석) → 자리에 앉다, 식사하다"
+    },
+    {
+      "entryId": "vol3_32_v6",
+      "word": "刚硬",
+      "hanjaNote": "剛(굳셀 강) + 硬(굳을 경) → 굳고 완고하다"
+    },
+    {
+      "entryId": "vol3_32_v9",
+      "word": "随着",
+      "hanjaNote": "隨(따를 수) + 著(붙을 착) → …을 따라, …과 함께"
+    },
+    {
+      "entryId": "vol3_32_v12",
+      "word": "病人",
+      "hanjaNote": "病(병 병) + 人(사람 인) → 병자, 환자"
+    },
+    {
+      "entryId": "vol3_32_v13",
+      "word": "宣传",
+      "hanjaNote": "宣(베풀 선) + 傳(전할 전) → 널리 전하다, 선전하다"
+    },
+    {
+      "entryId": "vol3_32_v14",
+      "word": "证实",
+      "hanjaNote": "證(증거 증) + 實(실할 실) → 증거로 사실임을 밝히다"
+    },
+    {
+      "entryId": "vol3_32_v15",
+      "word": "传道",
+      "hanjaNote": "傳(전할 전) + 道(도 도) → 도를 전하다, 전도하다",
+      "example": {
+        "zh": "保罗到处传道。",
+        "pinyin": "Bǎoluó dàochù chuándào.",
+        "ko": "바울은 곳곳에서 전도했다."
+      }
+    }
+  ]
+}

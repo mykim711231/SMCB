@@ -21,6 +21,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..', '..');
 const DOC_DIR = join(ROOT, 'Doc', 'Markdown');
 const APPROVED_EXAMPLES_PATH = join(ROOT, 'Doc', 'Dictionary', 'approved-examples.json');
+const VOCAB_ENRICHMENT_PATH = join(ROOT, 'Doc', 'Dictionary', 'vocab-enrichment.json');
 const OUT_DIR = join(__dirname, '..', 'src', 'data');
 
 if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true });
@@ -684,10 +685,62 @@ function applyApprovedExamples(
   return matched;
 }
 
+// ------------------------------ vocabulary enrichment ------------------------------
+
+type VocabEnrichmentRecord = {
+  entryId: string;
+  hanjaNote?: string;
+  example?: Verse;
+};
+
+type VocabEnrichmentFile = { entries?: VocabEnrichmentRecord[] };
+
+function loadVocabEnrichment(): VocabEnrichmentRecord[] {
+  if (!existsSync(VOCAB_ENRICHMENT_PATH)) return [];
+  try {
+    const parsed = JSON.parse(readFileSync(VOCAB_ENRICHMENT_PATH, 'utf-8')) as VocabEnrichmentFile;
+    return Array.isArray(parsed.entries) ? parsed.entries : [];
+  } catch (err) {
+    console.warn(
+      `  vocab-enrichment.json  (parse failed: ${err instanceof Error ? err.message : String(err)})`,
+    );
+    return [];
+  }
+}
+
+function applyVocabEnrichment(vocab: VocabEntry[], records: VocabEnrichmentRecord[]): void {
+  const byId = new Map(records.map((record) => [record.entryId, record]));
+  let hanja = 0;
+  let examples = 0;
+  for (const entry of vocab) {
+    const record = byId.get(entry.id);
+    if (!record) continue;
+    if (!entry.hanjaNote?.trim() && record.hanjaNote?.trim()) {
+      entry.hanjaNote = record.hanjaNote.trim();
+      hanja += 1;
+    }
+    if (
+      !entry.example?.zh?.trim() &&
+      record.example?.zh?.trim() &&
+      record.example.pinyin?.trim() &&
+      record.example.ko?.trim()
+    ) {
+      entry.example = {
+        zh: record.example.zh.trim(),
+        pinyin: record.example.pinyin.trim(),
+        ko: record.example.ko.trim(),
+      };
+      examples += 1;
+    }
+  }
+  console.log(`  vocab enrichment: ${hanja} hanja, ${examples} examples`);
+}
+
 // ------------------------------ run ------------------------------
 
 function main() {
   const approvedExamples = loadApprovedExamples();
+  const vocabEnrichment = loadVocabEnrichment();
   const allLessons: Lesson[] = [];
   for (const vol of [1, 2, 3] as const) {
     const dir = join(DOC_DIR, `vol${vol}`);
@@ -711,6 +764,7 @@ function main() {
     approvedExamples,
     'lesson vocab',
   );
+  applyVocabEnrichment(allLessons.flatMap((l) => l.vocab), vocabEnrichment);
 
   // Per-volume bundles
   for (const vol of [1, 2, 3] as const) {
