@@ -156,24 +156,22 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
         <div className="space-y-3 px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
           {primary && <p className="text-base font-medium">{primary.meaning}</p>}
           {aiGloss && (
-            <section aria-label="AI 생성 뜻" className="rounded-xl bg-amber-100 p-3 dark:bg-amber-900/40">
-              <p className="text-xs font-semibold text-amber-900 dark:text-amber-100">AI 생성 뜻 · 틀릴 수 있음</p>
-              <p className="mt-1 text-base font-medium">{aiPrimary}</p>
+            <div className="space-y-2">
+              <p className="text-base font-medium">{aiPrimary}</p>
               {aiOtherGlosses.length > 0 && (
                 <details className="group mt-1">
                   <summary className={disclosureClassName}>
                     <span className="group-open:hidden">다른 뜻 {aiOtherGlosses.length}개</span>
                     <span className="hidden group-open:inline">다른 뜻 접기</span>
                   </summary>
-                  <ol aria-label="AI 생성 다른 뜻" className="mt-1 list-decimal space-y-2 pl-5 marker:text-muted">
+                  <ol className="mt-1 list-decimal space-y-2 pl-5 marker:text-muted">
                     {aiOtherGlosses.map((gloss, index) => (
                       <li key={`${gloss}:${index}`} className="text-sm">{gloss}</li>
                     ))}
                   </ol>
                 </details>
               )}
-              <p className="mt-2 text-xs text-muted">AI가 문맥을 바탕으로 만든 초안이며 언어 전문가 검증 전입니다.</p>
-            </section>
+            </div>
           )}
           {hanjaNote && <p className="text-xs text-muted">{hanjaNote}</p>}
           {otherSenses.length > 0 && (

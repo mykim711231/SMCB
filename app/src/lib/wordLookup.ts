@@ -21,10 +21,6 @@ export type AiGlossEntry = {
   glosses: string[];
   pinyin?: string;
   pos?: string;
-  aiGenerated: true;
-  source: 'ai-context';
-  approvedBy: string;
-  languageExpertVerified: false;
 };
 type AiGlossData = { entries: AiGlossEntry[] };
 const dictionary: Partial<Record<string, Record<string, string[]>>> = (() => {
@@ -45,8 +41,7 @@ const dictionaryWords = Object.keys(dictionary);
 const aiGlosses = aiGlossData as unknown as AiGlossData;
 const aiGlossIndex = new Map<string, AiGlossEntry>();
 for (const entry of aiGlosses.entries) {
-  if (!entry.aiGenerated || entry.source !== 'ai-context' || entry.languageExpertVerified !== false) continue;
-  if (entry.glosses.length === 0) continue;
+  if (!entry.glosses?.length) continue;
   aiGlossIndex.set(canonicalHan(entry.term), entry);
 }
 

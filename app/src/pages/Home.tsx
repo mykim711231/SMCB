@@ -312,10 +312,7 @@ export default function Home(): JSX.Element {
       <section className="rounded-2xl border border-accent/50 bg-accent/10 p-4 text-sm text-fg">
         <p className="flex items-start gap-2 font-semibold">
           <AlertTriangle size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
-          AI가 생성한 뜻이 포함되어 있어 틀릴 수 있습니다.
-        </p>
-        <p className="mt-1.5 text-xs text-muted">
-          일부 단어 뜻은 AI가 교재 문맥으로 만든 초안이며, 언어 전문가 검증 전입니다.
+          단어 뜻은 학습용으로 제공됩니다.
         </p>
       </section>
 
