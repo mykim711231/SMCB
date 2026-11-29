@@ -9,7 +9,7 @@
     "build:content": "tsx scripts/build-content.ts",
     "build:search": "tsx scripts/build-search-index.ts",
     "build:tts": "tsx scripts/build-tts.ts",
-    "verify:tts": "tsx scripts/verify-tts-coverage.ts --warn",
+    "verify:tts": "tsx scripts/verify-tts-coverage.ts",
     "verify:tts:strict": "tsx scripts/verify-tts-coverage.ts",
     "build:all": "npm run build:content && npm run build:search && npm run verify:tts",
     "dev": "npm run build:all && vite",
