@@ -12,8 +12,8 @@
   },
   "generatedAt": "2026-11-29T08:37:41.833Z",
   "counts": {
-    "approvedTasks": 271,
-    "written": 271,
+    "approvedTasks": 267,
+    "written": 267,
     "skipped": 0
   },
   "entries": [
@@ -757,37 +757,6 @@
           "lessonId": "vol3_20",
           "field": "phrases",
           "index": 1
-        },
-        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
-      }
-    },
-    {
-      "entryId": "vol2_08_v1",
-      "word": "受死",
-      "owner": {
-        "kind": "lesson",
-        "id": "vol2_08"
-      },
-      "example": {
-        "zh": "→ \"耶稣替我们死了，所以信他的人就不必受死的审判。\"",
-        "pinyin": "Yēsū tì wǒmen sǐ le, suǒyǐ xìn tā de rén jiù bú bì shòu sǐ de shěnpàn.",
-        "ko": "예수께서 우리 대신 죽으셨으니, 그분을 믿는 사람은 사망의 심판을 받지 않게 돼."
-      },
-      "provenance": {
-        "taskId": "smcb:vol2_08_v1:example",
-        "sourceRef": "SMCB/app/src/data/lessons-vol2.json#vol2_08",
-        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol2_08_v1]",
-        "approvalType": "product_owner",
-        "reviewer": "user",
-        "status": "approved",
-        "approvalNote": " | user approved; not language-expert verified",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "candidateIndex": 0,
-        "candidateMatch": "exact",
-        "candidateSource": {
-          "lessonId": "vol2_06",
-          "field": "phrases",
-          "index": 8
         },
         "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
       }
@@ -1656,37 +1625,6 @@
           "lessonId": "vol3_03",
           "field": "phrases",
           "index": 3
-        },
-        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
-      }
-    },
-    {
-      "entryId": "vol3_03_v9",
-      "word": "像",
-      "owner": {
-        "kind": "lesson",
-        "id": "vol3_03"
-      },
-      "example": {
-        "zh": "→ \"就是天上的父亲——上帝。他像父亲一样爱我们。\"",
-        "pinyin": "Jiùshì tiānshàng de fùqīn——Shàngdì. Tā xiàng fùqīn yíyàng ài wǒmen.",
-        "ko": "곧 하늘의 아버지—하나님이야. 아버지처럼 우리를 사랑하셔."
-      },
-      "provenance": {
-        "taskId": "smcb:vol3_03_v9:example",
-        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_03",
-        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_03_v9]",
-        "approvalType": "product_owner",
-        "reviewer": "user",
-        "status": "approved",
-        "approvalNote": " | user approved; not language-expert verified",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "candidateIndex": 0,
-        "candidateMatch": "exact",
-        "candidateSource": {
-          "lessonId": "vol1_06",
-          "field": "phrases",
-          "index": 10
         },
         "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
       }
@@ -7458,37 +7396,6 @@
       }
     },
     {
-      "entryId": "appendix1_v2",
-      "word": "主",
-      "owner": {
-        "kind": "appendix",
-        "id": "appendix1"
-      },
-      "example": {
-        "zh": "→ \"相信他、感谢他，把他当作生命的主。\"",
-        "pinyin": "Xiāngxìn tā, gǎnxiè tā, bǎ tā dàng zuò shēngmìng de zhǔ.",
-        "ko": "그분을 믿고 감사하며 생명의 주인으로 모시는 것."
-      },
-      "provenance": {
-        "taskId": "smcb:appendix1_v2:example",
-        "sourceRef": "SMCB/app/src/data/appendices.json#appendix1",
-        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=appendix1_v2]",
-        "approvalType": "product_owner",
-        "reviewer": "user",
-        "status": "approved",
-        "approvalNote": " | user approved; not language-expert verified",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "candidateIndex": 0,
-        "candidateMatch": "exact",
-        "candidateSource": {
-          "lessonId": "vol1_05",
-          "field": "phrases",
-          "index": 9
-        },
-        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
-      }
-    },
-    {
       "entryId": "appendix1_v7",
       "word": "耶稣",
       "owner": {
@@ -8228,37 +8135,6 @@
           "lessonId": "vol2_09",
           "field": "basic",
           "index": 2
-        },
-        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
-      }
-    },
-    {
-      "entryId": "appendix1_v51",
-      "word": "箴言",
-      "owner": {
-        "kind": "appendix",
-        "id": "appendix1"
-      },
-      "example": {
-        "zh": "→ \"比如《箴言》讲怎么做人做事，特别实用。\"",
-        "pinyin": "Bǐrú \"Zhēnyán\" jiǎng zěnme zuòrén zuòshì, tèbié shíyòng.",
-        "ko": "예를 들어 잠언은 사람과 일을 어떻게 다룰지 말해 줘, 정말 실용적이야."
-      },
-      "provenance": {
-        "taskId": "smcb:appendix1_v51:example",
-        "sourceRef": "SMCB/app/src/data/appendices.json#appendix1",
-        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=appendix1_v51]",
-        "approvalType": "product_owner",
-        "reviewer": "user",
-        "status": "approved",
-        "approvalNote": " | user approved; not language-expert verified",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "candidateIndex": 0,
-        "candidateMatch": "exact",
-        "candidateSource": {
-          "lessonId": "vol1_10",
-          "field": "phrases",
-          "index": 9
         },
         "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
       }
