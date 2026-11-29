@@ -1,5 +1,5 @@
 import { Link, useParams, NavLink } from 'react-router-dom';
-import { Check, Circle } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { META } from '@/data/loaders';
 import { useProgress } from '@/stores/progress';
 import { cn } from '@/lib/cn';
@@ -22,6 +22,7 @@ export default function Toc(): JSX.Element {
   const { vol: volParam } = useParams();
   const vol = (volParam ? Number(volParam) : 1) as 1 | 2 | 3;
   const byId = useProgress((s) => s.byId);
+  const markRead = useProgress((s) => s.markRead);
   const lessons = META.filter((m) => m.vol === vol);
 
   return (
@@ -58,10 +59,10 @@ export default function Toc(): JSX.Element {
           const p = byId[l.id];
           const read = Boolean(p?.read);
           return (
-            <li key={l.id}>
+            <li key={l.id} className="flex items-center">
               <Link
                 to={`/lesson/${l.id}`}
-                className="flex items-center gap-3 px-4 py-3 active:bg-primary-soft/40"
+                className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 active:bg-primary-soft/40"
               >
                 <span className="w-16 text-xs text-muted shrink-0 tabular-nums">
                   {l.vol}권.{String(l.no).padStart(2, '0')}과.
@@ -72,12 +73,14 @@ export default function Toc(): JSX.Element {
                     {l.titleZh} · {l.titlePinyin}
                   </span>
                 </span>
-                {read ? (
-                  <Check size={20} className="text-success shrink-0" aria-label="학습 완료" />
-                ) : (
-                  <Circle size={20} className="text-divider shrink-0" aria-hidden />
-                )}
               </Link>
+              <button type="button" aria-pressed={read}
+                aria-label={`${l.no}. ${l.titleKo}: ${read ? '미완료로 변경' : '완료로 표시'}`}
+                onClick={() => markRead(l.id, !read)}
+                className={cn('mr-3 grid h-8 w-8 shrink-0 place-items-center rounded-full border hover:border-primary',
+                  read ? 'border-success bg-success text-white' : 'border-divider text-transparent')}>
+                <Check size={16} aria-hidden />
+              </button>
             </li>
           );
         })}

@@ -454,7 +454,7 @@ function PlaybackModeGuide(): JSX.Element {
     <>
         <div className="grid sm:grid-cols-2 gap-3">
           <div className="rounded-xl border border-success/30 bg-success/5 p-3 text-sm">
-            <p className="font-bold text-fg mb-1">🟢 녹음 음성 (기본 · 권장)</p>
+            <p className="font-bold text-fg mb-1">🟢 녹음 음성</p>
             <ul className="list-disc pl-4 space-y-0.5 text-fg/90 text-xs">
               <li>본문·단어·회화 약 <b>3,500여 개</b>를 미리 녹음한 mp3로 재생</li>
               <li>단말기에 중국어 음성팩을 <b>설치하지 않아도</b> 들립니다</li>
@@ -462,7 +462,7 @@ function PlaybackModeGuide(): JSX.Element {
             </ul>
           </div>
           <div className="rounded-xl border border-accent/30 bg-accent/5 p-3 text-sm">
-            <p className="font-bold text-fg mb-1">🟡 기기 음성</p>
+            <p className="font-bold text-fg mb-1">🟡 기기 음성 (기본)</p>
             <ul className="list-disc pl-4 space-y-0.5 text-fg/90 text-xs">
               <li>단말기에 설치된 <b>중국어 음성팩</b>만 사용</li>
               <li>데이터 사용량이 적지만, 음성팩이 없으면 <b>전혀 들리지 않음</b></li>
@@ -1219,7 +1219,7 @@ function IOS26RegressionGuide({
           업데이트가 아직 없으면 이 페이지를 <b>Safari 탭으로 직접 열기</b>:
           홈 화면 앱이 아닌 Safari 주소창에서 페이지를 열면 음성이 정상 재생됩니다.
         </li>
-        <li>또는 미리 녹음된 음성(앱 기본)이 정상 동작하는지 ▶ 버튼으로 다시 확인.</li>
+        <li>또는 녹음 음성으로 전환하고 ▶ 버튼으로 다시 확인.</li>
       </ol>
       <p className="text-xs text-muted mt-2">
         💡 이 앱의 본문·단어·회화 발음은 미리 녹음된 mp3로 재생되므로

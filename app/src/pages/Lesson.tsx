@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Check, ChevronLeft, ChevronRight, Star, StarOff } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star, StarOff } from 'lucide-react';
 import type { Lesson } from '@/types/lesson';
 import { loadLesson, META } from '@/data/loaders';
 import { useProgress } from '@/stores/progress';
@@ -21,8 +21,6 @@ export default function LessonPage(): JSX.Element {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [error, setError] = useState<string | null>(null);
   const visit = useProgress((s) => s.visit);
-  const markRead = useProgress((s) => s.markRead);
-  const read = useProgress((s) => (id ? Boolean(s.byId[id]?.read) : false));
   // Subscribe to items (not s.has) so the component re-renders when favorites change.
   // s.has returns a stable function reference, which would suppress updates.
   const favItems = useFavorites((s) => s.items);
@@ -90,19 +88,6 @@ export default function LessonPage(): JSX.Element {
           </div>
           <TTSButton text={lesson.titleZh} label="제목 듣기" />
         </div>
-        <button
-          type="button"
-          onClick={() => markRead(lesson.id, !read)}
-          className={cn(
-            'mt-2 inline-flex items-center gap-1.5 rounded-full text-sm font-semibold px-4 py-2 border',
-            read
-              ? 'bg-success text-white border-success'
-              : 'bg-surface text-fg border-divider',
-          )}
-          aria-pressed={read}
-        >
-          <Check size={16} aria-hidden /> {read ? '학습 완료' : '학습 완료로 표시'}
-        </button>
       </header>
 
       {/* Visibility toggle bar */}

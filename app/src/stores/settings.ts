@@ -27,7 +27,7 @@ export type FlashcardCardTypes = {
 
 /**
  * 음성 재생 방식.
- *  - null     : 아직 선택하지 않음 (Home 상단 OnboardingCard 노출)
+ *  - null     : 아직 선택하지 않음 (기기 음성으로 재생하고 Home에서 선택 안내 표시)
  *  - device   : 기기 음성 — 단말기 TTS만 사용 (매니페스트 mp3 우회)
  *               데이터 사용량이 적고 기기 음성팩이 잘 설치된 환경에 적합.
  *  - recorded : 녹음 음성 — 미리 녹음된 mp3 우선 (manifest miss는 단말기 TTS로 fallback)
@@ -149,16 +149,16 @@ const DEFAULTS = {
   blueLight: 0 as BlueLightLevel,
   keepAwake: false,
   wifiOnlyDownloads: false,
-  ttsRate: 0.95,
+  ttsRate: 1,
   ttsVolume: 1,
   ttsVoiceURI: null as string | null,
-  koVoice: false,
+  koVoice: true,
   koRate: 1,
   koVoiceUri: null as string | null,
   fcAlgorithm: 'leitner' as SRSAlgorithm,
   fcGrades: 2 as FlashcardGrades,
   fcDirection: 'zh2ko' as FlashcardDirection,
-  fcAutoplay: false,
+  fcAutoplay: true,
   fcCardTypes: { vocab: true, example: true, verse: true, dialog: true, scenario: true } as FlashcardCardTypes,
   fcPronInPairs: true,
   fcAppendixVocab: true,
@@ -438,15 +438,11 @@ export function applyFontSize(size: FontSize): void {
   else if (size === 'xl') root.classList.add('fontsize-xl');
 }
 
-// tts 모듈에 사용자 모드 공급자 등록.
-//   - 호출자(Flashcards/Hanzi/Mcq/SentenceBuilder/MinimalPairs/Marathon/Help 등)가
-//     opts.voiceMode를 빠뜨려도 speak()/prefetchAudio()가 현재 userMode로 fall back.
-//   - userMode === null (아직 미선택)이면 null을 돌려보내 tts.ts의 default('recorded')로
-//     동작 — OnboardingCard 노출 중 임시 재생이 발생해도 mp3 우선 안전 경로.
-setVoiceModeProvider(() => {
-  const m = useSettings.getState().userMode;
-  return m === 'device' || m === 'recorded' ? m : null;
-});
+export function selectVoiceMode(settings: Pick<SettingsState, 'userMode'>): 'device' | 'recorded' {
+  return settings.userMode ?? 'device';
+}
+
+setVoiceModeProvider(() => selectVoiceMode(useSettings.getState()));
 setVoiceURIProvider(() => useSettings.getState().ttsVoiceURI);
 setTTSVolumeProvider(() => useSettings.getState().ttsVolume);
 

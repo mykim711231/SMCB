@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, RefreshCw, AlertTriangle, Info, ChevronRight, Download, Loader2, CheckCircle2, Upload, Save, Volume2 } from 'lucide-react';
-import { useSettings, type Theme, type FontSize, type FlashcardGrades, type FlashcardDirection, type BlueLightLevel } from '@/stores/settings';
+import { selectVoiceMode, useSettings, type Theme, type FontSize, type FlashcardGrades, type FlashcardDirection, type BlueLightLevel } from '@/stores/settings';
 import type { SRSAlgorithm } from '@/stores/srs';
 import { useProgress } from '@/stores/progress';
 import { useFavorites } from '@/stores/favorites';
@@ -18,6 +18,7 @@ import SectionHeader from '@/components/SectionHeader';
 
 export default function Settings(): JSX.Element {
   const s = useSettings();
+  const voiceMode = selectVoiceMode(s);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [koVoices, setKoVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [storage, setStorage] = useState<StorageInfo | null>(null);
@@ -380,7 +381,7 @@ export default function Settings(): JSX.Element {
             stack
           >
             <Segmented
-              value={s.userMode ?? 'recorded'}
+              value={voiceMode}
               options={[
                 { v: 'device', l: '기기 음성' },
                 { v: 'recorded', l: '녹음 음성' },
@@ -400,8 +401,8 @@ export default function Settings(): JSX.Element {
             />
           </Row>
         </div>
-        {(s.userMode ?? 'recorded') === 'recorded' && <TTSBulkCard />}
-        {s.userMode === 'device' && (
+        {voiceMode === 'recorded' && <TTSBulkCard />}
+        {voiceMode === 'device' && (
           <p className="mt-2 text-xs text-muted px-1">
             기기에 중국어(zh-CN) 음성팩이 설치되어 있어야 정상 재생됩니다.
             음성팩이 없으면{' '}

@@ -22,7 +22,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, FileAudio, HelpCircle } from 'lucide-react';
 import { awaitVoices, getVoices, isSupported, stop as stopTTS, ZH_CN_LIKE_RE } from '@/lib/tts';
-import { useSettings } from '@/stores/settings';
+import { selectVoiceMode, useSettings } from '@/stores/settings';
 
 /**
  * - 'no-engine'    : SpeechSynthesis API 자체가 없음
@@ -40,7 +40,7 @@ type BannerKind = 'no-engine' | 'no-voice' | 'only-zh-tw' | null;
 
 export default function DeviceVoiceMissingBanner(): JSX.Element | null {
   const hydrated = useSettings((s) => s.hydrated);
-  const userMode = useSettings((s) => s.userMode);
+  const userMode = useSettings(selectVoiceMode);
   const setUserMode = useSettings((s) => s.setUserMode);
   const [kind, setKind] = useState<BannerKind>(null);
   const [checked, setChecked] = useState(false);

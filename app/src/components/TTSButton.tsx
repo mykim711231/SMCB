@@ -12,7 +12,7 @@ import {
   prefetchAudio,
   subscribeVoicesChanged,
 } from '@/lib/tts';
-import { useSettings } from '@/stores/settings';
+import { selectVoiceMode, useSettings } from '@/stores/settings';
 import { cn } from '@/lib/cn';
 
 // 같은 에러 다이얼로그를 연속으로 띄우지 않기 위한 가드.
@@ -137,10 +137,8 @@ export default function TTSButton({
   const navigate = useNavigate();
   const ttsRate = useSettings((s) => s.ttsRate);
   const ttsVoiceURI = useSettings((s) => s.ttsVoiceURI);
-  const userMode = useSettings((s) => s.userMode);
+  const voiceMode = useSettings(selectVoiceMode);
   const speakingRef = useRef(false);
-  // userMode null(미선택)은 'recorded'와 동일하게 처리 — 가장 안정적.
-  const voiceMode: 'device' | 'recorded' = userMode === 'device' ? 'device' : 'recorded';
 
   useEffect(() => {
     speakingRef.current = speaking;
@@ -164,7 +162,7 @@ export default function TTSButton({
     if (speakingRef.current) {
       setSpeaking(false);
     }
-  }, [userMode]);
+  }, [voiceMode]);
 
   if (!isSupported()) return null;
 
