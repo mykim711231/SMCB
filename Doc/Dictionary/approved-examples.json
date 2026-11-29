@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "app": "SMCB",
   "scope": "word-level vocab examples only",
-  "selectionRule": "For each approved example task, accepted[0] from the review entry is used. Every selected candidate was verified byte-for-byte against the candidates file and generated lesson source.",
+  "selectionRule": "Base selection: accepted[0] from the review entry. Language-review exceptions: three entries absent after review (vol2_10_v5, appendix1_v36, appendix1_v37) use the next source-exact candidate in the reviewed sense (candidates[2], [3], [3]); no text was generated. Every selected candidate was verified byte-for-byte against the candidates file and generated lesson source.",
   "generatedFrom": {
     "worklist": "reports/wordbook/worklist/by-app/SMCB.json",
     "review": "reports/wordbook/review/SMCB.json",
@@ -12,10 +12,34 @@
     "languageReview": "reports/wordbook/language-review/SMCB.json"
   },
   "generatedAt": "2026-11-29T09:15:44.550Z",
+  "updatedAt": "2026-11-29T09:32:00.000Z",
   "counts": {
-    "approvedTasks": 264,
-    "written": 264,
+    "approvedTasks": 267,
+    "written": 267,
     "skipped": 0
+  },
+  "languageReviewResolutions": {
+    "report": "reports/wordbook/language-review/SMCB.json",
+    "blockedEntries": [
+      "vol2_10_v5",
+      "appendix1_v36",
+      "appendix1_v37"
+    ],
+    "resolved": 3,
+    "excluded": 0,
+    "resolvedEntries": [
+      "vol2_10_v5",
+      "appendix1_v36",
+      "appendix1_v37"
+    ],
+    "highSeverityStillExcluded": [
+      "vol2_08_v1",
+      "vol3_03_v9",
+      "appendix1_v2",
+      "appendix1_v51"
+    ],
+    "highSeverityStillExcludedReason": "High-severity fragment-truncation entries remain out of the published set; this pass did not republish them.",
+    "audio": "No audio generated. All three selected examples already exist verbatim in lesson source and already have mp3/manifest entries."
   },
   "entries": [
     {
@@ -931,6 +955,47 @@
           "index": 3
         },
         "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
+      }
+    },
+    {
+      "entryId": "vol2_10_v5",
+      "word": "后来",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol2_10"
+      },
+      "example": {
+        "zh": "后来耶稣升天了。",
+        "pinyin": "Hòulái Yēsū shēngtiān le.",
+        "ko": "그 후 예수께서는 승천하셨다."
+      },
+      "provenance": {
+        "taskId": "smcb:vol2_10_v5:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol2.json#vol2_10",
+        "candidateRef": "reports/wordbook/candidates/SMCB.json#entries[id=vol2_10_v5]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": "language-review resolution: source-backed alternative selected from candidates; no new text; audio not regenerated",
+        "taskUpdatedAt": "2026-11-29T18:32:00.000+09:00",
+        "candidateIndex": 2,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol2_10",
+          "field": "text",
+          "index": 3
+        },
+        "verification": "candidate matched candidates file and generated lesson source byte-for-byte (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol2_10_v5",
+          "maxSeverity": "low",
+          "findingTypes": [
+            "isolated-fragment"
+          ],
+          "resolution": "Replaced flagged accepted[0] with candidates[2]: a complete body sentence in the reviewed sense (그 후, 뒤에). The flagged follow-up fragment 后来呢？ remains out of the published set.",
+          "resolvedAt": "2026-11-29T09:32:00.000Z"
+        }
       }
     },
     {
@@ -8176,6 +8241,91 @@
             }
           ],
           "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
+      "entryId": "appendix1_v36",
+      "word": "信仰",
+      "owner": {
+        "kind": "appendix",
+        "id": "appendix1"
+      },
+      "example": {
+        "zh": "\"我尊重你的信仰。我自己体会到耶稣是答案，所以也想跟你分享。\"",
+        "pinyin": "Wǒ zūnzhòng nǐ de xìnyǎng. Wǒ zìjǐ tǐhuì dào Yēsū shì dá'àn, suǒyǐ yě xiǎng gēn nǐ fēnxiǎng.",
+        "ko": "네 신앙 존중해. 나는 예수께서 답이라는 걸 체험했어, 그래서 너랑 나누고 싶어."
+      },
+      "provenance": {
+        "taskId": "smcb:appendix1_v36:example",
+        "sourceRef": "SMCB/app/src/data/appendices.json#appendix1",
+        "sourceTextRef": "SMCB/app/src/data/lessons-vol2.json#vol2_11",
+        "candidateRef": "reports/wordbook/candidates/SMCB.json#entries[id=appendix1_v36]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": "language-review resolution: source-backed alternative selected from candidates; no new text; audio not regenerated",
+        "taskUpdatedAt": "2026-11-29T18:32:00.000+09:00",
+        "candidateIndex": 3,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol2_11",
+          "field": "phrases",
+          "index": 6
+        },
+        "verification": "candidate matched candidates file and generated lesson source byte-for-byte (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "appendix1_v36",
+          "maxSeverity": "medium",
+          "findingTypes": [
+            "ko-meta-annotation",
+            "isolated-fragment"
+          ],
+          "resolution": "Replaced flagged accepted[0] (聊聊我的信仰, with a Korean editorial note) with candidates[3]: complete sentences in the reviewed sense 신앙, with a clean Korean translation. The earlier candidate was excluded only by the max-3 rule, not for language quality.",
+          "resolvedAt": "2026-11-29T09:32:00.000Z"
+        }
+      }
+    },
+    {
+      "entryId": "appendix1_v37",
+      "word": "信心",
+      "owner": {
+        "kind": "appendix",
+        "id": "appendix1"
+      },
+      "example": {
+        "zh": "耶稣在审判中一言不发。有时候沉默是一种信心的交托。",
+        "pinyin": "Yēsū zài shěnpàn zhōng yì yán bù fā. Yǒu shíhou chénmò shì yì zhǒng xìnxīn de jiāotuō.",
+        "ko": "예수님은 재판 중에 한마디도 하지 않으셨다. 때로 침묵은 믿음의 맡김이다."
+      },
+      "provenance": {
+        "taskId": "smcb:appendix1_v37:example",
+        "sourceRef": "SMCB/app/src/data/appendices.json#appendix1",
+        "sourceTextRef": "SMCB/app/src/data/lessons-vol3.json#vol3_27",
+        "candidateRef": "reports/wordbook/candidates/SMCB.json#entries[id=appendix1_v37]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": "language-review resolution: source-backed alternative selected from candidates; no new text; audio not regenerated",
+        "taskUpdatedAt": "2026-11-29T18:32:00.000+09:00",
+        "candidateIndex": 3,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_27",
+          "field": "phrases",
+          "index": 10
+        },
+        "verification": "candidate matched candidates file and generated lesson source byte-for-byte (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "appendix1_v37",
+          "maxSeverity": "medium",
+          "findingTypes": [
+            "sense-mismatch"
+          ],
+          "resolution": "Replaced the flagged confidence-sense occurrence with candidates[3]: 信心 is used in the reviewed sense 믿음 (faith), and the Korean translation matches. The earlier candidate was excluded only by the max-3 rule, not for language quality.",
+          "resolvedAt": "2026-11-29T09:32:00.000Z"
         }
       }
     },

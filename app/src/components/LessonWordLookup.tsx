@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { loadAllLessons } from '@/data/loaders';
-import { findVocabulary, findWordSenses, lookupTerms, pinyinKey, type LookupWord } from '@/lib/wordLookup';
+import { findLookupComponents, findVocabulary, findWordSenses, lookupTerms, pinyinKey, type LookupWord } from '@/lib/wordLookup';
 import type { Lesson } from '@/types/lesson';
 import TTSButton from './TTSButton';
 
@@ -60,6 +60,7 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
 
   const { exact, related } = findVocabulary(word.zh, lessons ?? [], lesson);
   const senses = findWordSenses(word, exact);
+  const components = senses.length === 0 ? findLookupComponents(word.zh, lessons ?? [], lesson) : [];
   const primary = senses[0];
   const otherSenses = senses.slice(1);
   const pinyin = word.pinyin || primary?.pinyin || '';
@@ -150,6 +151,26 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
               </ol>
             </details>
           )}
+          {components.length > 0 && (
+            <section className="space-y-2">
+              <h3 className="text-sm font-semibold text-muted">구성 어휘</h3>
+              <p className="text-xs text-muted">표제어 뜻이 없어 구성 단어의 뜻을 보여 줍니다.</p>
+              <ul className="space-y-2">
+                {components.map((component, index) => (
+                  <li key={`${component.word}:${index}`} className="rounded-xl border border-divider bg-surface p-3">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                      <span lang="zh-Hans" className="text-lg font-semibold">{component.word}</span>
+                      {component.pinyin && (
+                        <span lang="zh-Latn-pinyin" className="text-sm font-pinyin text-pinyin">{component.pinyin}</span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-sm">{component.meaning}</p>
+                    {component.source && <div>{sourceLink(component.source.vocab.id, component.source.lesson)}</div>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {example && (
             <div className="rounded-xl border border-divider bg-surface px-3 py-2.5">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -178,7 +199,7 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
           )}
           {lessons === null && !loadFailed && <p role="status" className="text-sm text-muted">어휘 찾는 중…</p>}
           {loadFailed && <p role="status" className="text-sm text-muted">다른 과의 어휘를 불러오지 못했어요.</p>}
-          {(lessons !== null || loadFailed) && senses.length === 0 && related.length === 0 && (
+          {(lessons !== null || loadFailed) && senses.length === 0 && components.length === 0 && related.length === 0 && (
             <p className="text-sm text-muted">{loadFailed ? '이 과에' : '교재에'} 등록된 어휘가 없어요.</p>
           )}
         </div>
