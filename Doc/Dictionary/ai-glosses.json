@@ -14859,6 +14859,1594 @@
       "approvedBy": "user-product-owner",
       "languageExpertVerified": false,
       "status": "approved-ai"
+    },
+    {
+      "rank": 951,
+      "term": "高举",
+      "glosses": [
+        "높이 들다",
+        "높이다"
+      ],
+      "category": "religious-term",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 952,
+      "term": "高山",
+      "glosses": [
+        "높은 산",
+        "큰 산"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 953,
+      "term": "高烧",
+      "glosses": [
+        "고열",
+        "높은 열"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 954,
+      "term": "告訴",
+      "glosses": [
+        "알리다",
+        "말하다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 955,
+      "term": "更要",
+      "glosses": [
+        "더욱 …해야 한다",
+        "한층 더"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 956,
+      "term": "更愿意",
+      "glosses": [
+        "더 기꺼이 …하다",
+        "차라리 …하려 하다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 957,
+      "term": "公园",
+      "glosses": [
+        "공원"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 958,
+      "term": "共有",
+      "glosses": [
+        "모두 …이다",
+        "합계 …이다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 959,
+      "term": "关心",
+      "glosses": [
+        "관심을 갖다",
+        "돌보다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 960,
+      "term": "管用",
+      "glosses": [
+        "효과가 있다",
+        "쓸모가 있다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 961,
+      "term": "归正",
+      "glosses": [
+        "바르게 돌아서다",
+        "개심하다"
+      ],
+      "category": "religious-term",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 962,
+      "term": "规则",
+      "glosses": [
+        "규칙",
+        "규정"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 963,
+      "term": "歸",
+      "glosses": [
+        "돌아가다",
+        "돌리다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 964,
+      "term": "哈哈",
+      "glosses": [
+        "하하",
+        "웃음소리"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 965,
+      "term": "还看",
+      "glosses": [
+        "아직 보다",
+        "여전히 보다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 966,
+      "term": "还真是",
+      "glosses": [
+        "정말 그렇다",
+        "참 그렇네"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 967,
+      "term": "好吃",
+      "glosses": [
+        "맛있다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 968,
+      "term": "好几",
+      "glosses": [
+        "여러",
+        "몇몇"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 969,
+      "term": "好了吗",
+      "glosses": [
+        "다 되었나요?",
+        "준비되었나요?"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 970,
+      "term": "很简单",
+      "glosses": [
+        "아주 간단하다",
+        "쉽다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 971,
+      "term": "划",
+      "glosses": [
+        "긋다",
+        "밑줄을 긋다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 972,
+      "term": "坏",
+      "glosses": [
+        "나쁘다",
+        "망가지다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 973,
+      "term": "黄金",
+      "glosses": [
+        "황금",
+        "금"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 974,
+      "term": "豁出去",
+      "glosses": [
+        "각오하고 나서다",
+        "목숨을 걸다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 975,
+      "term": "活得",
+      "glosses": [
+        "살아가다",
+        "살다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 976,
+      "term": "或是",
+      "glosses": [
+        "혹은",
+        "또는"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 977,
+      "term": "纪念",
+      "glosses": [
+        "기념하다",
+        "기억하다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 978,
+      "term": "家乡",
+      "glosses": [
+        "고향"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 979,
+      "term": "降",
+      "glosses": [
+        "내리다",
+        "내려오다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 980,
+      "term": "降到",
+      "glosses": [
+        "내려오다",
+        "…에게 임하다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 981,
+      "term": "叫了",
+      "glosses": [
+        "불렀다",
+        "부르다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 982,
+      "term": "姐妹",
+      "glosses": [
+        "자매",
+        "언니와 여동생"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 983,
+      "term": "尽心",
+      "glosses": [
+        "마음을 다하다",
+        "정성을 다하다"
+      ],
+      "category": "religious-term",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 984,
+      "term": "就不能",
+      "glosses": [
+        "…할 수 없다",
+        "…하지 못하다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 985,
+      "term": "就得",
+      "glosses": [
+        "…해야 한다",
+        "…하게 된다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 986,
+      "term": "就好",
+      "glosses": [
+        "…하면 된다",
+        "…면 좋다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 987,
+      "term": "就叫",
+      "glosses": [
+        "…라고 부르다",
+        "…하게 하다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 988,
+      "term": "就去",
+      "glosses": [
+        "…하러 가다",
+        "곧 가다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 989,
+      "term": "句",
+      "glosses": [
+        "문장",
+        "구절"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 990,
+      "term": "聚",
+      "glosses": [
+        "모이다",
+        "모으다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 991,
+      "term": "抉择",
+      "glosses": [
+        "선택",
+        "결단"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 992,
+      "term": "觉得很",
+      "glosses": [
+        "…라고 느끼다",
+        "몹시 …하다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 993,
+      "term": "开车",
+      "glosses": [
+        "운전하다",
+        "차를 몰다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 994,
+      "term": "看不到",
+      "glosses": [
+        "볼 수 없다",
+        "보이지 않다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 995,
+      "term": "看法",
+      "glosses": [
+        "견해",
+        "생각"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 996,
+      "term": "看清",
+      "glosses": [
+        "똑똑히 보다",
+        "분명히 알다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 997,
+      "term": "可那",
+      "glosses": [
+        "그러나 그",
+        "하지만 그"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 998,
+      "term": "可怕",
+      "glosses": [
+        "무섭다",
+        "두렵다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 999,
+      "term": "可去",
+      "glosses": [
+        "가도 된다",
+        "가면 된다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1000,
+      "term": "恐惧",
+      "glosses": [
+        "두려움",
+        "공포"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1001,
+      "term": "口里",
+      "glosses": [
+        "입으로",
+        "입안에"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1002,
+      "term": "哭了",
+      "glosses": [
+        "울었다",
+        "울다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1003,
+      "term": "来说",
+      "glosses": [
+        "…라고 말하다",
+        "…에서 말하다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1004,
+      "term": "蓝天",
+      "glosses": [
+        "푸른 하늘"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1005,
+      "term": "了一",
+      "glosses": [
+        "…했다",
+        "조금 …했다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1006,
+      "term": "利亞",
+      "glosses": [
+        "리아",
+        "마리아의 음역"
+      ],
+      "category": "religious-term",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1007,
+      "term": "连结",
+      "glosses": [
+        "연결되다",
+        "이어지다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1008,
+      "term": "联系",
+      "glosses": [
+        "연락하다",
+        "관계"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1009,
+      "term": "聊天",
+      "glosses": [
+        "이야기하다",
+        "수다 떨다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1010,
+      "term": "临",
+      "glosses": [
+        "임하다",
+        "다가오다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1011,
+      "term": "靈魂",
+      "glosses": [
+        "영혼",
+        "넋"
+      ],
+      "category": "religious-term",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1012,
+      "term": "另",
+      "glosses": [
+        "다른",
+        "따로"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1013,
+      "term": "另外",
+      "glosses": [
+        "또한",
+        "그 밖에"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1014,
+      "term": "流出",
+      "glosses": [
+        "흘러나오다",
+        "흘리다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1015,
+      "term": "路加福音",
+      "glosses": [
+        "누가복음"
+      ],
+      "category": "religious-term",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1016,
+      "term": "绿",
+      "glosses": [
+        "푸르다",
+        "초록"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1017,
+      "term": "乱",
+      "glosses": [
+        "어지럽다",
+        "혼란스럽다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1018,
+      "term": "马上",
+      "glosses": [
+        "곧",
+        "즉시"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1019,
+      "term": "埋",
+      "glosses": [
+        "묻다",
+        "매장하다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1020,
+      "term": "忙",
+      "glosses": [
+        "바쁘다",
+        "일손"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1021,
+      "term": "盲人",
+      "glosses": [
+        "맹인",
+        "시각장애인"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1022,
+      "term": "沒有",
+      "glosses": [
+        "없다",
+        "…이 아니다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1023,
+      "term": "没法",
+      "glosses": [
+        "…할 수 없다",
+        "방법이 없다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1024,
+      "term": "没药",
+      "glosses": [
+        "몰약"
+      ],
+      "category": "religious-term",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1025,
+      "term": "每一",
+      "glosses": [
+        "매",
+        "모든"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1026,
+      "term": "美",
+      "glosses": [
+        "아름답다",
+        "아름다움"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1027,
+      "term": "門徒",
+      "glosses": [
+        "제자"
+      ],
+      "category": "religious-term",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1028,
+      "term": "明明",
+      "glosses": [
+        "분명히",
+        "뻔히"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1029,
+      "term": "末",
+      "glosses": [
+        "끝",
+        "말세"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1030,
+      "term": "母親",
+      "glosses": [
+        "어머니"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1031,
+      "term": "牧师",
+      "glosses": [
+        "목사"
+      ],
+      "category": "religious-term",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1032,
+      "term": "拿出",
+      "glosses": [
+        "꺼내다",
+        "내놓다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1033,
+      "term": "拿到",
+      "glosses": [
+        "받다",
+        "손에 넣다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1034,
+      "term": "那儿",
+      "glosses": [
+        "거기",
+        "그곳"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1035,
+      "term": "那些",
+      "glosses": [
+        "그것들",
+        "그"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1036,
+      "term": "那夜",
+      "glosses": [
+        "그날 밤"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1037,
+      "term": "男人",
+      "glosses": [
+        "남자",
+        "남편"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1038,
+      "term": "难处",
+      "glosses": [
+        "어려움",
+        "곤란"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1039,
+      "term": "难过",
+      "glosses": [
+        "슬프다",
+        "괴롭다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1040,
+      "term": "难了",
+      "glosses": [
+        "어렵다",
+        "힘들어졌다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1041,
+      "term": "能不",
+      "glosses": [
+        "…하지 않을 수 없다",
+        "어찌 …하지 않겠는가"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1042,
+      "term": "能有",
+      "glosses": [
+        "…할 수 있다",
+        "…이 있을 수 있다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1043,
+      "term": "你讲",
+      "glosses": [
+        "네가 말하다",
+        "너는 말해라"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1044,
+      "term": "你来",
+      "glosses": [
+        "네가 오다",
+        "와 봐라"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1045,
+      "term": "你在",
+      "glosses": [
+        "네가 …에 있다"
+      ],
+      "category": "function-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1046,
+      "term": "女",
+      "glosses": [
+        "여자",
+        "여성"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1047,
+      "term": "偶然",
+      "glosses": [
+        "우연히",
+        "뜻밖에"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1048,
+      "term": "盼",
+      "glosses": [
+        "바라다",
+        "기대하다"
+      ],
+      "category": "content-word",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1049,
+      "term": "袍子",
+      "glosses": [
+        "긴 옷",
+        "두루마기"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
+    },
+    {
+      "rank": 1050,
+      "term": "跑过去",
+      "glosses": [
+        "달려가다"
+      ],
+      "category": "phrase",
+      "confidence": "high",
+      "origin": "context",
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     }
   ],
   "expansion": {
@@ -14871,7 +16459,7 @@
     "languageExpertVerified": false,
     "audio": false
   },
-  "totalEntries": 944,
+  "totalEntries": 1044,
   "expansion3": {
     "batch": 3,
     "addedAt": "2026-11-29",
@@ -15070,6 +16658,31 @@
       "content-word": 34,
       "function-word": 15,
       "religious-term": 11
+    }
+  },
+  "expansion11": {
+    "batch": 11,
+    "addedAt": "2026-11-29",
+    "selection": "next 100 missing terms by click count desc, excluding terms already present in entries or word-senses (canonical-Han aware)",
+    "added": 100,
+    "rankRange": [
+      951,
+      1050
+    ],
+    "fromMissingReport": "reports/wordbook/lookup-gaps/SMCB.json",
+    "previousBatch": 10,
+    "totalEntries": 1044,
+    "status": "approved-ai",
+    "languageExpertVerified": false,
+    "audio": false,
+    "noReadings": true,
+    "noPos": true,
+    "noExamples": true,
+    "categories": {
+      "religious-term": 9,
+      "phrase": 50,
+      "function-word": 26,
+      "content-word": 15
     }
   }
 }
