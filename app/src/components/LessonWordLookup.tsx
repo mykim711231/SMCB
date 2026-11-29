@@ -90,9 +90,18 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
     );
   }
 
+  function renderSource(vocabId: string, source: Lesson): JSX.Element {
+    return (
+      <div>
+        <p className="text-sm font-semibold text-primary">출처</p>
+        {sourceLink(vocabId, source)}
+      </div>
+    );
+  }
+
   function renderExample(example: Verse): JSX.Element {
     return (
-      <div className="mt-1 rounded-xl border border-divider bg-surface px-3 py-2.5">
+      <div className="mt-1 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <TTSButton text={example.zh} label="예문 듣기" size="sm" />
           <span lang="zh-Hans" className="text-base">{example.zh}</span>
@@ -107,7 +116,7 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
     return (
       <ul className="space-y-2">
         {items.map(({ vocab, lesson: source }) => (
-          <li key={vocab.id} className="rounded-xl border border-divider bg-surface p-3">
+          <li key={vocab.id}>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <TTSButton text={vocab.word} label={`${vocab.word} 발음 듣기`} size="sm" />
               <span lang="zh-Hans" className="text-xl font-semibold">{vocab.word}</span>
@@ -125,32 +134,41 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
     <dialog
       ref={dialogRef}
       aria-label={`${word.zh} 어휘`}
-      className="fixed inset-x-0 bottom-0 top-auto m-0 mx-auto w-full max-w-xl max-h-[55vh] supports-[height:100dvh]:max-h-[55dvh] overflow-y-auto overscroll-contain rounded-t-2xl bg-bg text-fg shadow-xl backdrop:bg-black/30"
+      className="fixed inset-x-0 bottom-0 top-auto m-0 mx-auto w-full max-w-xl max-h-[55vh] supports-[height:100dvh]:max-h-[55dvh] overflow-y-auto overscroll-contain rounded-t-3xl bg-surface text-fg shadow-xl backdrop:bg-black/30"
       onCancel={(event) => { event.preventDefault(); close(); }}
       onClick={(event) => { if (event.target === event.currentTarget) close(); }}
     >
       <div>
-        <div className="sticky top-0 z-10 flex items-center gap-3 bg-bg p-4 pb-2">
-          <TTSButton text={word.zh} label={`${word.zh} 듣기`} className="shrink-0" />
-          <h2 className="flex flex-1 flex-wrap items-baseline gap-x-2">
-            <span lang="zh-Hans" className="text-2xl font-semibold">{word.zh}</span>
-            {pinyin && <span lang="zh-Latn-pinyin" className="text-sm font-pinyin text-pinyin">{pinyin}</span>}
-          </h2>
-          <button
-            ref={closeRef}
-            type="button"
-            aria-label="닫기"
-            className="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full text-muted hover:bg-primary-soft"
-            onClick={close}
-          >
-            <X size={20} aria-hidden />
-          </button>
+        <div className="sticky top-0 z-10 space-y-2 bg-surface px-5 pb-3 pt-5">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-sm font-semibold text-primary">단어장</span>
+            <button
+              ref={closeRef}
+              type="button"
+              aria-label="닫기"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-divider text-muted hover:bg-primary-soft"
+              onClick={close}
+            >
+              <X size={20} aria-hidden />
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <TTSButton
+              text={word.zh}
+              label={`${word.zh} 듣기`}
+              className="!border-primary !bg-primary !text-white shrink-0 hover:!bg-primary/90"
+            />
+            <h2 className="flex flex-1 flex-wrap items-baseline gap-x-2">
+              <span lang="zh-Hans" className="text-2xl font-semibold">{word.zh}</span>
+              {pinyin && <span lang="zh-Latn-pinyin" className="text-sm font-pinyin text-muted">{pinyin}</span>}
+            </h2>
+          </div>
         </div>
-        <div className="space-y-3 px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+        <div className="space-y-3 px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
           {primary && <p className="text-base font-medium">{primary.meaning}</p>}
           {aiGloss && (
-            <section aria-label="AI 생성 뜻" className="rounded-xl border border-accent/50 bg-accent/10 p-3">
-              <p className="text-xs font-semibold text-accent">AI 생성 뜻 · 틀릴 수 있음</p>
+            <section aria-label="AI 생성 뜻" className="rounded-xl bg-amber-100 p-3 dark:bg-amber-900/40">
+              <p className="text-xs font-semibold text-amber-900 dark:text-amber-100">AI 생성 뜻 · 틀릴 수 있음</p>
               <p className="mt-1 text-base font-medium">{aiPrimary}</p>
               {aiOtherGlosses.length > 0 && (
                 <details className="group mt-1">
@@ -168,9 +186,9 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
               <p className="mt-2 text-xs text-muted">AI가 문맥을 바탕으로 만든 초안이며 언어 전문가 검증 전입니다.</p>
             </section>
           )}
-          {hanjaNote && <p className="text-sm text-muted">{hanjaNote}</p>}
+          {hanjaNote && <p className="text-xs text-muted">{hanjaNote}</p>}
           {otherSenses.length > 0 && (
-            <details className="group">
+            <details className="group rounded-xl border border-divider p-3">
               <summary className={disclosureClassName}>
                 <span className="group-open:hidden">다른 뜻 {otherSenses.length}개</span>
                 <span className="hidden group-open:inline">다른 뜻 접기</span>
@@ -185,17 +203,17 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
                       {sense.meaning}
                     </div>
                     {sense.source?.vocab.example && renderExample(sense.source.vocab.example)}
-                    {sense.source && <div>{sourceLink(sense.source.vocab.id, sense.source.lesson)}</div>}
+                    {sense.source && renderSource(sense.source.vocab.id, sense.source.lesson)}
                   </li>
                 ))}
               </ol>
             </details>
           )}
           {primarySource?.vocab.example && renderExample(primarySource.vocab.example)}
-          {primarySource && <div>{sourceLink(primarySource.vocab.id, primarySource.lesson)}</div>}
+          {primarySource && renderSource(primarySource.vocab.id, primarySource.lesson)}
           {related.length > 0 && (
             <section className="space-y-2">
-              <h3 className="text-sm font-semibold text-muted">관련 어휘</h3>
+              <h3 className="text-sm font-semibold text-primary">관련 어휘</h3>
               {renderRelated(related.slice(0, 3))}
               {extraRelated.length > 0 && (
                 <details className="group">
