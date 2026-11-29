@@ -115,11 +115,11 @@ export default function LessonPage(): JSX.Element {
                     <TTSButton text={v.word} size="sm" />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-baseline gap-2 flex-wrap">
-                        <span className="text-2xl font-semibold text-fg">{v.word}</span>
-                        <span className="text-pinyin font-pinyin text-sm">{v.pinyin}</span>
+                        {showHanzi && <span className="text-2xl font-semibold text-fg">{v.word}</span>}
+                        {showPinyin && <span className="text-pinyin font-pinyin text-sm">{v.pinyin}</span>}
                       </div>
-                      <p className="text-fg/90 mt-1">{v.meaning}</p>
-                      {v.hanjaNote && (
+                      {showKorean && <p className="text-fg/90 mt-1">{v.meaning}</p>}
+                      {showHanzi && showKorean && v.hanjaNote && (
                         <p className="text-xs text-muted mt-1 leading-snug">{v.hanjaNote}</p>
                       )}
                       {v.example && (() => {
