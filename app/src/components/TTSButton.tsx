@@ -110,11 +110,29 @@ async function ttsErrorMessage(err: SpeechSynthesisErrorEvent | null): Promise<s
 type Props = {
   text: string;
   label?: string;
-  size?: 'sm' | 'md';
+  stopLabel?: string;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  variant?: 'default' | 'brand';
+  shape?: 'circle' | 'pill';
   className?: string;
 };
 
-export default function TTSButton({ text, label = '소리 듣기', size = 'md', className }: Props): JSX.Element | null {
+const SIZES = {
+  xs: { dim: 'w-8 h-8', icon: 16 },
+  sm: { dim: 'w-9 h-9', icon: 16 },
+  md: { dim: 'w-11 h-11', icon: 18 },
+  lg: { dim: 'w-10 h-10', icon: 20 },
+} as const;
+
+export default function TTSButton({
+  text,
+  label = '소리 듣기',
+  stopLabel,
+  size = 'md',
+  variant = 'default',
+  shape = 'circle',
+  className,
+}: Props): JSX.Element | null {
   const [speaking, setSpeaking] = useState(false);
   const navigate = useNavigate();
   const ttsRate = useSettings((s) => s.ttsRate);
@@ -193,24 +211,33 @@ export default function TTSButton({ text, label = '소리 듣기', size = 'md', 
     });
   };
 
-  const dim = size === 'sm' ? 'w-9 h-9' : 'w-11 h-11';
+  const { dim, icon: sizeIcon } = SIZES[size];
+  const isPill = shape === 'pill';
+  const icon = isPill ? 16 : sizeIcon;
+  const accessibleLabel = speaking && stopLabel ? stopLabel : label;
+  const stateClass =
+    variant === 'brand'
+      ? 'border-primary bg-primary text-white hover:bg-primary/90'
+      : speaking
+        ? 'bg-primary text-white border-primary'
+        : 'bg-surface text-primary border-divider hover:bg-primary-soft';
   return (
     <button
       type="button"
       onClick={onClick}
       onPointerDown={onPointerDown}
-      aria-label={label}
+      aria-label={accessibleLabel}
+      title={accessibleLabel}
       aria-pressed={speaking}
       className={cn(
-        'inline-flex items-center justify-center rounded-full border transition-colors',
-        dim,
-        speaking
-          ? 'bg-primary text-white border-primary'
-          : 'bg-surface text-primary border-divider hover:bg-primary-soft',
+        'inline-flex shrink-0 items-center justify-center border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
+        isPill ? 'h-9 gap-1.5 rounded-full px-3 text-sm font-semibold' : cn('rounded-full', dim),
+        stateClass,
         className,
       )}
     >
-      {speaking ? <Square size={16} aria-hidden /> : <Volume2 size={18} aria-hidden />}
+      {speaking ? <Square size={icon} aria-hidden /> : <Volume2 size={icon} aria-hidden />}
+      {isPill && <span>{accessibleLabel}</span>}
     </button>
   );
 }

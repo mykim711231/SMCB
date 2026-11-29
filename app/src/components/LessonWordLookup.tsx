@@ -103,7 +103,7 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
     return (
       <div className="mt-1 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <TTSButton text={example.zh} label="예문 듣기" size="sm" />
+          <TTSButton text={example.zh} label="예문 듣기" stopLabel="예문 멈추기" shape="pill" variant="brand" />
           <span lang="zh-Hans" className="text-base">{example.zh}</span>
         </div>
         {example.pinyin && <p lang="zh-Latn-pinyin" className="mt-1 text-sm font-pinyin text-pinyin">{example.pinyin}</p>}
@@ -118,7 +118,7 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
         {items.map(({ vocab, lesson: source }) => (
           <li key={vocab.id}>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <TTSButton text={vocab.word} label={`${vocab.word} 발음 듣기`} size="sm" />
+              <TTSButton text={vocab.word} label="단어 발음 듣기" stopLabel="단어 발음 멈추기" size="lg" variant="brand" />
               <span lang="zh-Hans" className="text-xl font-semibold">{vocab.word}</span>
               <span lang="zh-Latn-pinyin" className="text-sm font-pinyin text-pinyin">{vocab.pinyin}</span>
             </div>
@@ -155,8 +155,10 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <TTSButton
               text={word.zh}
-              label={`${word.zh} 듣기`}
-              className="!border-primary !bg-primary !text-white shrink-0 hover:!bg-primary/90"
+              label="단어 발음 듣기"
+              stopLabel="단어 발음 멈추기"
+              size="lg"
+              variant="brand"
             />
             <h2 className="flex flex-1 flex-wrap items-baseline gap-x-2">
               <span lang="zh-Hans" className="text-2xl font-semibold">{word.zh}</span>
