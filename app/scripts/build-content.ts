@@ -20,6 +20,7 @@ import { tokenizeChinese } from '../src/lib/zh-tokenize';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..', '..');
 const DOC_DIR = join(ROOT, 'Doc', 'Markdown');
+const APPROVED_EXAMPLES_PATH = join(ROOT, 'Doc', 'Dictionary', 'approved-examples.json');
 const OUT_DIR = join(__dirname, '..', 'src', 'data');
 
 if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true });
@@ -593,9 +594,100 @@ function parseLessonFile(filePath: string, vol: 1 | 2 | 3, no: number, id: strin
   };
 }
 
+// ------------------------------ approved examples ------------------------------
+
+type ApprovedExampleRecord = {
+  entryId: string;
+  word: string;
+  example?: Verse;
+};
+
+type ApprovedExampleFile = {
+  entries?: ApprovedExampleRecord[];
+};
+
+function loadApprovedExamples(): ApprovedExampleRecord[] {
+  if (!existsSync(APPROVED_EXAMPLES_PATH)) {
+    console.log('  approved-examples.json  (not found; skipped)');
+    return [];
+  }
+  try {
+    const parsed = JSON.parse(readFileSync(APPROVED_EXAMPLES_PATH, 'utf-8')) as ApprovedExampleFile;
+    const entries = Array.isArray(parsed.entries) ? parsed.entries : [];
+    console.log(`  approved-examples.json  (${entries.length} records)`);
+    return entries;
+  } catch (err) {
+    console.warn(
+      `  approved-examples.json  (parse failed: ${err instanceof Error ? err.message : String(err)})`,
+    );
+    return [];
+  }
+}
+
+/**
+ * Merge approved word-level examples into vocab entries.
+ * Existing examples are never overwritten: identical examples are kept, and
+ * differing examples are treated as conflicts and skipped.
+ */
+function applyApprovedExamples(
+  vocab: VocabEntry[],
+  records: ApprovedExampleRecord[],
+  scopeLabel: string,
+): Set<string> {
+  const matched = new Set<string>();
+  const byId = new Map(records.map((r) => [r.entryId, r]));
+  let applied = 0;
+  let alreadyPresent = 0;
+  let conflicts = 0;
+  let invalid = 0;
+
+  for (const entry of vocab) {
+    const record = byId.get(entry.id);
+    if (!record) continue;
+    matched.add(record.entryId);
+
+    const example = record.example;
+    if (
+      record.word !== entry.word ||
+      !example ||
+      !example.zh ||
+      !example.pinyin ||
+      !example.ko
+    ) {
+      invalid += 1;
+      console.warn(`  approved example skipped (${scopeLabel}): ${entry.id} invalid or word mismatch`);
+      continue;
+    }
+
+    if (entry.example) {
+      if (
+        entry.example.zh === example.zh &&
+        entry.example.pinyin === example.pinyin &&
+        entry.example.ko === example.ko
+      ) {
+        alreadyPresent += 1;
+      } else {
+        conflicts += 1;
+        console.warn(`  approved example skipped (${scopeLabel}): ${entry.id} existing example preserved`);
+      }
+      continue;
+    }
+
+    entry.example = { zh: example.zh, pinyin: example.pinyin, ko: example.ko };
+    applied += 1;
+  }
+
+  console.log(
+    `  approved examples ${scopeLabel}: ${applied} applied, ${alreadyPresent} already present, ` +
+      `${conflicts} conflicts skipped, ${invalid} invalid`,
+  );
+  return matched;
+}
+
 // ------------------------------ run ------------------------------
 
 function main() {
+  const approvedExamples = loadApprovedExamples();
   const allLessons: Lesson[] = [];
   for (const vol of [1, 2, 3] as const) {
     const dir = join(DOC_DIR, `vol${vol}`);
@@ -613,6 +705,12 @@ function main() {
       allLessons.push(lesson);
     }
   }
+
+  const matchedLessonExamples = applyApprovedExamples(
+    allLessons.flatMap((l) => l.vocab),
+    approvedExamples,
+    'lesson vocab',
+  );
 
   // Per-volume bundles
   for (const vol of [1, 2, 3] as const) {
@@ -673,6 +771,24 @@ function main() {
     appendices.push(appendix);
   }
 
+  const matchedAppendixExamples = applyApprovedExamples(
+    appendices.flatMap((a) => a.vocab ?? []),
+    approvedExamples,
+    'appendix vocab',
+  );
+
+  const unusedApprovedExamples = approvedExamples.filter(
+    (r) => !matchedLessonExamples.has(r.entryId) && !matchedAppendixExamples.has(r.entryId),
+  );
+  if (unusedApprovedExamples.length > 0) {
+    console.warn(
+      `  approved examples unused: ${unusedApprovedExamples.length} (${unusedApprovedExamples
+        .slice(0, 10)
+        .map((r) => r.entryId)
+        .join(', ')}${unusedApprovedExamples.length > 10 ? ', ...' : ''})`,
+    );
+  }
+
   writeFileSync(join(OUT_DIR, 'appendices.json'), JSON.stringify(appendices));
   const totalAppendixVocab = appendices.reduce((s, a) => s + (a.vocab?.length ?? 0), 0);
   console.log(`  appendices.json  (${appendices.length} items: ${pronFiles.length} pronunciation + ${appendixFiles.length} appendix, ${totalAppendixVocab} appendix vocab)`);
@@ -712,10 +828,13 @@ function main() {
       }
     }
   }
-  // 부록 vocab의 word도 한자 토큰 매니페스트에 포함 — Flashcards/Quiz의 zh 토크나이저가 필요.
+  // 부록 vocab의 word·예문도 한자 토큰 매니페스트에 포함 — Flashcards/Quiz의 zh 토크나이저가 필요.
   for (const a of appendices) {
     if (!a.vocab) continue;
-    for (const v of a.vocab) addZh(v.word);
+    for (const v of a.vocab) {
+      addZh(v.word);
+      if (v.example) addZh(v.example.zh);
+    }
   }
   const tokenManifest: Record<string, string[]> = {};
   for (const zh of zhSet) {
