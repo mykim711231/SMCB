@@ -77,7 +77,7 @@ export default function Toc(): JSX.Element {
               <button type="button" aria-pressed={read}
                 aria-label={`${l.no}. ${l.titleKo}: ${read ? '미완료로 변경' : '완료로 표시'}`}
                 onClick={() => markRead(l.id, !read)}
-                className={cn('mr-3 grid h-8 w-8 shrink-0 place-items-center rounded-full border hover:border-primary',
+                className={cn('mr-3 grid h-8 w-8 min-h-0 min-w-0 shrink-0 place-items-center rounded-full border hover:border-primary',
                   read ? 'border-success bg-success text-white' : 'border-divider text-transparent')}>
                 <Check size={16} aria-hidden />
               </button>
