@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { loadAllLessons } from '@/data/loaders';
 import { findAiGloss, findVocabulary, findWordSenses, lookupTerms, pinyinKey, type LookupWord } from '@/lib/wordLookup';
-import type { Lesson, Verse } from '@/types/lesson';
+import type { Lesson } from '@/types/lesson';
 import TTSButton from './TTSButton';
 
 const LookupContext = createContext<{
@@ -95,19 +95,6 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
       <div>
         <p className="text-sm font-semibold text-primary">출처</p>
         {sourceLink(vocabId, source)}
-      </div>
-    );
-  }
-
-  function renderExample(example: Verse): JSX.Element {
-    return (
-      <div className="mt-1 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <TTSButton text={example.zh} label="예문 듣기" stopLabel="예문 멈추기" shape="pill" variant="brand" />
-          <span lang="zh-Hans" className="text-base">{example.zh}</span>
-        </div>
-        {example.pinyin && <p lang="zh-Latn-pinyin" className="mt-1 text-sm font-pinyin text-pinyin">{example.pinyin}</p>}
-        {example.ko && <p className="mt-1 text-sm">{example.ko}</p>}
       </div>
     );
   }
@@ -204,14 +191,12 @@ function WordDialog({ word, lesson, onClose }: { word: LookupWord; lesson: Lesso
                       )}
                       {sense.meaning}
                     </div>
-                    {sense.source?.vocab.example && renderExample(sense.source.vocab.example)}
                     {sense.source && renderSource(sense.source.vocab.id, sense.source.lesson)}
                   </li>
                 ))}
               </ol>
             </details>
           )}
-          {primarySource?.vocab.example && renderExample(primarySource.vocab.example)}
           {primarySource && renderSource(primarySource.vocab.id, primarySource.lesson)}
           {related.length > 0 && (
             <section className="space-y-2">

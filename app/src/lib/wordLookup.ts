@@ -3,6 +3,7 @@ import { FORCED_JOINS, segmentChineseWords } from '@/lib/zh-tokenize';
 import { canonicalHan, hanVariants } from '@/lib/hanNormalize';
 import type { Lesson, VocabEntry } from '@/types/lesson';
 import wordSenses from '@/data/word-senses.json';
+import mdDictionaryData from '@/data/md-dictionary.json';
 import aiGlossData from '../../../Doc/Dictionary/ai-glosses.json';
 
 const HAN = /^\p{Script=Han}+$/u;
@@ -26,7 +27,19 @@ export type AiGlossEntry = {
   languageExpertVerified: false;
 };
 type AiGlossData = { entries: AiGlossEntry[] };
-const dictionary: Partial<Record<string, Record<string, string[]>>> = wordSenses;
+const dictionary: Partial<Record<string, Record<string, string[]>>> = (() => {
+  const merged: Record<string, Record<string, string[]>> = {};
+  for (const source of [wordSenses as Record<string, Record<string, string[]>>, mdDictionaryData as Record<string, Record<string, string[]>>]) {
+    for (const [word, readings] of Object.entries(source)) {
+      const target = (merged[word] ??= {});
+      for (const [reading, meanings] of Object.entries(readings)) {
+        const values = (target[reading] ??= []);
+        for (const meaning of meanings) if (!values.includes(meaning)) values.push(meaning);
+      }
+    }
+  }
+  return merged;
+})();
 const dictionaryWords = Object.keys(dictionary);
 
 const aiGlosses = aiGlossData as unknown as AiGlossData;
