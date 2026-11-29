@@ -8,8 +8,13 @@ import HanziRuby from './HanziRuby';
  * - 그 외에는 병음을 한자 위 줄에, 한자를 그 아래에 표시한다.
  * - 한자/병음 표시 설정을 각각 따른다.
  */
-export default function VocabWord({ word, pinyin }: { word: string; pinyin: string }): JSX.Element {
-  const { showHanzi, showPinyin, rubyPinyin } = useSettings();
+export default function VocabWord({ word, pinyin, showHanzi, showPinyin }: {
+  word: string;
+  pinyin: string;
+  showHanzi: boolean;
+  showPinyin: boolean;
+}): JSX.Element {
+  const { rubyPinyin } = useSettings();
   const aligned = showHanzi && showPinyin && rubyPinyin ? alignRuby(word, pinyin) : null;
 
   if (aligned) return <HanziRuby tokens={aligned} className="text-left" size="vocab" />;

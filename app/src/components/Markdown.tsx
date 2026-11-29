@@ -207,7 +207,7 @@ function renderInline(text: string): JSX.Element {
 }
 
 export default function Markdown({ source }: { source: string }): JSX.Element {
-  const { showHanzi, showKorean } = useSettings();
+  const { showHanzi, showPinyin, showKorean } = useSettings();
   const blocks = parse(source);
   return (
     <div className="space-y-4 text-fg leading-relaxed">
@@ -264,12 +264,12 @@ export default function Markdown({ source }: { source: string }): JSX.Element {
                   <div className="flex items-start gap-3">
                     <TTSButton text={v.word} size="sm" />
                     <div className="flex-1 min-w-0">
-                      <VocabWord word={v.word} pinyin={v.pinyin} />
+                      <VocabWord word={v.word} pinyin={v.pinyin} showHanzi={showHanzi} showPinyin={showPinyin} />
                       {showKorean && <p className="text-fg/90 mt-1">{v.meaning}</p>}
                       {showHanzi && showKorean && v.hanjaNote && (
                         <p className="text-xs text-muted mt-1 leading-snug">{v.hanjaNote}</p>
                       )}
-                      {v.example && (
+                      {(showHanzi || showPinyin || showKorean) && v.example && (
                         <div className="mt-2 rounded-lg bg-primary-soft/40 px-3 py-2">
                           <VerseRow verse={v.example} className="py-0" />
                         </div>
@@ -331,3 +331,5 @@ export default function Markdown({ source }: { source: string }): JSX.Element {
     </div>
   );
 }
+
+
