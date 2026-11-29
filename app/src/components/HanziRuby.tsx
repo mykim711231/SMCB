@@ -9,6 +9,8 @@ type Props = {
   prefix?: string;
   className?: string;
   lookup?: { words: LookupWord[]; onSelect: (word: LookupWord) => void };
+  /** 표제어는 본문보다 크게 표시한다. */
+  size?: 'verse' | 'vocab';
 };
 
 /**
@@ -17,7 +19,7 @@ type Props = {
  * (punctuation, ASCII) pass through with no pinyin slot, keeping the
  * line readable and wrap-friendly.
  */
-export default function HanziRuby({ tokens, prefix, className, lookup }: Props): JSX.Element {
+export default function HanziRuby({ tokens, prefix, className, lookup, size = 'verse' }: Props): JSX.Element {
   return (
     <div className={cn('flex flex-wrap items-end gap-x-0.5 gap-y-1 select-text', className)}>
       {prefix && (
@@ -29,24 +31,26 @@ export default function HanziRuby({ tokens, prefix, className, lookup }: Props):
       {lookup ? groupLookupTokens(tokens, lookup.words).map(({ word, tokens: group }, i) => (
         word ? (
           <LookupWordButton key={i} word={word} onSelect={lookup.onSelect} className="inline-flex items-end gap-x-0.5">
-            {group.map(renderRubyToken)}
+            {group.map((t, j) => renderRubyToken(t, j, size))}
           </LookupWordButton>
-        ) : renderRubyToken(group[0], i)
-      )) : tokens.map(renderRubyToken)}
+        ) : renderRubyToken(group[0], i, size)
+      )) : tokens.map((t, i) => renderRubyToken(t, i, size))}
     </div>
   );
 }
 
-function renderRubyToken(token: RubyToken, i: number): JSX.Element {
+function renderRubyToken(token: RubyToken, i: number, size: 'verse' | 'vocab'): JSX.Element {
+  const pinyinSize = size === 'vocab' ? 'text-sm sm:text-base h-5 sm:h-6' : 'text-base sm:text-lg h-5 sm:h-6';
+  const hanziSize = size === 'vocab' ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl';
   return (
     <span key={i} className="inline-flex flex-col items-center leading-none">
-      <span aria-hidden className="text-pinyin font-pinyin text-base sm:text-lg h-5 sm:h-6 leading-none whitespace-nowrap">
-        {token.py || ' '}
+      <span aria-hidden className={`text-pinyin font-pinyin ${pinyinSize} leading-none whitespace-nowrap`}>
+        {token.py || ' '}
       </span>
       <span
         className={token.mark
-          ? 'text-primary font-bold text-xl sm:text-2xl leading-tight px-0.5'
-          : 'text-fg text-xl sm:text-2xl font-medium leading-tight'}
+          ? `text-primary font-bold ${hanziSize} leading-tight px-0.5`
+          : `text-fg ${hanziSize} font-medium leading-tight`}
         aria-hidden={token.mark ? true : undefined}
       >
         {token.ch}

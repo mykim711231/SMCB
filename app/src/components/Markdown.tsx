@@ -8,6 +8,7 @@
 import { Fragment } from 'react';
 import TTSButton from './TTSButton';
 import VerseRow from './VerseRow';
+import VocabWord from './VocabWord';
 import { useSettings } from '@/stores/settings';
 import type { Verse } from '@/types/lesson';
 
@@ -206,7 +207,7 @@ function renderInline(text: string): JSX.Element {
 }
 
 export default function Markdown({ source }: { source: string }): JSX.Element {
-  const { showHanzi, showPinyin, showKorean } = useSettings();
+  const { showHanzi, showKorean } = useSettings();
   const blocks = parse(source);
   return (
     <div className="space-y-4 text-fg leading-relaxed">
@@ -263,10 +264,7 @@ export default function Markdown({ source }: { source: string }): JSX.Element {
                   <div className="flex items-start gap-3">
                     <TTSButton text={v.word} size="sm" />
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-baseline gap-2 flex-wrap">
-                        {showHanzi && <span className="text-2xl font-semibold text-fg">{v.word}</span>}
-                        {showPinyin && <span className="text-pinyin font-pinyin text-sm">{v.pinyin}</span>}
-                      </div>
+                      <VocabWord word={v.word} pinyin={v.pinyin} />
                       {showKorean && <p className="text-fg/90 mt-1">{v.meaning}</p>}
                       {showHanzi && showKorean && v.hanjaNote && (
                         <p className="text-xs text-muted mt-1 leading-snug">{v.hanjaNote}</p>

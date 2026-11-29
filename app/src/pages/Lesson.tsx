@@ -10,6 +10,7 @@ import VerseRow from '@/components/VerseRow';
 import LessonWordLookup from '@/components/LessonWordLookup';
 import SectionHeader from '@/components/SectionHeader';
 import TTSButton from '@/components/TTSButton';
+import VocabWord from '@/components/VocabWord';
 import { cn } from '@/lib/cn';
 
 
@@ -114,10 +115,7 @@ export default function LessonPage(): JSX.Element {
                   <div className="flex items-start gap-3">
                     <TTSButton text={v.word} size="sm" />
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-baseline gap-2 flex-wrap">
-                        {showHanzi && <span className="text-2xl font-semibold text-fg">{v.word}</span>}
-                        {showPinyin && <span className="text-pinyin font-pinyin text-sm">{v.pinyin}</span>}
-                      </div>
+                      <VocabWord word={v.word} pinyin={v.pinyin} />
                       {showKorean && <p className="text-fg/90 mt-1">{v.meaning}</p>}
                       {showHanzi && showKorean && v.hanjaNote && (
                         <p className="text-xs text-muted mt-1 leading-snug">{v.hanjaNote}</p>
