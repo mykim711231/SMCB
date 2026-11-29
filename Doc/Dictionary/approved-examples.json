@@ -8,12 +8,13 @@
     "review": "reports/wordbook/review/SMCB.json",
     "candidates": "reports/wordbook/candidates/SMCB.json",
     "lessonData": "SMCB/app/src/data/lessons-vol{1,2,3}.json",
-    "appendixData": "SMCB/app/src/data/appendices.json"
+    "appendixData": "SMCB/app/src/data/appendices.json",
+    "languageReview": "reports/wordbook/language-review/SMCB.json"
   },
-  "generatedAt": "2026-11-29T08:37:41.833Z",
+  "generatedAt": "2026-11-29T09:15:44.550Z",
   "counts": {
-    "approvedTasks": 244,
-    "written": 244,
+    "approvedTasks": 264,
+    "written": 264,
     "skipped": 0
   },
   "entries": [
@@ -325,6 +326,53 @@
           "index": 3
         },
         "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
+      }
+    },
+    {
+      "entryId": "vol2_02_v9",
+      "word": "感到",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol2_02"
+      },
+      "example": {
+        "zh": "如果你感到心中黑暗，你愿不愿意面对神？",
+        "pinyin": "Rú guǒ nǐ gǎn dào xīn zhōng hēi'àn, nǐ yuàn bù yuàn yì miàn duì shén?",
+        "ko": "만약 마음이 어둡다고 느낀다면 하나님을 대면하시겠습니까?"
+      },
+      "provenance": {
+        "taskId": "smcb:vol2_02_v9:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol2.json#vol2_02",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol2_02_v9]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol2_02",
+          "field": "phrases",
+          "index": 3
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol2_02_v9",
+          "maxSeverity": "low",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "punctuation",
+              "field": "zh",
+              "before": "面对神?",
+              "after": "面对神？"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
       }
     },
     {
@@ -1072,6 +1120,100 @@
       }
     },
     {
+      "entryId": "vol3_01_v3",
+      "word": "母亲",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_01"
+      },
+      "example": {
+        "zh": "耶稣的母亲叫什么名字？",
+        "pinyin": "Yē sū de mǔ qīn jiào shén me míng zì?",
+        "ko": "예수님의 어머니 이름은 무엇입니까?"
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_01_v3:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_01",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_01_v3]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_01",
+          "field": "phrases",
+          "index": 0
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_01_v3",
+          "maxSeverity": "low",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "punctuation",
+              "field": "zh",
+              "before": "名字?",
+              "after": "名字？"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
+      "entryId": "vol3_01_v4",
+      "word": "马利亚",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_01"
+      },
+      "example": {
+        "zh": "马利亚是一个童女，她为什么会怀孕？",
+        "pinyin": "Mǎ lì yà shì yī gè tóng nǚ, tā wèi shén me huì huái yùn?",
+        "ko": "마리아는 처녀인데 왜 임신하게 되었습니까?"
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_01_v4:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_01",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_01_v4]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_01",
+          "field": "phrases",
+          "index": 1
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_01_v4",
+          "maxSeverity": "low",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "punctuation",
+              "field": "zh",
+              "before": "怀孕?",
+              "after": "怀孕？"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
       "entryId": "vol3_01_v9",
       "word": "天主教",
       "owner": {
@@ -1255,6 +1397,53 @@
           "index": 2
         },
         "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
+      }
+    },
+    {
+      "entryId": "vol3_02_v8",
+      "word": "梦",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_02"
+      },
+      "example": {
+        "zh": "约瑟在危难中神用梦引导他，今天他也同样引导我们。",
+        "pinyin": "Yuēsè zài wēinàn zhōng Shén yòng mèng yǐndǎo tā, jīntiān tā yě tóngyàng yǐndǎo wǒmen.",
+        "ko": "요셉이 위험 중에 하나님께서 꿈으로 인도하셨고, 오늘도 우리를 똑같이 인도하신다."
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_02_v8:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_02",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_02_v8]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_05",
+          "field": "phrases",
+          "index": 9
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_02_v8",
+          "maxSeverity": "low",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "isolated-fragment",
+              "field": "zh/pinyin/ko",
+              "before": "会。/Huì. /그렇다. answer cue",
+              "after": "removed answer cue"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
       }
     },
     {
@@ -1503,6 +1692,59 @@
           "index": 4
         },
         "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
+      }
+    },
+    {
+      "entryId": "vol3_03_v12",
+      "word": "彼此对问",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_03"
+      },
+      "example": {
+        "zh": "耶路撒冷的人听见博士所问的话，心里很不安；他们都彼此对问说：\"基督应当生在甚么城里？\"",
+        "pinyin": "Yēlùsālěng de rén tīng jiàn bó shì suǒ wèn de huà, xīn lǐ hěn bù ān; tā men dōu bǐ cǐ duì wèn shuō:\"Jīdū yīng dāng shēng zài shèn me chéng lǐ?\"",
+        "ko": "예루살렘 사람들은 박사들이 묻는 말을 듣고 마음이 불안해졌다. 그들은 서로 물었다: \"그리스도가 어느 성에 태어나야 하는가?\""
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_03_v12:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_03",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_03_v12]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_03",
+          "field": "text",
+          "index": 6
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_03_v12",
+          "maxSeverity": "low",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "punctuation",
+              "field": "zh",
+              "before": "对问说；\"",
+              "after": "对问说：\""
+            },
+            {
+              "type": "punctuation",
+              "field": "pinyin",
+              "before": "shuō;\"",
+              "after": "shuō:\""
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
       }
     },
     {
@@ -2777,6 +3019,183 @@
       }
     },
     {
+      "entryId": "vol3_10_v11",
+      "word": "大卫",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_10"
+      },
+      "example": {
+        "zh": "这个瞎子一听见是耶稣过来了，他就大声喊着说：\"大卫的子孙，可怜我罢！\"",
+        "pinyin": "Zhè gè xiā zi yī tīng jiàn shì Yēsū guò lái le, tā jiù dà shēng hǎn zhe shuō:\"Dàwèi de zi sūn, kě lián wǒ ba!\"",
+        "ko": "이 소경은 예수께서 지나가신다는 말을 듣자 큰 소리로 외쳤다: \"다윗의 자손이여, 나를 불쌍히 여기소서!\""
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_10_v11:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_10",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_10_v11]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_10",
+          "field": "text",
+          "index": 2
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_10_v11",
+          "maxSeverity": "low",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "punctuation",
+              "field": "zh",
+              "before": "喊着说；\"",
+              "after": "喊着说：\""
+            },
+            {
+              "type": "punctuation",
+              "field": "pinyin",
+              "before": "shuō;\"",
+              "after": "shuō:\""
+            },
+            {
+              "type": "pinyin-consistency",
+              "field": "pinyin",
+              "before": "wǒ bà!",
+              "after": "wǒ ba! (shared example with vol3_10_v14)"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
+      "entryId": "vol3_10_v12",
+      "word": "子孙",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_10"
+      },
+      "example": {
+        "zh": "这个瞎子一听见是耶稣过来了，他就大声喊着说：\"大卫的子孙，可怜我罢！\"",
+        "pinyin": "Zhè gè xiā zi yī tīng jiàn shì Yēsū guò lái le, tā jiù dà shēng hǎn zhe shuō:\"Dàwèi de zi sūn, kě lián wǒ ba!\"",
+        "ko": "이 소경은 예수께서 지나가신다는 말을 듣자 큰 소리로 외쳤다: \"다윗의 자손이여, 나를 불쌍히 여기소서!\""
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_10_v12:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_10",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_10_v12]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_10",
+          "field": "text",
+          "index": 2
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_10_v12",
+          "maxSeverity": "low",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "punctuation",
+              "field": "zh",
+              "before": "喊着说；\"",
+              "after": "喊着说：\""
+            },
+            {
+              "type": "punctuation",
+              "field": "pinyin",
+              "before": "shuō;\"",
+              "after": "shuō:\""
+            },
+            {
+              "type": "pinyin-consistency",
+              "field": "pinyin",
+              "before": "wǒ bà!",
+              "after": "wǒ ba! (shared example with vol3_10_v14)"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
+      "entryId": "vol3_10_v14",
+      "word": "罢",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_10"
+      },
+      "example": {
+        "zh": "这个瞎子一听见是耶稣过来了，他就大声喊着说：\"大卫的子孙，可怜我罢！\"",
+        "pinyin": "Zhè gè xiā zi yī tīng jiàn shì Yēsū guò lái le, tā jiù dà shēng hǎn zhe shuō:\"Dàwèi de zi sūn, kě lián wǒ ba!\"",
+        "ko": "이 소경은 예수께서 지나가신다는 말을 듣자 큰 소리로 외쳤다: \"다윗의 자손이여, 나를 불쌍히 여기소서!\""
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_10_v14:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_10",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_10_v14]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_10",
+          "field": "text",
+          "index": 2
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_10_v14",
+          "maxSeverity": "medium",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "pinyin-error",
+              "field": "pinyin",
+              "before": "kě lián wǒ bà!",
+              "after": "kě lián wǒ ba!"
+            },
+            {
+              "type": "punctuation",
+              "field": "zh",
+              "before": "喊着说；\"",
+              "after": "喊着说：\""
+            },
+            {
+              "type": "punctuation",
+              "field": "pinyin",
+              "before": "shuō;\"",
+              "after": "shuō:\""
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
       "entryId": "vol3_10_v15",
       "word": "放心",
       "owner": {
@@ -3645,6 +4064,53 @@
       }
     },
     {
+      "entryId": "vol3_15_v1",
+      "word": "加大拉",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_15"
+      },
+      "example": {
+        "zh": "有一天耶稣来到加大拉人的地方。为什么没人敢从那条路经过？",
+        "pinyin": "Yǒu yī tiān Yēsū lái dào Jiādàlā rén de dìfang. Wèi shénme méi rén gǎn cóng nà tiáo lù jīngguò?",
+        "ko": "어느 날 예수님이 거라사 사람들의 지방에 오셨습니다. 왜 아무도 그 길로 지나갈 수 없었습니까?"
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_15_v1:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_15",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_15_v1]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_15",
+          "field": "phrases",
+          "index": 0
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_15_v1",
+          "maxSeverity": "low",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "pinyin-formatting",
+              "field": "pinyin",
+              "before": "syllable-separated pinyin",
+              "after": "standard word-spaced pinyin (review suggestion)"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
       "entryId": "vol3_15_v2",
       "word": "被鬼附着",
       "owner": {
@@ -4231,6 +4697,53 @@
           "index": 7
         },
         "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
+      }
+    },
+    {
+      "entryId": "vol3_17_v13",
+      "word": "穷",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_17"
+      },
+      "example": {
+        "zh": "其实主不是要你穷，是要你心里把神放第一。这个抉择只能你自己做。",
+        "pinyin": "Qíshí zhǔ bú shì yào nǐ qióng, shì yào nǐ xīnli bǎ Shén fàng dì yī. Zhège juézé zhǐnéng nǐ zìjǐ zuò.",
+        "ko": "사실 가난해지라는 게 아니라, 마음에 하나님을 최우선으로 두라는 거. 그 결정은 네가 직접 해야 해."
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_17_v13:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_17",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_17_v13]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_17",
+          "field": "dialogue",
+          "index": 9
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_17_v13",
+          "maxSeverity": "low",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "ko-grammar",
+              "field": "ko",
+              "before": "가난해지라가 아니라",
+              "after": "가난해지라는 게 아니라,"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
       }
     },
     {
@@ -4947,6 +5460,59 @@
       }
     },
     {
+      "entryId": "vol3_22_v12",
+      "word": "行善",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_22"
+      },
+      "example": {
+        "zh": "为什么耶稣行善的时候，不要让人看见？",
+        "pinyin": "Wèi shén me Yē sū xíng shàn de shí hòu, bù yào ràng rén kàn jiàn?",
+        "ko": "왜 예수님은 선을 행하실 때 사람에게 보이지 말라고 하셨습니까?"
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_22_v12:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_22",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_22_v12]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_22",
+          "field": "phrases",
+          "index": 2
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_22_v12",
+          "maxSeverity": "medium",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "grammar",
+              "field": "zh",
+              "before": "耶稣所行善的时候",
+              "after": "耶稣行善的时候"
+            },
+            {
+              "type": "pinyin-follow",
+              "field": "pinyin",
+              "before": "Yē sū suǒ xíng shàn",
+              "after": "Yē sū xíng shàn"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
       "entryId": "vol3_22_v16",
       "word": "必然",
       "owner": {
@@ -5316,6 +5882,300 @@
           "index": 3
         },
         "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
+      }
+    },
+    {
+      "entryId": "vol3_25_v6",
+      "word": "祝",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_25"
+      },
+      "example": {
+        "zh": "又拿起杯来祝谢了，递给他们说：\"你们都喝这个；因为这是我立约的血，为多人流出来，使罪得赦。\"",
+        "pinyin": "Yòu ná qǐ bēi lái zhù xiè le, dì gěi tā men shuō:\"nǐ men dōu hē zhè gè; yīn wèi zhè shì wǒ lì yuē de xuè, wèi duō rén liú chū lái, shǐ zuì dé shè.\"",
+        "ko": "또 잔을 들어 감사하시고 \"다 이것을 마시라. 이것은 많은 사람을 위해 죄 사함 얻게 하려고 흘리는 내 언약의 피이니라.\""
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_25_v6:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_25",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_25_v6]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_25",
+          "field": "text",
+          "index": 7
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_25_v6",
+          "maxSeverity": "medium",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "truncated-quote",
+              "field": "zh/pinyin/ko",
+              "before": "unclosed “…”",
+              "after": "closed “…”"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
+      "entryId": "vol3_25_v8",
+      "word": "祝谢",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_25"
+      },
+      "example": {
+        "zh": "又拿起杯来祝谢了，递给他们说：\"你们都喝这个；因为这是我立约的血，为多人流出来，使罪得赦。\"",
+        "pinyin": "Yòu ná qǐ bēi lái zhù xiè le, dì gěi tā men shuō:\"nǐ men dōu hē zhè gè; yīn wèi zhè shì wǒ lì yuē de xuè, wèi duō rén liú chū lái, shǐ zuì dé shè.\"",
+        "ko": "또 잔을 들어 감사하시고 \"다 이것을 마시라. 이것은 많은 사람을 위해 죄 사함 얻게 하려고 흘리는 내 언약의 피이니라.\""
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_25_v8:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_25",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_25_v8]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_25",
+          "field": "text",
+          "index": 7
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_25_v8",
+          "maxSeverity": "medium",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "truncated-quote",
+              "field": "zh/pinyin/ko",
+              "before": "unclosed “…”",
+              "after": "closed “…”"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
+      "entryId": "vol3_25_v11",
+      "word": "赦",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_25"
+      },
+      "example": {
+        "zh": "又拿起杯来祝谢了，递给他们说：\"你们都喝这个；因为这是我立约的血，为多人流出来，使罪得赦。\"",
+        "pinyin": "Yòu ná qǐ bēi lái zhù xiè le, dì gěi tā men shuō:\"nǐ men dōu hē zhè gè; yīn wèi zhè shì wǒ lì yuē de xuè, wèi duō rén liú chū lái, shǐ zuì dé shè.\"",
+        "ko": "또 잔을 들어 감사하시고 \"다 이것을 마시라. 이것은 많은 사람을 위해 죄 사함 얻게 하려고 흘리는 내 언약의 피이니라.\""
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_25_v11:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_25",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_25_v11]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_25",
+          "field": "text",
+          "index": 7
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_25_v11",
+          "maxSeverity": "medium",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "truncated-quote",
+              "field": "zh/pinyin/ko",
+              "before": "unclosed “…”",
+              "after": "closed “…”"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
+      "entryId": "vol3_25_v12",
+      "word": "得赦",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_25"
+      },
+      "example": {
+        "zh": "又拿起杯来祝谢了，递给他们说：\"你们都喝这个；因为这是我立约的血，为多人流出来，使罪得赦。\"",
+        "pinyin": "Yòu ná qǐ bēi lái zhù xiè le, dì gěi tā men shuō:\"nǐ men dōu hē zhè gè; yīn wèi zhè shì wǒ lì yuē de xuè, wèi duō rén liú chū lái, shǐ zuì dé shè.\"",
+        "ko": "또 잔을 들어 감사하시고 \"다 이것을 마시라. 이것은 많은 사람을 위해 죄 사함 얻게 하려고 흘리는 내 언약의 피이니라.\""
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_25_v12:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_25",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_25_v12]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_25",
+          "field": "text",
+          "index": 7
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_25_v12",
+          "maxSeverity": "medium",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "truncated-quote",
+              "field": "zh/pinyin/ko",
+              "before": "unclosed “…”",
+              "after": "closed “…”"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
+      "entryId": "vol3_25_v15",
+      "word": "商量",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_25"
+      },
+      "example": {
+        "zh": "犹大就出去和祭司长商量怎么可以把耶稣交给他们。",
+        "pinyin": "Yóudà jiù chū qù hé jì sī zhǎng shāng liàng zěn me kě yǐ bǎ Yēsū jiāo gěi tā men.",
+        "ko": "유다는 나가서 제사장들과 예수를 어떻게 넘겨줄지 의논하였다."
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_25_v15:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_25",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_25_v15]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_25",
+          "field": "text",
+          "index": 9
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_25_v15",
+          "maxSeverity": "low",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "source-typo",
+              "field": "zh",
+              "before": "祭祀长",
+              "after": "祭司长"
+            },
+            {
+              "type": "pinyin-follow",
+              "field": "pinyin",
+              "before": "jì sì zhǎng",
+              "after": "jì sī zhǎng"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
+      "entryId": "vol3_25_v16",
+      "word": "交给",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_25"
+      },
+      "example": {
+        "zh": "犹大就出去和祭司长商量怎么可以把耶稣交给他们。",
+        "pinyin": "Yóudà jiù chū qù hé jì sī zhǎng shāng liàng zěn me kě yǐ bǎ Yēsū jiāo gěi tā men.",
+        "ko": "유다는 나가서 제사장들과 예수를 어떻게 넘겨줄지 의논하였다."
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_25_v16:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_25",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_25_v16]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_25",
+          "field": "text",
+          "index": 9
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_25_v16",
+          "maxSeverity": "low",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "source-typo",
+              "field": "zh",
+              "before": "祭祀长",
+              "after": "祭司长"
+            },
+            {
+              "type": "pinyin-follow",
+              "field": "pinyin",
+              "before": "jì sì zhǎng",
+              "after": "jì sī zhǎng"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
       }
     },
     {
@@ -6184,6 +7044,53 @@
           "index": 3
         },
         "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
+      }
+    },
+    {
+      "entryId": "vol3_30_v10",
+      "word": "大人",
+      "owner": {
+        "kind": "lesson",
+        "id": "vol3_30"
+      },
+      "example": {
+        "zh": "第二天祭司长和法利赛人聚集来见彼拉多说：\"大人，我们记得耶稣还活着的时候曾说：三日后我要复活。\"",
+        "pinyin": "Dì èr tiān jìsīzhǎng hé fǎlìsàirén jùjí lái jiàn Bǐlāduō shuō: \"Dàrén, wǒmen jìde Yēsū hái huó zhe de shíhou céng shuō: sān rì hòu wǒ yào fùhuó.\"",
+        "ko": "이튿날 대제사장들과 바리새인들이 빌라도에게 와서 \"각하, 예수께서 살아 계실 때 '사흘 후 부활하리라' 하셨습니다\"라 하였다."
+      },
+      "provenance": {
+        "taskId": "smcb:vol3_30_v10:example",
+        "sourceRef": "SMCB/app/src/data/lessons-vol3.json#vol3_30",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=vol3_30_v10]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol3_30",
+          "field": "text",
+          "index": 4
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "vol3_30_v10",
+          "maxSeverity": "low",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "ko-register",
+              "field": "ko",
+              "before": "\"주여,",
+              "after": "\"각하,"
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
       }
     },
     {
@@ -7148,6 +8055,53 @@
       }
     },
     {
+      "entryId": "appendix1_v33",
+      "word": "罪人",
+      "owner": {
+        "kind": "appendix",
+        "id": "appendix1"
+      },
+      "example": {
+        "zh": "我也是罪人",
+        "pinyin": "Wǒ yě shì zuìrén",
+        "ko": "나도 죄인이야."
+      },
+      "provenance": {
+        "taskId": "smcb:appendix1_v33:example",
+        "sourceRef": "SMCB/app/src/data/appendices.json#appendix1",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=appendix1_v33]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol2_06",
+          "field": "phrases",
+          "index": 6
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "appendix1_v33",
+          "maxSeverity": "medium",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "ko-meta-annotation",
+              "field": "ko",
+              "before": "나도 죄인이야 (상대를 단정하지 않고 같은 자리에 서서 고백)",
+              "after": "나도 죄인이야."
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
+      }
+    },
+    {
       "entryId": "appendix1_v34",
       "word": "救恩",
       "owner": {
@@ -7176,6 +8130,53 @@
           "index": 1
         },
         "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)"
+      }
+    },
+    {
+      "entryId": "appendix1_v35",
+      "word": "得救",
+      "owner": {
+        "kind": "appendix",
+        "id": "appendix1"
+      },
+      "example": {
+        "zh": "你不祷告就不会得救",
+        "pinyin": "Nǐ bú dǎogào jiù bú huì déjiù",
+        "ko": "기도하지 않으면 구원받지 못한다."
+      },
+      "provenance": {
+        "taskId": "smcb:appendix1_v35:example",
+        "sourceRef": "SMCB/app/src/data/appendices.json#appendix1",
+        "candidateRef": "reports/wordbook/review/SMCB.json#entries[id=appendix1_v35]",
+        "approvalType": "product_owner",
+        "reviewer": "user",
+        "status": "approved",
+        "approvalNote": " | user approved; not language-expert verified",
+        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
+        "candidateIndex": 0,
+        "candidateMatch": "exact",
+        "candidateSource": {
+          "lessonId": "vol1_09",
+          "field": "phrases",
+          "index": 6
+        },
+        "verification": "review accepted[0] matched candidates file and generated lesson source (zh/pinyin/ko/source)",
+        "languageReview": {
+          "report": "reports/wordbook/language-review/SMCB.json",
+          "entryId": "appendix1_v35",
+          "maxSeverity": "medium",
+          "restoredFrom": "8adf04a (removed language-review flagged examples)",
+          "correctedAt": "2026-11-29T09:15:44.550Z",
+          "corrections": [
+            {
+              "type": "ko-meta-annotation",
+              "field": "ko",
+              "before": "기도하지 않으면 구원받지 못한다 (위협, 사용 금지)",
+              "after": "기도하지 않으면 구원받지 못한다."
+            }
+          ],
+          "verification": "source-backed correction applied to accepted[0]; no new example created; audio not regenerated"
+        }
       }
     },
     {
