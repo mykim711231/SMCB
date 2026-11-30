@@ -11,7 +11,29 @@ const PLATFORM_LABEL: Record<string, string> = {
   unknown: '기기',
 };
 
-export default function VoiceHelp() {
+type Variant = 'slate' | 'token';
+
+const theme = {
+  slate: {
+    box: 'rounded-xl border border-slate-200 bg-white p-3 text-sm',
+    summary: 'cursor-pointer font-semibold',
+    body: 'mt-2 space-y-2 text-xs text-slate-600',
+    label: 'font-semibold text-slate-800',
+    code: 'block rounded-lg bg-slate-50 px-3 py-2 text-[13px] leading-relaxed break-keep',
+    button: 'inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-3 py-1.5 font-semibold text-slate-700',
+  },
+  token: {
+    box: 'rounded-xl border border-divider bg-surface p-3 text-sm',
+    summary: 'cursor-pointer font-semibold text-fg',
+    body: 'mt-2 space-y-2 text-xs text-muted',
+    label: 'font-semibold text-fg',
+    code: 'block rounded-lg bg-bg px-3 py-2 text-[13px] leading-relaxed break-keep text-fg',
+    button: 'inline-flex items-center gap-1.5 rounded-full border border-divider px-3 py-1.5 font-semibold text-fg',
+  },
+} as const;
+
+export default function VoiceHelp({ variant = 'slate' }: { variant?: Variant }) {
+  const t = theme[variant];
   const info = voiceSetupInfo('원하는 언어');
   const [copied, setCopied] = useState(false);
   const [opened, setOpened] = useState(false);
@@ -39,27 +61,19 @@ export default function VoiceHelp() {
   };
 
   return (
-    <details className="rounded-xl border border-slate-200 bg-white p-3 text-sm">
-      <summary className="cursor-pointer font-semibold">기기 TTS 음성 설정 · {PLATFORM_LABEL[info.platform] ?? '기기'}</summary>
-      <div className="mt-2 space-y-2 text-xs text-slate-600">
-        <p className="font-semibold text-slate-800">설정 경로</p>
-        <code className="block rounded-lg bg-slate-50 px-3 py-2 text-[13px] leading-relaxed break-keep">{info.manualPath}</code>
+    <details className={t.box}>
+      <summary className={t.summary}>기기 TTS 음성 설정 · {PLATFORM_LABEL[info.platform] ?? '기기'}</summary>
+      <div className={t.body}>
+        <p className={t.label}>설정 경로</p>
+        <code className={t.code}>{info.manualPath}</code>
         <p>{info.downloadStep}</p>
         <div className="flex flex-wrap gap-2">
           {!info.inAppBrowser && info.deepLink && (
-            <button
-              type="button"
-              onClick={() => setOpened(openVoiceSettings(info.deepLink))}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-3 py-1.5 font-semibold text-slate-700"
-            >
+            <button type="button" onClick={() => setOpened(openVoiceSettings(info.deepLink))} className={t.button}>
               설정 열기
             </button>
           )}
-          <button
-            type="button"
-            onClick={() => void copy()}
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-3 py-1.5 font-semibold text-slate-700"
-          >
+          <button type="button" onClick={() => void copy()} className={t.button}>
             {copied ? '복사했어요' : '경로 복사'}
           </button>
         </div>

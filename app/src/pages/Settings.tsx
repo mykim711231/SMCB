@@ -511,7 +511,7 @@ export default function Settings(): JSX.Element {
         )}
       </section>
 
-      <VoiceHelp />
+      <VoiceHelp variant="token" />
 
       <section>
         <SectionHeader title="한국어 뜻 읽기" subtitle="중국어 문장을 읽은 뒤 한국어 뜻을 이어서 읽어요." />
