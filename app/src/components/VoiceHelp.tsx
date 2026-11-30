@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { openVoiceSettings, voiceSetupInfo } from '../lib/voiceSetup';
 
 const PLATFORM_LABEL: Record<string, string> = {
@@ -36,7 +36,19 @@ export default function VoiceHelp({ variant = 'slate', externalUrl }: { variant?
   const t = theme[variant];
   const info = voiceSetupInfo('원하는 언어');
   const [copied, setCopied] = useState(false);
-  const [opened, setOpened] = useState(false);
+  const [openState, setOpenState] = useState<'idle' | 'trying' | 'failed'>('idle');
+  const timer = useRef<number | null>(null);
+
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') setOpenState('idle');
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      if (timer.current) window.clearTimeout(timer.current);
+    };
+  }, []);
 
   const copy = async () => {
     const text = `${info.manualPath}\n${info.downloadStep}`;
@@ -60,6 +72,18 @@ export default function VoiceHelp({ variant = 'slate', externalUrl }: { variant?
     }
   };
 
+  const openSettings = () => {
+    if (!info.deepLink) return;
+    if (!openVoiceSettings(info.deepLink)) {
+      setOpenState('failed');
+      return;
+    }
+    setOpenState('trying');
+    timer.current = window.setTimeout(() => {
+      if (document.visibilityState === 'visible') setOpenState('failed');
+    }, 3000);
+  };
+
   return (
     <details className={t.box}>
       <summary className={t.summary}>기기 TTS 음성 설정 · {PLATFORM_LABEL[info.platform] ?? '기기'}</summary>
@@ -69,7 +93,7 @@ export default function VoiceHelp({ variant = 'slate', externalUrl }: { variant?
         <p>{info.downloadStep}</p>
         <div className="flex flex-wrap gap-2">
           {!info.inAppBrowser && info.deepLink && (
-            <button type="button" onClick={() => setOpened(openVoiceSettings(info.deepLink))} className={t.button}>
+            <button type="button" onClick={openSettings} className={t.button}>
               설정 열기
             </button>
           )}
@@ -83,7 +107,8 @@ export default function VoiceHelp({ variant = 'slate', externalUrl }: { variant?
         {info.inAppBrowser && (info.platform === 'ios' || !externalUrl) && (
           <p>인앱 브라우저예요. 주소 표시줄의 공유 또는 ⋮ 메뉴에서 Safari/Chrome으로 열어 주세요.</p>
         )}
-        {opened && <p>설정에서 음성을 설치한 뒤 이 화면으로 돌아오면 목록이 자동으로 새로 고쳐져요.</p>}
+        {openState === 'trying' && <p>설정에서 음성을 설치한 뒤 이 화면으로 돌아오면 목록이 자동으로 새로 고쳐져요.</p>}
+        {openState === 'failed' && <p>설정이 자동으로 열리지 않았어요. 위 경로를 직접 따라가 주세요.</p>}
         <ul className="list-disc space-y-1.5 pl-4">
           <li><b>삼성:</b> 기본 엔진을 Google TTS로 바꾸면 더 자연스러워요.</li>
           <li><b>Android Chrome:</b> 첫 실행 직후 음성 목록이 비어 있을 수 있어요. 잠시 후 다시 확인해 주세요.</li>

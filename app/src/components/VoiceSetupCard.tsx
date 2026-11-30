@@ -47,7 +47,7 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
   const best = useMemo(() => pickVoice(voices, locale), [voices, locale, onlineTick]);
   const ready = !!best && isHighQualityVoice(best);
   const [copied, setCopied] = useState(false);
-  const [opened, setOpened] = useState(false);
+  const [openState, setOpenState] = useState<'idle' | 'trying' | 'failed'>('idle');
   const [refreshed, setRefreshed] = useState(false);
   const timers = useRef<number[]>([]);
 
@@ -72,6 +72,7 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
     if (ready) return;
     const check = () => {
       if (document.visibilityState !== 'visible') return;
+      setOpenState('idle');
       onRefresh?.();
       setRefreshed(true);
       const id = window.setTimeout(() => setRefreshed(false), 2500);
@@ -114,6 +115,19 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
     }
   };
 
+  const openSettings = () => {
+    if (!info.deepLink) return;
+    if (!openVoiceSettings(info.deepLink)) {
+      setOpenState('failed');
+      return;
+    }
+    setOpenState('trying');
+    const id = window.setTimeout(() => {
+      if (document.visibilityState === 'visible') setOpenState('failed');
+    }, 3000);
+    timers.current.push(id);
+  };
+
   return (
     <div className={t.box} role="note">
       <p className={t.title}>기기에서 {languageLabel} 음성 준비</p>
@@ -141,9 +155,7 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
           <button
             type="button"
             className={t.button}
-            onClick={() => {
-              setOpened(openVoiceSettings(info.deepLink));
-            }}
+            onClick={openSettings}
           >
             설정 열기
           </button>
@@ -155,8 +167,11 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
           다시 확인
         </button>
       </div>
-      {opened && (
+      {openState === 'trying' && (
         <p className={t.muted}>설정에서 음성을 설치한 뒤 이 화면으로 돌아오면 자동으로 새로 고쳐요.</p>
+      )}
+      {openState === 'failed' && (
+        <p className={t.muted}>설정이 자동으로 열리지 않았어요. 위 경로를 직접 따라가 주세요.</p>
       )}
       {refreshed && <p className={t.muted}>음성 목록을 새로 고쳤어요.</p>}
     </div>
