@@ -20,7 +20,7 @@
  */
 import { isSessionActive as backgroundPlaybackActive } from './mediaSession';
 import ttsManifest from '@/data/zh-tts-manifest.json';
-import { cleanVoices } from './voiceList';
+import { cleanVoices, pickVoice, rankVoices } from './voiceList';
 
 export type TTSStatus = 'idle' | 'speaking' | 'paused' | 'unsupported';
 
@@ -143,12 +143,8 @@ export function pickMandarinVoice(preferredURI?: string): SpeechSynthesisVoice |
   // Prefer zh-CN; fall back to zh-CN/SG/Hans 변종까지만.
   // zh-TW/zh-HK는 한자음·어휘 mismatch — silent quality fail을 피하기 위해
   // 명시적으로 본토 변종으로 좁힌다. (F3: pickMandarinVoice 최종 fallback narrow)
-  for (const lang of ZH_LANGS) {
-    const v = voices.find((vc) => vc.lang === lang);
-    if (v) return v;
-  }
-  const anyCnLike = voices.find((v) => ZH_CN_LIKE_RE.test(v.lang));
-  return anyCnLike ?? null;
+  const ranked = rankVoices(voices, 'zh-CN');
+  return ranked.find((v) => ZH_CN_LIKE_RE.test(v.lang) || ZH_LANGS.includes(v.lang)) ?? null;
 }
 
 /** Wait for voices to be available (Chrome async load). */
@@ -465,12 +461,7 @@ export type KoreanSpeakOptions = {
 export function speakKo(text: string, opts: KoreanSpeakOptions = {}): Promise<void> {
   if (!text || !isSupported()) return Promise.resolve();
   const epoch = ++koEpoch;
-  const voices = cleanVoices(getVoices(), 'ko-KR').filter((v) => navigator.onLine || v.localService !== false);
-  const selected = opts.voiceURI
-    ? voices.find((v) => v.voiceURI === opts.voiceURI) ?? null
-    : null;
-  const exact = voices.find((v) => v.lang.toLowerCase().replace('_', '-') === 'ko-kr') ?? voices[0];
-  const voice = selected ?? exact;
+  const voice = pickVoice(getVoices(), 'ko-KR', opts.voiceURI ?? null);
   if (!voice) return Promise.resolve();
   try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
   return new Promise((resolve) => {

@@ -103,6 +103,25 @@ export function recommendVoices(voices: SpeechSynthesisVoice[], locale: string):
   return ranked.slice(0, 1);
 }
 
+/**
+ * 자동 재생용 음성 선택. 저장한 음성이 유효하면 그것을 쓰고,
+ * 아니면 음질 점수가 가장 높은 음성을 고른다. 오프라인이면 기기 음성만 고른다.
+ */
+export function pickVoice(
+  voices: SpeechSynthesisVoice[],
+  locale: string,
+  preferredUri?: string | null,
+): SpeechSynthesisVoice | null {
+  const pool = cleanVoices(voices, locale);
+  const online = typeof navigator === 'undefined' ? true : navigator.onLine;
+  const usable = online ? pool : pool.filter((voice) => voice.localService !== false);
+  if (preferredUri) {
+    const preferred = usable.find((voice) => voice.voiceURI === preferredUri);
+    if (preferred) return preferred;
+  }
+  return usable.length ? rankVoices(usable, locale)[0] : null;
+}
+
 /** select 옵션 라벨. */
 export function voiceLabel(voice: SpeechSynthesisVoice): string {
   const quality = voiceScore(voice) >= HIGH_QUALITY_SCORE ? ' · 고음질' : '';
