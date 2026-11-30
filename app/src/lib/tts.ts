@@ -20,7 +20,7 @@
  */
 import { isSessionActive as backgroundPlaybackActive } from './mediaSession';
 import ttsManifest from '@/data/zh-tts-manifest.json';
-import { cleanVoices, pickVoice, rankVoices } from './voiceList';
+import { cleanVoices, findVoice, pickVoice } from './voiceList';
 
 export type TTSStatus = 'idle' | 'speaking' | 'paused' | 'unsupported';
 
@@ -137,14 +137,10 @@ export function pickMandarinVoice(preferredURI?: string): SpeechSynthesisVoice |
   const voices = cleanVoices(getVoices(), 'zh-CN').filter((v) => typeof navigator === 'undefined' || navigator.onLine || v.localService !== false);
   if (voices.length === 0) return null;
   if (preferredURI) {
-    const found = voices.find((v) => v.voiceURI === preferredURI);
+    const found = findVoice(voices, preferredURI);
     if (found) return found;
   }
-  // Prefer zh-CN; fall back to zh-CN/SG/Hans 변종까지만.
-  // zh-TW/zh-HK는 한자음·어휘 mismatch — silent quality fail을 피하기 위해
-  // 명시적으로 본토 변종으로 좁힌다. (F3: pickMandarinVoice 최종 fallback narrow)
-  const ranked = rankVoices(voices, 'zh-CN');
-  return ranked.find((v) => ZH_CN_LIKE_RE.test(v.lang) || ZH_LANGS.includes(v.lang)) ?? null;
+  return voices[0] ?? null;
 }
 
 /** Wait for voices to be available (Chrome async load). */

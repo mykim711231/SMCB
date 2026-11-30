@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { isHighQualityVoice, pickVoice, watchVoices } from '../lib/voiceList';
+import { pickVoice, watchVoices } from '../lib/voiceList';
 
 type Variant = 'slate' | 'token';
 
@@ -50,14 +50,14 @@ export default function VoiceSetupBanner({
   }, []);
 
   const best = pickVoice(voices, locale);
-  const ready = !!best && isHighQualityVoice(best);
+  const ready = !!best;
   if (hidden || ready) return null;
   if (onlyWhenBasic && voices.length === 0) return null;
 
   return (
     <div className={t.box} role="note">
       <p className={t.text}>
-        <b>고음질 {languageLabel} 음성</b>을 찾지 못했어요. 지금은 기본 음성으로 재생돼요.
+        <b>{languageLabel} 음성</b>이 감지되지 않았어요. 설정에서 음성을 추가해 주세요.
       </p>
       <Link to={settingsTo} className={t.button}>설정에서 음성 추가</Link>
       <button type="button" className={t.close} aria-label="음성 안내 닫기" onClick={() => setHidden(true)}>

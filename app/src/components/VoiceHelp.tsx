@@ -113,10 +113,10 @@ export default function VoiceHelp({ variant = 'slate', externalUrl }: { variant?
         {openState === 'trying' && <p>설정에서 음성을 설치한 뒤 이 화면으로 돌아오면 목록이 자동으로 새로 고쳐져요.</p>}
         {openState === 'failed' && <p>설정이 자동으로 열리지 않았어요. 위 경로를 직접 따라가 주세요.</p>}
         <ul className="list-disc space-y-1.5 pl-4">
-          <li><b>삼성:</b> 기본 엔진을 Google TTS로 바꾸면 더 자연스러워요.</li>
+          <li><b>삼성:</b> 기본 엔진을 Google TTS로 바꾸면 사용할 수 있는 음성이 달라져요.</li>
           <li><b>Android Chrome:</b> 첫 실행 직후 음성 목록이 비어 있을 수 있어요. 잠시 후 다시 확인해 주세요.</li>
-          <li><b>iPhone:</b> Apple 음성만 제공돼요. Enhanced/Premium 음성을 내려받으면 좋아요.</li>
-          <li><b>PC:</b> Edge의 Microsoft Natural 음성이 가장 자연스러워요.</li>
+          <li><b>iPhone:</b> Apple 음성만 제공돼요. 설정에서 원하는 음성을 내려받으세요.</li>
+          <li><b>PC:</b> Edge/Chrome이 제공하는 음성을 모두 보여 줍니다.</li>
           <li><b>급할 때:</b> 앱 설정에서 <b>녹음 음성</b>을 선택하면 저장된 MP3로 재생돼요.</li>
         </ul>
       </div>

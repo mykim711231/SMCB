@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { isHighQualityVoice, pickVoice } from '../lib/voiceList';
+import { pickVoice } from '../lib/voiceList';
 import { isInAppBrowser, openVoiceSettings, voiceSetupInfo } from '../lib/voiceSetup';
 
 type Variant = 'slate' | 'token';
@@ -45,7 +45,7 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
   const [onlineTick, setOnlineTick] = useState(0);
   const online = typeof navigator === 'undefined' ? true : navigator.onLine;
   const best = useMemo(() => pickVoice(voices, locale), [voices, locale, onlineTick]);
-  const ready = !!best && isHighQualityVoice(best);
+  const ready = !!best;
   const [copied, setCopied] = useState(false);
   const [openState, setOpenState] = useState<'idle' | 'trying' | 'failed'>('idle');
   const [refreshed, setRefreshed] = useState(false);
@@ -90,8 +90,6 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
 
   if (ready) return null;
 
-  const hasAny = voices.length > 0;
-
   const copyPath = async () => {
     const text = `${info.manualPath}\n${info.downloadStep}`;
     try {
@@ -132,10 +130,7 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
     <div className={t.box} role="note">
       <p className={t.title}>기기에서 {languageLabel} 음성 준비</p>
       <p className={t.muted}>
-        {hasAny
-          ? `고음질 ${languageLabel} 음성이 없어 기본 음성만 사용할 수 있어요.`
-          : `${languageLabel} 음성이 아직 감지되지 않았어요.`}
-        {' '}아래 경로에서 음성을 설치하면 발음이 더 자연스러워져요.
+        {languageLabel} 음성이 아직 감지되지 않았어요. 아래 경로에서 음성을 설치해 주세요.
       </p>
       {!online && (
         <p className={t.muted}>지금 오프라인이라 온라인 음성은 사용할 수 없어요. 기기 음성만 표시됩니다.</p>
