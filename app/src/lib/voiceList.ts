@@ -95,9 +95,13 @@ export function rankVoices(voices: SpeechSynthesisVoice[], locale: string): Spee
   });
 }
 
-/** 설정 화면 기본 목록: 고음질 음성 최대 3개. 없으면 최선의 1개. */
-export function recommendVoices(voices: SpeechSynthesisVoice[], locale: string): SpeechSynthesisVoice[] {
-  const ranked = rankVoices(voices, locale);
+/** 설정 화면 기본 목록: 고음질 음성 최대 3개. 없으면 최선의 1개. 오프라인이면 기기 음성만. */
+export function recommendVoices(
+  voices: SpeechSynthesisVoice[],
+  locale: string,
+  online: boolean = typeof navigator === 'undefined' ? true : navigator.onLine,
+): SpeechSynthesisVoice[] {
+  const ranked = rankVoices(voices, locale).filter((voice) => online || voice.localService !== false);
   const high = ranked.filter(isHighQualityVoice);
   if (high.length) return high.slice(0, 3);
   return ranked.slice(0, 1);

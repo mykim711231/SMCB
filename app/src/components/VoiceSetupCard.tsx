@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { isHighQualityVoice, rankVoices } from '../lib/voiceList';
+import { isHighQualityVoice, pickVoice } from '../lib/voiceList';
 import { isInAppBrowser, openVoiceSettings, voiceSetupInfo } from '../lib/voiceSetup';
 
 type Variant = 'slate' | 'token';
@@ -40,7 +40,9 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
   const t = theme[variant];
   const info = useMemo(() => voiceSetupInfo(languageLabel), [languageLabel]);
   const inApp = useMemo(isInAppBrowser, []);
-  const best = useMemo(() => rankVoices(voices, locale)[0], [voices, locale]);
+  const [onlineTick, setOnlineTick] = useState(0);
+  const online = typeof navigator === 'undefined' ? true : navigator.onLine;
+  const best = useMemo(() => pickVoice(voices, locale), [voices, locale, onlineTick]);
   const ready = !!best && isHighQualityVoice(best);
   const [copied, setCopied] = useState(false);
   const [opened, setOpened] = useState(false);
@@ -51,6 +53,16 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
     return () => {
       timers.current.forEach((id) => window.clearTimeout(id));
       timers.current = [];
+    };
+  }, []);
+
+  useEffect(() => {
+    const update = () => setOnlineTick((tick) => tick + 1);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
     };
   }, []);
 
@@ -109,6 +121,9 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
           : `${languageLabel} 음성이 아직 감지되지 않았어요.`}
         {' '}아래 경로에서 음성을 설치하면 발음이 더 자연스러워져요.
       </p>
+      {!online && (
+        <p className={t.muted}>지금 오프라인이라 온라인 음성은 사용할 수 없어요. 기기 음성만 표시됩니다.</p>
+      )}
       <p className={t.muted}><b>설정 경로</b></p>
       <code className={t.code}>{info.manualPath}</code>
       <p className={t.muted}>{info.downloadStep}</p>
