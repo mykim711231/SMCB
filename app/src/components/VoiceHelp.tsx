@@ -115,7 +115,7 @@ export default function VoiceHelp({ variant = 'slate', externalUrl }: { variant?
         <ul className="list-disc space-y-1.5 pl-4">
           <li><b>삼성:</b> 기본 엔진을 Google TTS로 바꾸면 사용할 수 있는 음성이 달라져요.</li>
           <li><b>Android Chrome:</b> 첫 실행 직후 음성 목록이 비어 있을 수 있어요. 잠시 후 다시 확인해 주세요.</li>
-          <li><b>iPhone:</b> Apple 음성만 제공돼요. 설정에서 원하는 음성을 내려받으세요.</li>
+          <li><b>iPhone:</b> 웹에서는 언어당 기본 음성 1개만 제공돼요. 설정에서 내려받은 다른 고품질 음성은 앱에 나타나지 않을 수 있어요. 더 자연스러운 음성은 녹음 음성을 사용하세요.</li>
           <li><b>PC:</b> Edge/Chrome이 제공하는 음성을 모두 보여 줍니다.</li>
           <li><b>급할 때:</b> 앱 설정에서 <b>녹음 음성</b>을 선택하면 저장된 MP3로 재생돼요.</li>
         </ul>
