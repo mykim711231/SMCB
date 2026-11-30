@@ -6,6 +6,7 @@ import { useProgress, progressPercent } from '@/stores/progress';
 import InstallPrompt from '@/components/InstallPrompt';
 import OnboardingCard from '@/components/OnboardingCard';
 import DeviceVoiceMissingBanner from '@/components/DeviceVoiceMissingBanner';
+import VoiceSetupBanner from '@/components/VoiceSetupBanner';
 import RecordedAudioMissingBanner from '@/components/RecordedAudioMissingBanner';
 import InviteQrModal from '@/components/InviteQrModal';
 import { isInAppBrowser } from '@/lib/inapp';
@@ -306,6 +307,7 @@ export default function Home(): JSX.Element {
       {inApp.kind && inApp.label && <InAppBrowserBanner kind={inApp.kind} label={inApp.label} />}
       {!inApp.label && <OnboardingCard />}
       {!inApp.label && <DeviceVoiceMissingBanner />}
+      {!inApp.label && <VoiceSetupBanner locale="zh-CN" languageLabel="중국어" settingsTo="/settings" variant="token" onlyWhenBasic />}
       {!inApp.label && <RecordedAudioMissingBanner />}
       {!standalone && !inApp.label && <InstallPrompt defaultExpanded />}
 
