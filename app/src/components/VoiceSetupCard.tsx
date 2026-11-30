@@ -143,6 +143,9 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
       <p className={t.muted}><b>설정 경로</b></p>
       <code className={t.code}>{info.manualPath}</code>
       <p className={t.muted}>{info.downloadStep}</p>
+      {info.platform === 'ios' && (
+        <p className={t.muted}>iPhone은 웹에서 설정 앱을 바로 열 수 없어요. 위 경로를 직접 따라가 주세요.</p>
+      )}
       {inApp && (
         info.platform === 'ios' || !externalUrl ? (
           <p className={t.muted}>인앱 브라우저예요. 주소 표시줄의 공유 또는 ⋮ 메뉴에서 Safari/Chrome으로 열어 주세요.</p>

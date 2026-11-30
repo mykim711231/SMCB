@@ -91,6 +91,9 @@ export default function VoiceHelp({ variant = 'slate', externalUrl }: { variant?
         <p className={t.label}>설정 경로</p>
         <code className={t.code}>{info.manualPath}</code>
         <p>{info.downloadStep}</p>
+        {info.platform === 'ios' && (
+          <p>iPhone은 웹에서 설정 앱을 바로 열 수 없어요. 위 경로를 직접 따라가 주세요.</p>
+        )}
         <div className="flex flex-wrap gap-2">
           {!info.inAppBrowser && info.deepLink && (
             <button type="button" onClick={openSettings} className={t.button}>

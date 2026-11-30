@@ -30,7 +30,9 @@ export function isInAppBrowser(): boolean {
 }
 
 const DEEP_LINKS: Record<Platform, string | null> = {
-  ios: 'App-Prefs:root=ACCESSIBILITY&path=SPEECH',
+  // iOS는 웹에서 설정 앱을 여는 공식 딥링크가 없다. App-Prefs:는 Safari에서
+  // "주소가 유효하지 않습니다" 오류 페이지를 띄우므로 사용하지 않는다.
+  ios: null,
   android: 'intent:#Intent;action=com.android.settings.TTS_SETTINGS;end',
   samsung: 'intent:#Intent;action=com.android.settings.TTS_SETTINGS;end',
   windows: 'ms-settings:speech',
@@ -88,6 +90,8 @@ export function voiceSetupInfo(languageLabel = '음성'): VoiceSetupInfo {
 /** 딥링크 열기를 시도한다. 브라우저/OS에 따라 열리지 않을 수 있다. */
 export function openVoiceSettings(link: string | null): boolean {
   if (!link || typeof document === 'undefined') return false;
+  // Safari/Chrome에서 오류 페이지를 띄우는 비공식 스킴은 시도하지 않는다.
+  if (/^app-prefs:/i.test(link)) return false;
   try {
     const anchor = document.createElement('a');
     anchor.href = link;
