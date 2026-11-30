@@ -44,7 +44,7 @@ const DEEP_LINKS: Record<Platform, string | null> = {
 function manualPath(platform: Platform, languageLabel: string): string {
   switch (platform) {
     case 'ios':
-      return `설정 > 손쉬운 사용 > 콘텐츠 말하기 > 음성 > ${languageLabel}`;
+      return `설정 > 손쉬운 사용 > 읽기 및 말하기 > 음성 > ${languageLabel}`;
     case 'android':
       return '설정 > 시스템 > 언어 및 입력 > 텍스트 음성 변환 출력 > Google 음성 서비스';
     case 'samsung':
@@ -52,7 +52,7 @@ function manualPath(platform: Platform, languageLabel: string): string {
     case 'windows':
       return '설정 > 시간 및 언어 > 음성 > 음성 관리';
     case 'macos':
-      return '시스템 설정 > 손쉬운 사용 > 콘텐츠 말하기 > 시스템 음성 > 음성 관리';
+      return '시스템 설정 > 손쉬운 사용 > 말하기 콘텐츠 > 시스템 음성 > 음성 관리';
     case 'chromeos':
       return '설정 > 접근성 > 텍스트 음성 변환';
     default:
@@ -63,7 +63,7 @@ function manualPath(platform: Platform, languageLabel: string): string {
 function downloadStep(platform: Platform, languageLabel: string): string {
   switch (platform) {
     case 'ios':
-      return `${languageLabel} 음성을 눌러 다운로드하세요. Enhanced 또는 Premium 음성을 권장해요.`;
+      return `${languageLabel} 음성을 눌러 다운로드하세요. iOS 18 이전 버전은 '콘텐츠 말하기'에 있어요.`;
     case 'android':
     case 'samsung':
       return `Google 음성 서비스에서 ${languageLabel} 음성 데이터를 설치하세요. 삼성폰은 Samsung TTS보다 Google TTS가 더 자연스러워요.`;

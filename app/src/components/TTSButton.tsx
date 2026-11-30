@@ -76,7 +76,7 @@ async function ttsErrorMessage(err: SpeechSynthesisErrorEvent | null): Promise<s
     lines.push(
       '',
       '【아이폰 음성팩 설치】',
-      '설정 → 손쉬운 사용 → 음성 콘텐츠 → 음성 → 중국어 → "중국어(중국 본토)" 또는 "보통화" 다운로드',
+      '설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 중국어 → "중국어(중국 본토)" 또는 "보통화" 다운로드',
       '',
       '【볼륨 확인】',
       'iPhone은 음성을 "벨소리·알림 볼륨"으로 재생합니다.',
