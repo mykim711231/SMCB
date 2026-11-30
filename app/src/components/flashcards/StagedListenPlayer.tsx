@@ -49,7 +49,7 @@ const SHOW_FLAGS: Record<StageShow, { zh: boolean; pinyin: boolean; ko: boolean 
 };
 
 export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI, onExit }: Props): JSX.Element {
-  const { rubyPinyin, chunkLevel, koVoice, koRate, koVoiceUri } = useSettings();
+  const { rubyPinyin, chunkLevel, koVoice, koOrder, koRate, koVoiceUri } = useSettings();
   useChunkData(chunkLevel);
   const userMode = useSettings((s) => s.userMode);
   const [allowBackground, setAllowBackground] = useState(false);
@@ -151,21 +151,33 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
           }
         }, wait);
     };
-    speak(text, {
-      rate: Math.max(0.5, ttsRate * (stage.slow ? SLOW_FACTOR : 1)),
-      voiceURI: ttsVoiceURI ?? undefined,
-      onEnd: () => {
+    const koText = cardTextsOf(card).ko;
+    const readKo = koVoice && !!koText;
+    const startChinese = (): void => {
+      speak(text, {
+        rate: Math.max(0.5, ttsRate * (stage.slow ? SLOW_FACTOR : 1)),
+        voiceURI: ttsVoiceURI ?? undefined,
+        onEnd: () => {
+          if (!playingRef.current || run !== generation.current) return;
+          if (readKo && koOrder === 'after') void speakKo(koText, { rate: koRate, voiceURI: koVoiceUri }).then(afterChinese);
+          else afterChinese();
+        },
+        onError: () => {
+          if (!playingRef.current || run !== generation.current) return;
+          clearTimer();
+          advance();
+        },
+      });
+    };
+    // 읽기 순서: before(한국어 → 원문)면 한국어 뜻을 먼저 읽고 원문을 이어 읽는다.
+    if (readKo && koOrder === 'before') {
+      void speakKo(koText, { rate: koRate, voiceURI: koVoiceUri }).then(() => {
         if (!playingRef.current || run !== generation.current) return;
-        const koText = cardTextsOf(card).ko;
-        if (koVoice && koText) void speakKo(koText, { rate: koRate, voiceURI: koVoiceUri }).then(afterChinese);
-        else afterChinese();
-      },
-      onError: () => {
-        if (!playingRef.current || run !== generation.current) return;
-        clearTimer();
-        advance();
-      },
-    });
+        startChinese();
+      });
+    } else {
+      startChinese();
+    }
     };
     if (stage.read) {
       // 먼저 읽기: 음성 없이 소리 내어 읽을 시간을 준 뒤 음성으로 확인
@@ -178,7 +190,7 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
     } else {
       playAudio();
     }
-  }, [cards, ttsRate, ttsVoiceURI, koVoice, koRate, koVoiceUri, advance, clearTimer]);
+  }, [cards, ttsRate, ttsVoiceURI, koVoice, koOrder, koRate, koVoiceUri, advance, clearTimer]);
 
   // 재생 시작 / 단계 이동 시 현재 단계 재생
   useEffect(() => {

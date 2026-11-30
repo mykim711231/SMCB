@@ -51,7 +51,7 @@ export default function MarathonPlayer({
   cards, ttsRate, ttsVoiceURI, onExit,
   show = { zh: true, pinyin: true, ko: true },
 }: Props): JSX.Element {
-  const { rubyPinyin, chunkLevel, koVoice, koRate, koVoiceUri } = useSettings();
+  const { rubyPinyin, chunkLevel, koVoice, koOrder, koRate, koVoiceUri } = useSettings();
   useChunkData(chunkLevel);
   // userMode === 'recorded'일 때만 잠금화면 keep-alive를 켠다.
   // 'device' 모드는 단말 TTS 전용 — iOS 화면 잠금 시 표준적으로 정지되므로
@@ -130,17 +130,28 @@ export default function MarathonPlayer({
       if (koVoice && koText) void speakKo(koText, { rate: koRate, voiceURI: koVoiceUri }).then(finish);
       else finish();
     };
-    speak(text, {
-      rate: ttsRate,
-      voiceURI: ttsVoiceURI ?? undefined,
-      onEnd: afterChinese,
-      onError: () => {
+    const startChinese = (): void => {
+      speak(text, {
+        rate: ttsRate,
+        voiceURI: ttsVoiceURI ?? undefined,
+        onEnd: afterChinese,
+        onError: () => {
+          if (!playingRef.current || run !== generation.current) return;
+          clearTimer();
+          timerRef.current = window.setTimeout(() => setIdx((v) => v + 1), 300);
+        },
+      });
+    };
+    // 읽기 순서: before(한국어 → 원문)면 한국어 뜻을 먼저 읽고 원문을 이어 읽는다.
+    if (koVoice && koText && koOrder === 'before') {
+      void speakKo(koText, { rate: koRate, voiceURI: koVoiceUri }).then(() => {
         if (!playingRef.current || run !== generation.current) return;
-        clearTimer();
-        timerRef.current = window.setTimeout(() => setIdx((v) => v + 1), 300);
-      },
-    });
-  }, [ttsRate, ttsVoiceURI, koVoice, koRate, koVoiceUri, advanceOrRepeat, clearTimer]);
+        startChinese();
+      });
+    } else {
+      startChinese();
+    }
+  }, [ttsRate, ttsVoiceURI, koVoice, koOrder, koRate, koVoiceUri, advanceOrRepeat, clearTimer]);
 
   // when playing turns on, or idx changes while playing, kick off speak
   useEffect(() => {

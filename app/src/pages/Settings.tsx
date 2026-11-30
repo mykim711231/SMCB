@@ -523,10 +523,32 @@ export default function Settings(): JSX.Element {
       <VoiceHelp variant="token" externalUrl={externalUrl} />
 
       <section>
-        <SectionHeader title="한국어 뜻 읽기" subtitle="중국어 문장을 읽은 뒤 한국어 뜻을 이어서 읽어요." />
+        <SectionHeader title="한국어 뜻 읽기" subtitle="원문과 한국어 뜻을 설정한 순서로 읽어요." />
         <div className="rounded-2xl border border-divider bg-surface divide-y divide-divider">
-          <Row label="한국어 뜻 읽기" description="이어듣기·단계 듣기에서 중국어 다음에 한국어 뜻을 읽어요.">
+          <Row label="한국어 뜻 읽기" description="이어듣기·단계 듣기에서 한국어 뜻을 함께 읽어요. 읽는 순서는 아래에서 정해요.">
             <Toggle on={s.koVoice} onClick={() => { s.setKoVoice(!s.koVoice); showToast(s.koVoice ? '한국어 뜻 읽기를 껐어요.' : '한국어 뜻 읽기를 켰어요.'); }} />
+          </Row>
+          <Row label="읽기 순서" description="중국어 원문과 한국어 뜻을 읽는 순서예요. 한국어 뜻 읽기가 켜져 있을 때만 적용됩니다." stack>
+            <div className={cn('inline-flex overflow-hidden rounded-full border border-divider text-sm', !s.koVoice && 'opacity-40')}>
+              <button
+                type="button"
+                aria-pressed={s.koOrder === 'after'}
+                disabled={!s.koVoice}
+                onClick={() => s.setKoOrder('after')}
+                className={cn('px-3 py-1.5 font-semibold', s.koOrder === 'after' ? 'bg-primary text-white' : 'bg-surface text-fg')}
+              >
+                원문 → 한국어
+              </button>
+              <button
+                type="button"
+                aria-pressed={s.koOrder === 'before'}
+                disabled={!s.koVoice}
+                onClick={() => s.setKoOrder('before')}
+                className={cn('border-l border-divider px-3 py-1.5 font-semibold', s.koOrder === 'before' ? 'bg-primary text-white' : 'bg-surface text-fg')}
+              >
+                한국어 → 원문
+              </button>
+            </div>
           </Row>
           <Row label={`한국어 속도: ${s.koRate.toFixed(2)}×`} description="처음 배울 때는 0.80× 정도를 권해요.">
             <input type="range" min={0.6} max={1.4} step={0.05} value={s.koRate} className="w-40" aria-label="한국어 속도"

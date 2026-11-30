@@ -70,6 +70,13 @@ export type SettingsState = {
   ttsVoiceURI: string | null;
   /** 중국어 뒤에 한국어 뜻을 읽는다. */
   koVoice: boolean;
+  /**
+   * 중국어와 한국어 뜻을 읽는 순서.
+   *   - after  : 원문 → 한국어 (기본)
+   *   - before : 한국어 → 원문
+   * koVoice가 꺼져 있으면 적용되지 않는다.
+   */
+  koOrder: 'after' | 'before';
   koRate: number;
   koVoiceUri: string | null;
   // 플래시카드
@@ -117,6 +124,7 @@ export type SettingsState = {
   setTTSVolume: (n: number) => void;
   setTTSVoiceURI: (uri: string | null) => void;
   setKoVoice: (v: boolean) => void;
+  setKoOrder: (o: 'after' | 'before') => void;
   setKoRate: (n: number) => void;
   setKoVoiceUri: (uri: string | null) => void;
   setFcAlgorithm: (a: SRSAlgorithm) => void;
@@ -153,6 +161,7 @@ const DEFAULTS = {
   ttsVolume: 1,
   ttsVoiceURI: null as string | null,
   koVoice: true,
+  koOrder: 'after' as 'after' | 'before',
   koRate: 1,
   koVoiceUri: null as string | null,
   fcAlgorithm: 'leitner' as SRSAlgorithm,
@@ -175,7 +184,7 @@ type Persisted = Omit<
   | 'hydrated'
   | 'setTheme' | 'setFontSize'
   | 'toggleHanzi' | 'togglePinyin' | 'toggleKorean' | 'toggleRubyPinyin' | 'setChunkLevel' | 'setBlueLight'
-  | 'setTTSRate' | 'setTTSVoiceURI' | 'setTTSVolume' | 'setKeepAwake' | 'setWifiOnlyDownloads' | 'setKoVoice' | 'setKoRate' | 'setKoVoiceUri'
+  | 'setTTSRate' | 'setTTSVoiceURI' | 'setTTSVolume' | 'setKeepAwake' | 'setWifiOnlyDownloads' | 'setKoVoice' | 'setKoOrder' | 'setKoRate' | 'setKoVoiceUri'
   | 'setFcAlgorithm' | 'setFcGrades' | 'setFcDirection' | 'setFcAutoplay'
   | 'setFcCardTypes'
   | 'setFcPronInPairs' | 'setFcAppendixVocab'
@@ -200,6 +209,7 @@ function pickPersisted(s: SettingsState): Persisted {
     ttsVolume: s.ttsVolume,
     ttsVoiceURI: s.ttsVoiceURI,
     koVoice: s.koVoice,
+    koOrder: s.koOrder,
     koRate: s.koRate,
     koVoiceUri: s.koVoiceUri,
     fcAlgorithm: s.fcAlgorithm,
@@ -333,6 +343,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
   setWifiOnlyDownloads: (v) => { set({ wifiOnlyDownloads: v }); void persist({ ...get(), wifiOnlyDownloads: v }); },
   setTTSVoiceURI: (uri) => { set({ ttsVoiceURI: uri }); void persist({ ...get(), ttsVoiceURI: uri }); },
   setKoVoice: (v) => { set({ koVoice: v }); void persist({ ...get(), koVoice: v }); },
+  setKoOrder: (o) => { set({ koOrder: o }); void persist({ ...get(), koOrder: o }); },
   setKoRate: (n) => { set({ koRate: n }); void persist({ ...get(), koRate: n }); },
   setKoVoiceUri: (uri) => { set({ koVoiceUri: uri }); void persist({ ...get(), koVoiceUri: uri }); },
 
