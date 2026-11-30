@@ -22,6 +22,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, FileAudio, HelpCircle } from 'lucide-react';
 import { awaitVoices, getVoices, isSupported, stop as stopTTS, ZH_CN_LIKE_RE } from '@/lib/tts';
+import { openVoiceSettings, voiceSetupInfo } from '@/lib/voiceSetup';
 import { selectVoiceMode, useSettings } from '@/stores/settings';
 
 /**
@@ -44,6 +45,8 @@ export default function DeviceVoiceMissingBanner(): JSX.Element | null {
   const setUserMode = useSettings((s) => s.setUserMode);
   const [kind, setKind] = useState<BannerKind>(null);
   const [checked, setChecked] = useState(false);
+  const [openedSettings, setOpenedSettings] = useState(false);
+  const setup = voiceSetupInfo('중국어');
 
   useEffect(() => {
     if (!hydrated) return;
@@ -155,6 +158,7 @@ export default function DeviceVoiceMissingBanner(): JSX.Element | null {
           본 교재의 한자가 본래 발음과 다르게 들릴 수 있습니다.
           (예: 일부 한자음·성조·어휘 차이)
         </p>
+        <p className="text-sm text-fg/90 mt-2"><b>설정 경로:</b> {setup.manualPath}</p>
         <p className="text-sm text-fg mt-2 font-semibold">▸ 권장</p>
         <ul className="list-disc pl-5 text-sm text-fg/90 space-y-1 mt-1">
           <li>
@@ -165,6 +169,15 @@ export default function DeviceVoiceMissingBanner(): JSX.Element | null {
           </li>
         </ul>
         <div className="mt-3 flex flex-wrap gap-2">
+          {!setup.inAppBrowser && setup.deepLink && (
+            <button
+              type="button"
+              onClick={() => setOpenedSettings(openVoiceSettings(setup.deepLink))}
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary text-white text-sm font-semibold px-4 py-2"
+            >
+              설정 열기
+            </button>
+          )}
           <Link
             to="/help"
             className="inline-flex items-center gap-1.5 rounded-full bg-primary text-white text-sm font-semibold px-4 py-2"
@@ -181,6 +194,7 @@ export default function DeviceVoiceMissingBanner(): JSX.Element | null {
             녹음 음성으로 전환
           </button>
         </div>
+        {openedSettings && <p className="text-xs text-fg/70 mt-2">음성을 설치한 뒤 이 화면으로 돌아오면 자동으로 다시 확인해요.</p>}
       </section>
     );
   }
@@ -195,6 +209,7 @@ export default function DeviceVoiceMissingBanner(): JSX.Element | null {
         지금 <b>기기 음성</b>으로 설정돼 있는데, 단말기에서 <b>중국어(zh-CN) 음성</b>이
         감지되지 않습니다. 그대로 재생 버튼을 눌러도 소리가 나지 않을 수 있어요.
       </p>
+      <p className="text-sm text-fg/90 mt-2"><b>설정 경로:</b> {setup.manualPath}</p>
       <p className="text-sm text-fg mt-2 font-semibold">▸ 두 가지 선택</p>
       <ul className="list-disc pl-5 text-sm text-fg/90 space-y-1 mt-1">
         <li>
@@ -207,6 +222,15 @@ export default function DeviceVoiceMissingBanner(): JSX.Element | null {
         </li>
       </ul>
       <div className="mt-3 flex flex-wrap gap-2">
+        {!setup.inAppBrowser && setup.deepLink && (
+          <button
+            type="button"
+            onClick={() => setOpenedSettings(openVoiceSettings(setup.deepLink))}
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary text-white text-sm font-semibold px-4 py-2"
+          >
+            설정 열기
+          </button>
+        )}
         <Link
           to="/help"
           className="inline-flex items-center gap-1.5 rounded-full bg-primary text-white text-sm font-semibold px-4 py-2"
@@ -223,6 +247,7 @@ export default function DeviceVoiceMissingBanner(): JSX.Element | null {
           녹음 음성으로 전환
         </button>
       </div>
+      {openedSettings && <p className="text-xs text-fg/70 mt-2">음성을 설치한 뒤 이 화면으로 돌아오면 자동으로 다시 확인해요.</p>}
     </section>
   );
 }
