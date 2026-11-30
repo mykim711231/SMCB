@@ -1283,7 +1283,7 @@ function IOSVolumeGuide(): JSX.Element {
 
       <p className="text-xs text-muted">
         💡 위를 모두 확인해도 안 들리면 중국어 음성팩이 설치되지 않았을 가능성이 큽니다.
-        설정 → 손쉬운 사용 → <b>읽기 및 말하기 → 음성 → 중국어</b>에서 음성팩을 다운로드하세요.
+        설정 → 손쉬운 사용 → <b>읽기 및 말하기 → 음성 → 중국어</b>에서 음성팩을 다운로드하세요. iPhone 웹 앱에는 언어당 기본 음성 1개만 보일 수 있어요. 더 자연스러운 발음은 녹음 음성을 사용하세요.
       </p>
     </div>
   );
@@ -1400,6 +1400,9 @@ function IOSVoicePackGuide(): JSX.Element {
   return (
     <div className="text-sm">
       <p className="font-bold text-fg mb-2 inline-flex items-center gap-1.5"><AppleLogo size={14} /> iPhone 중국어 음성팩 설치</p>
+      <p className="text-xs text-accent mb-3">
+        iPhone Safari/PWA는 웹에 언어당 기본 음성 1개만 노출합니다. 아래에서 내려받은 다른 음성은 앱 목록에 나타나지 않을 수 있어요. 더 자연스러운 발음은 녹음 음성을 사용하세요.
+      </p>
       <ol className="list-decimal pl-5 space-y-1.5 text-fg">
         <li>
           <b>설정</b> 앱 열기
@@ -1414,7 +1417,7 @@ function IOSVoicePackGuide(): JSX.Element {
           <b>음성</b> → <b>중국어</b> → <b>"중국어(중국 본토)"</b> 또는 <b>"보통화"</b>
         </li>
         <li>
-          추천: <b>Tingting</b>(여성, 자연스러움) → ☁️ 다운로드 (200~400MB, Wi-Fi 권장)
+          <b>Tingting</b> 등 원하는 음성을 ☁️ 다운로드 (200~400MB, Wi-Fi 권장)
         </li>
         <li>다운로드 100% 완료 후 이 앱을 종료 → 다시 열기</li>
       </ol>

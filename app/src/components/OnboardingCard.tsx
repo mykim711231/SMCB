@@ -152,6 +152,7 @@ export default function OnboardingCard(): JSX.Element | null {
               단말기에 설치된 중국어 음성팩을 사용해요. <b>추가 다운로드가 없어</b>
               앱 용량이 가볍고, 한 번 열어 두면 <b>오프라인에서도</b> 들립니다.
               음성팩이 없는 기기에서는 들리지 않을 수 있어요(도움말 참고).
+              iPhone은 웹에 언어당 음성 1개만 보일 수 있어요.
             </p>
           </button>
           {recordedAvailable && (

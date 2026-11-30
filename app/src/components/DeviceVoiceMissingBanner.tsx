@@ -210,6 +210,7 @@ export default function DeviceVoiceMissingBanner(): JSX.Element | null {
         감지되지 않습니다. 그대로 재생 버튼을 눌러도 소리가 나지 않을 수 있어요.
       </p>
       <p className="text-sm text-fg/90 mt-2"><b>설정 경로:</b> {setup.manualPath}</p>
+      <p className="text-sm text-fg/90 mt-2">iPhone은 웹에 언어당 음성 1개만 노출되어, 설치한 다른 음성은 앱에 보이지 않을 수 있어요. 더 자연스러운 발음은 녹음 음성을 사용하세요.</p>
       <p className="text-sm text-fg mt-2 font-semibold">▸ 두 가지 선택</p>
       <ul className="list-disc pl-5 text-sm text-fg/90 space-y-1 mt-1">
         <li>

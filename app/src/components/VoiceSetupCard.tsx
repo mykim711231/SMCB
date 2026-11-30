@@ -139,7 +139,7 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
       <code className={t.code}>{info.manualPath}</code>
       <p className={t.muted}>{info.downloadStep}</p>
       {info.platform === 'ios' && (
-        <p className={t.muted}>iPhone은 웹에서 설정 앱을 바로 열 수 없어요. 위 경로를 직접 따라가 주세요.</p>
+        <p className={t.muted}>iPhone은 웹에서 설정 앱을 바로 열 수 없고, 언어당 음성 1개만 제공돼요. 설정에서 받은 다른 음성은 이 앱에 나타나지 않을 수 있어요. 위 경로를 직접 따라가 주세요.</p>
       )}
       {inApp && (
         info.platform === 'ios' || !externalUrl ? (

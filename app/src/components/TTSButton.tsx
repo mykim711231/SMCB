@@ -77,6 +77,7 @@ async function ttsErrorMessage(err: SpeechSynthesisErrorEvent | null): Promise<s
       '',
       '【아이폰 음성팩 설치】',
       '설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 중국어 → "중국어(중국 본토)" 또는 "보통화" 다운로드',
+      'iPhone 웹 앱에는 언어당 기본 음성 1개만 보일 수 있어요. 더 자연스러운 발음은 녹음 음성을 사용하세요.',
       '',
       '【볼륨 확인】',
       'iPhone은 음성을 "벨소리·알림 볼륨"으로 재생합니다.',
