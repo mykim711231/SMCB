@@ -108,6 +108,21 @@ export function recommendVoices(
 }
 
 /**
+ * 저장된 voiceURI로 음성을 찾는다. OS 업데이트나 음성팩 재설치로 URI가
+ * 바뀌어도 이름이 URI에 남아 있으면 다시 찾아 준다.
+ */
+export function findVoice(voices: SpeechSynthesisVoice[], uri: string | null | undefined): SpeechSynthesisVoice | null {
+  if (!uri) return null;
+  const exact = voices.find((voice) => voice.voiceURI === uri);
+  if (exact) return exact;
+  const target = uri.toLowerCase();
+  return voices.find((voice) => {
+    const name = baseName(voice.name).toLowerCase();
+    return name.length >= 2 && target.includes(name);
+  }) ?? null;
+}
+
+/**
  * 자동 재생용 음성 선택. 저장한 음성이 유효하면 그것을 쓰고,
  * 아니면 음질 점수가 가장 높은 음성을 고른다. 오프라인이면 기기 음성만 고른다.
  */
@@ -120,7 +135,7 @@ export function pickVoice(
   const online = typeof navigator === 'undefined' ? true : navigator.onLine;
   const usable = online ? pool : pool.filter((voice) => voice.localService !== false);
   if (preferredUri) {
-    const preferred = usable.find((voice) => voice.voiceURI === preferredUri);
+    const preferred = findVoice(usable, preferredUri);
     if (preferred) return preferred;
   }
   return usable.length ? rankVoices(usable, locale)[0] : null;

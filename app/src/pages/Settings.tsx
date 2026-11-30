@@ -10,7 +10,7 @@ import { getStorageInfo, clearAllCaches, clearContentCaches, clearTTSAudioCache,
 import { dbClearAll, dbExportAll, dbImportAll, type DbBackup } from '@/lib/db';
 import { getVoices, speak, speakKo, isSupported, isIOS, isStandalonePWA } from '@/lib/tts';
 import { bulkDownloadAll, getManifestSize } from '@/lib/ttsBulkDownload';
-import { cleanVoices, recommendVoices, voiceLabel, watchVoices } from '@/lib/voiceList';
+import { cleanVoices, findVoice, recommendVoices, voiceLabel, watchVoices } from '@/lib/voiceList';
 import VoiceSetupCard from '@/components/VoiceSetupCard';
 import { openInChromeUrl } from '@/lib/inapp';
 import { cn } from '@/lib/cn';
@@ -27,8 +27,12 @@ export default function Settings(): JSX.Element {
   const allVoices = cleanVoices(deviceVoices, 'zh-CN');
   const koVoices = recommendVoices(deviceVoices, 'ko-KR');
   const allKoVoices = cleanVoices(deviceVoices, 'ko-KR');
-  const savedZhMissing = !!s.ttsVoiceURI && !voices.some((v) => v.voiceURI === s.ttsVoiceURI);
-  const savedKoMissing = !!s.koVoiceUri && !koVoices.some((v) => v.voiceURI === s.koVoiceUri);
+  const savedZhVoice = findVoice(allVoices, s.ttsVoiceURI);
+  const savedKoVoice = findVoice(allKoVoices, s.koVoiceUri);
+  const savedZhMissing = !!s.ttsVoiceURI && !savedZhVoice;
+  const savedKoMissing = !!s.koVoiceUri && !savedKoVoice;
+  const savedZhExtra = !!savedZhVoice && !voices.some((v) => v.voiceURI === savedZhVoice.voiceURI);
+  const savedKoExtra = !!savedKoVoice && !koVoices.some((v) => v.voiceURI === savedKoVoice.voiceURI);
   const refreshVoices = (): void => setDeviceVoices(getVoices());
   const externalUrl = openInChromeUrl(window.location.href);
   const [storage, setStorage] = useState<StorageInfo | null>(null);
@@ -58,6 +62,28 @@ export default function Settings(): JSX.Element {
     refreshStorage();
     return () => stopVoices();
   }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const refresh = () => setDeviceVoices(getVoices());
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', refresh);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', refresh);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!deviceVoices.length) return;
+    const zh = findVoice(cleanVoices(deviceVoices, 'zh-CN'), s.ttsVoiceURI);
+    if (zh && s.ttsVoiceURI && zh.voiceURI !== s.ttsVoiceURI) s.setTTSVoiceURI(zh.voiceURI);
+    const ko = findVoice(cleanVoices(deviceVoices, 'ko-KR'), s.koVoiceUri);
+    if (ko && s.koVoiceUri && ko.voiceURI !== s.koVoiceUri) s.setKoVoiceUri(ko.voiceURI);
+  }, [deviceVoices, s.ttsVoiceURI, s.koVoiceUri]);
 
   const refreshStorage = (): void => {
     void getStorageInfo().then(setStorage);
@@ -463,7 +489,8 @@ export default function Settings(): JSX.Element {
                   className="rounded-lg border border-divider bg-bg text-fg px-2 py-1 text-sm max-w-[60vw]"
                 >
                   <option value="">자동 (추천 음성)</option>
-                  {savedZhMissing && <option value={s.ttsVoiceURI ?? ''}>선택한 음성(현재 감지 안 됨)</option>}
+                  {savedZhMissing && <option value={s.ttsVoiceURI ?? ''}>선택한 음성(기기에서 감지 안 됨)</option>}
+                  {savedZhExtra && savedZhVoice && <option value={savedZhVoice.voiceURI}>{voiceLabel(savedZhVoice)} · 현재 선택</option>}
                   <optgroup label="추천 음성">
                     {voices.map((v) => (
                       <option key={`rec-${v.voiceURI}`} value={v.voiceURI}>{voiceLabel(v)}</option>
@@ -529,7 +556,8 @@ export default function Settings(): JSX.Element {
               onChange={(event) => { s.setKoVoiceUri(event.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
               <option value="">자동 (추천 음성)</option>
-              {savedKoMissing && <option value={s.koVoiceUri ?? ''}>선택한 음성(현재 감지 안 됨)</option>}
+              {savedKoMissing && <option value={s.koVoiceUri ?? ''}>선택한 음성(기기에서 감지 안 됨)</option>}
+              {savedKoExtra && savedKoVoice && <option value={savedKoVoice.voiceURI}>{voiceLabel(savedKoVoice)} · 현재 선택</option>}
               <optgroup label="추천 음성">
                 {koVoices.map((voice) => <option key={`rec-${voice.voiceURI}`} value={voice.voiceURI}>{voiceLabel(voice)}</option>)}
               </optgroup>
