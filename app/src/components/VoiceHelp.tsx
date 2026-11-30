@@ -32,7 +32,7 @@ const theme = {
   },
 } as const;
 
-export default function VoiceHelp({ variant = 'slate' }: { variant?: Variant }) {
+export default function VoiceHelp({ variant = 'slate', externalUrl }: { variant?: Variant; externalUrl?: string }) {
   const t = theme[variant];
   const info = voiceSetupInfo('원하는 언어');
   const [copied, setCopied] = useState(false);
@@ -76,8 +76,13 @@ export default function VoiceHelp({ variant = 'slate' }: { variant?: Variant }) 
           <button type="button" onClick={() => void copy()} className={t.button}>
             {copied ? '복사했어요' : '경로 복사'}
           </button>
+          {info.inAppBrowser && info.platform !== 'ios' && externalUrl && (
+            <a href={externalUrl} className={t.button}>브라우저에서 열기</a>
+          )}
         </div>
-        {info.inAppBrowser && <p>인앱 브라우저에서는 설정이 열리지 않을 수 있어요. Safari 또는 Chrome에서 열어 주세요.</p>}
+        {info.inAppBrowser && (info.platform === 'ios' || !externalUrl) && (
+          <p>인앱 브라우저예요. 주소 표시줄의 공유 또는 ⋮ 메뉴에서 Safari/Chrome으로 열어 주세요.</p>
+        )}
         {opened && <p>설정에서 음성을 설치한 뒤 이 화면으로 돌아오면 목록이 자동으로 새로 고쳐져요.</p>}
         <ul className="list-disc space-y-1.5 pl-4">
           <li><b>삼성:</b> 기본 엔진을 Google TTS로 바꾸면 더 자연스러워요.</li>

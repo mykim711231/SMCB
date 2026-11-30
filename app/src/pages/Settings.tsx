@@ -30,6 +30,7 @@ export default function Settings(): JSX.Element {
   const savedZhMissing = !!s.ttsVoiceURI && !voices.some((v) => v.voiceURI === s.ttsVoiceURI);
   const savedKoMissing = !!s.koVoiceUri && !koVoices.some((v) => v.voiceURI === s.koVoiceUri);
   const refreshVoices = (): void => setDeviceVoices(getVoices());
+  const externalUrl = openInChromeUrl(window.location.href);
   const [storage, setStorage] = useState<StorageInfo | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [backupMsg, setBackupMsg] = useState<{ text: string; error?: boolean } | null>(null);
@@ -498,7 +499,7 @@ export default function Settings(): JSX.Element {
           </Row>
         </div>
         <div className="mt-3">
-          <VoiceSetupCard voices={allVoices} locale="zh-CN" languageLabel="중국어" variant="token" onRefresh={refreshVoices} />
+          <VoiceSetupCard voices={allVoices} locale="zh-CN" languageLabel="중국어" variant="token" externalUrl={externalUrl} onRefresh={refreshVoices} />
         </div>
         {isIOS() && isStandalonePWA() && voices.length > 0 && (
           <div className="mt-3 rounded-2xl border border-divider bg-primary-soft p-4 text-sm text-fg">
@@ -511,7 +512,7 @@ export default function Settings(): JSX.Element {
         )}
       </section>
 
-      <VoiceHelp variant="token" />
+      <VoiceHelp variant="token" externalUrl={externalUrl} />
 
       <section>
         <SectionHeader title="한국어 뜻 읽기" subtitle="중국어 문장을 읽은 뒤 한국어 뜻을 이어서 읽어요." />
@@ -550,7 +551,7 @@ export default function Settings(): JSX.Element {
           </Row>
         </div>
         <div className="mt-3">
-          <VoiceSetupCard voices={allKoVoices} locale="ko-KR" languageLabel="한국어" variant="token" onRefresh={refreshVoices} />
+          <VoiceSetupCard voices={allKoVoices} locale="ko-KR" languageLabel="한국어" variant="token" externalUrl={externalUrl} onRefresh={refreshVoices} />
         </div>
       </section>
 

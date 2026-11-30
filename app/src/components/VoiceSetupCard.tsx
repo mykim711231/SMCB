@@ -11,6 +11,8 @@ type Props = {
   /** 예: '중국어', '일본어', '영어', '한국어' */
   languageLabel: string;
   variant?: Variant;
+  /** 인앱 브라우저에서 외부 브라우저로 열 때 사용할 URL. */
+  externalUrl?: string;
   /** 설정에서 돌아왔을 때 음성 목록을 다시 읽는 콜백. */
   onRefresh?: () => void;
 };
@@ -36,7 +38,7 @@ const theme = {
  * 고음질 음성이 없을 때만 기기 설정 경로를 안내한다.
  * 딥링크는 best-effort 이며, 실패해도 수동 경로가 항상 보인다.
  */
-export default function VoiceSetupCard({ voices, locale, languageLabel, variant = 'slate', onRefresh }: Props) {
+export default function VoiceSetupCard({ voices, locale, languageLabel, variant = 'slate', externalUrl, onRefresh }: Props) {
   const t = theme[variant];
   const info = useMemo(() => voiceSetupInfo(languageLabel), [languageLabel]);
   const inApp = useMemo(isInAppBrowser, []);
@@ -128,7 +130,11 @@ export default function VoiceSetupCard({ voices, locale, languageLabel, variant 
       <code className={t.code}>{info.manualPath}</code>
       <p className={t.muted}>{info.downloadStep}</p>
       {inApp && (
-        <p className={t.muted}>지금은 인앱 브라우저예요. 설정을 연 뒤 Safari 또는 Chrome에서 이 화면을 다시 열어 주세요.</p>
+        info.platform === 'ios' || !externalUrl ? (
+          <p className={t.muted}>인앱 브라우저예요. 주소 표시줄의 공유 또는 ⋮ 메뉴에서 Safari/Chrome으로 열어 주세요.</p>
+        ) : (
+          <a href={externalUrl} className={t.button}>브라우저에서 열기</a>
+        )
       )}
       <div className="flex flex-wrap gap-2 pt-1">
         {!inApp && info.deepLink && (
