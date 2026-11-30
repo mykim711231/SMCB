@@ -10,7 +10,20 @@ const PREFERRED = [
   'Kyoko', 'O-ren', 'Yuna', '유나', 'Tingting', 'Ting-Ting', 'Meijia', 'Mei-Jia',
 ];
 
+/** 언어별 권장 음성 이름. 점수가 같을 때 이 순서로 먼저 보여 준다. */
+const PREFERRED_BY_LANG: Record<string, string[]> = {
+  ko: ['Yuna', '유나', 'SunHi', 'Google 한국의', 'Narae'],
+  zh: ['Tingting', 'Ting-Ting', 'Meijia', 'Mei-Jia', 'Xiaoxiao', 'Google 普通话', 'Google 國語'],
+  ja: ['Kyoko', 'Nanami', 'Google 日本語', 'Otoya'],
+  en: ['Ava', 'Aria', 'Samantha', 'Allison', 'Susan', 'Google US English', 'Karen', 'Daniel'],
+};
+
+/** 이 점수 이상이면 "고음질 추천"으로 본다. */
+export const HIGH_QUALITY_SCORE = 80;
+
 const normalize = (lang: string) => lang.toLowerCase().replace('_', '-');
+
+const baseName = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, '').trim();
 
 /** 같은 로캘의 대표 음성만 남긴다. 정확한 로캘이 없으면 같은 언어의 대체 음성을 쓴다. */
 export function cleanVoices(voices: SpeechSynthesisVoice[], locale: string): SpeechSynthesisVoice[] {
@@ -41,6 +54,60 @@ export function cleanVoices(voices: SpeechSynthesisVoice[], locale: string): Spe
       if (ai !== -1 || bi !== -1) return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
       return a.name.localeCompare(b.name);
     });
+}
+
+/**
+ * 음질 점수. Web Speech API는 음질 정보를 주지 않으므로 이름 패턴과
+ * localService 로 추정한다. 플랫폼별 대표 고음질 음성:
+ *  - Edge: "Microsoft ... Online (Natural)" (뉴럴)
+ *  - Android/Chrome: 네트워크형 "Google ..." 음성
+ *  - iOS: 사용자가 받은 Premium/Enhanced 음성
+ */
+export function voiceScore(voice: SpeechSynthesisVoice): number {
+  const name = voice.name || '';
+  if (/Online\s*\(Natural\)/i.test(name)) return 100;
+  if (/^Google[\s-]/i.test(name)) return voice.localService === false ? 90 : 70;
+  if (/Premium/i.test(name)) return 85;
+  if (/Enhanced/i.test(name)) return 80;
+  if (/Samsung/i.test(name)) return 50;
+  if (voice.localService === false) return 60;
+  return 30;
+}
+
+export const isHighQualityVoice = (voice: SpeechSynthesisVoice) => voiceScore(voice) >= HIGH_QUALITY_SCORE;
+
+function preferredRank(voice: SpeechSynthesisVoice, prefix: string): number {
+  const list = PREFERRED_BY_LANG[prefix] ?? [];
+  const name = baseName(voice.name);
+  const index = list.findIndex((item) => name === item || name.startsWith(item));
+  return index === -1 ? 999 : index;
+}
+
+/** 로캘 음성을 음질 점수 순으로 정렬한다. */
+export function rankVoices(voices: SpeechSynthesisVoice[], locale: string): SpeechSynthesisVoice[] {
+  const prefix = normalize(locale).slice(0, 2);
+  return [...cleanVoices(voices, locale)].sort((a, b) => {
+    const diff = voiceScore(b) - voiceScore(a);
+    if (diff) return diff;
+    const rank = preferredRank(a, prefix) - preferredRank(b, prefix);
+    if (rank) return rank;
+    return a.name.localeCompare(b.name);
+  });
+}
+
+/** 설정 화면 기본 목록: 고음질 음성 최대 3개. 없으면 최선의 1개. */
+export function recommendVoices(voices: SpeechSynthesisVoice[], locale: string): SpeechSynthesisVoice[] {
+  const ranked = rankVoices(voices, locale);
+  const high = ranked.filter(isHighQualityVoice);
+  if (high.length) return high.slice(0, 3);
+  return ranked.slice(0, 1);
+}
+
+/** select 옵션 라벨. */
+export function voiceLabel(voice: SpeechSynthesisVoice): string {
+  const quality = voiceScore(voice) >= HIGH_QUALITY_SCORE ? ' · 고음질' : '';
+  const service = voice.localService === false ? ' · 온라인' : ' · 오프라인';
+  return `${voice.name} · ${voice.lang}${quality}${service}`;
 }
 
 /** Android Chrome first getVoices() can be empty. Poll briefly and listen for changes. */

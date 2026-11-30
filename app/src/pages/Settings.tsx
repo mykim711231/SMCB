@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Trash2, RefreshCw, AlertTriangle, Info, ChevronRight, Download, Loader2, CheckCircle2, Upload, Save, Volume2 } from 'lucide-react';
+import { Trash2, RefreshCw, Info, ChevronRight, Download, Loader2, CheckCircle2, Upload, Save, Volume2 } from 'lucide-react';
 import { selectVoiceMode, useSettings, type Theme, type FontSize, type FlashcardGrades, type FlashcardDirection, type BlueLightLevel } from '@/stores/settings';
 import type { SRSAlgorithm } from '@/stores/srs';
 import { useProgress } from '@/stores/progress';
@@ -10,7 +10,8 @@ import { getStorageInfo, clearAllCaches, clearContentCaches, clearTTSAudioCache,
 import { dbClearAll, dbExportAll, dbImportAll, type DbBackup } from '@/lib/db';
 import { getVoices, speak, speakKo, isSupported, isIOS, isStandalonePWA } from '@/lib/tts';
 import { bulkDownloadAll, getManifestSize } from '@/lib/ttsBulkDownload';
-import { cleanVoices, watchVoices } from '@/lib/voiceList';
+import { cleanVoices, recommendVoices, voiceLabel, watchVoices } from '@/lib/voiceList';
+import VoiceSetupCard from '@/components/VoiceSetupCard';
 import { openInChromeUrl } from '@/lib/inapp';
 import { cn } from '@/lib/cn';
 import VoiceHelp from '@/components/VoiceHelp';
@@ -19,8 +20,16 @@ import SectionHeader from '@/components/SectionHeader';
 export default function Settings(): JSX.Element {
   const s = useSettings();
   const voiceMode = selectVoiceMode(s);
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [koVoices, setKoVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [deviceVoices, setDeviceVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [showAllVoices, setShowAllVoices] = useState(false);
+  const [showAllKo, setShowAllKo] = useState(false);
+  const voices = recommendVoices(deviceVoices, 'zh-CN');
+  const allVoices = cleanVoices(deviceVoices, 'zh-CN');
+  const koVoices = recommendVoices(deviceVoices, 'ko-KR');
+  const allKoVoices = cleanVoices(deviceVoices, 'ko-KR');
+  const savedZhMissing = !!s.ttsVoiceURI && !voices.some((v) => v.voiceURI === s.ttsVoiceURI);
+  const savedKoMissing = !!s.koVoiceUri && !koVoices.some((v) => v.voiceURI === s.koVoiceUri);
+  const refreshVoices = (): void => setDeviceVoices(getVoices());
   const [storage, setStorage] = useState<StorageInfo | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [backupMsg, setBackupMsg] = useState<{ text: string; error?: boolean } | null>(null);
@@ -43,11 +52,7 @@ export default function Settings(): JSX.Element {
 
   useEffect(() => {
     if (!isSupported()) return;
-    const update = () => {
-      const all = getVoices();
-      setVoices(cleanVoices(all, 'zh-CN'));
-      setKoVoices(cleanVoices(all, 'ko-KR'));
-    };
+    const update = () => setDeviceVoices(getVoices());
     const stopVoices = watchVoices(update);
     refreshStorage();
     return () => stopVoices();
@@ -443,25 +448,38 @@ export default function Settings(): JSX.Element {
           </Row>
           <Row label="음성 선택">
             {voices.length > 0 ? (
-              <select
-                value={s.ttsVoiceURI ?? ''}
-                onChange={(e) => {
-                  s.setTTSVoiceURI(e.target.value || null);
-                  showToast(
-                    e.target.value
-                      ? '선택한 음성으로 읽어줘요.'
-                      : '음성을 자동 선택으로 맞췄어요.',
-                  );
-                }}
-                className="rounded-lg border border-divider bg-bg text-fg px-2 py-1 text-sm max-w-[60vw]"
-              >
-                <option value="">자동</option>
-                {voices.map((v) => (
-                  <option key={v.voiceURI} value={v.voiceURI}>
-                    {v.name} ({v.lang}){v.localService === false ? ' · 온라인' : ''}
-                  </option>
-                ))}
-              </select>
+              <div className="flex flex-col items-end gap-1">
+                <select
+                  value={s.ttsVoiceURI ?? ''}
+                  onChange={(e) => {
+                    s.setTTSVoiceURI(e.target.value || null);
+                    showToast(
+                      e.target.value
+                        ? '선택한 음성으로 읽어줘요.'
+                        : '음성을 자동 선택으로 맞췄어요.',
+                    );
+                  }}
+                  className="rounded-lg border border-divider bg-bg text-fg px-2 py-1 text-sm max-w-[60vw]"
+                >
+                  <option value="">자동 (추천 음성)</option>
+                  {savedZhMissing && <option value={s.ttsVoiceURI ?? ''}>선택한 음성(현재 감지 안 됨)</option>}
+                  <optgroup label="추천 음성">
+                    {voices.map((v) => (
+                      <option key={`rec-${v.voiceURI}`} value={v.voiceURI}>{voiceLabel(v)}</option>
+                    ))}
+                  </optgroup>
+                  {showAllVoices && (
+                    <optgroup label="전체 음성">
+                      {allVoices.map((v) => (
+                        <option key={`all-${v.voiceURI}`} value={v.voiceURI}>{voiceLabel(v)}</option>
+                      ))}
+                    </optgroup>
+                  )}
+                </select>
+                <button type="button" onClick={() => setShowAllVoices((v) => !v)} className="text-xs font-semibold text-primary underline">
+                  {showAllVoices ? '추천 음성만 보기' : '전체 음성 보기'}
+                </button>
+              </div>
             ) : (
               <span className="text-sm text-muted">중국어 음성 없음 / 미지원</span>
             )}
@@ -479,30 +497,9 @@ export default function Settings(): JSX.Element {
             </button>
           </Row>
         </div>
-        {voices.length === 0 && isSupported() && (
-          <div className="mt-3 rounded-2xl border border-accent/30 bg-accent/10 p-4 text-sm text-fg">
-            <p className="font-bold mb-2 inline-flex items-center gap-1.5"><AlertTriangle size={16} aria-hidden /> 중국어 음성이 감지되지 않았습니다</p>
-            {isIOS() ? (
-              <>
-                <p className="mb-2">아이폰에서 중국어 음성팩을 다운로드해 주세요:</p>
-                <ol className="list-decimal pl-5 space-y-1 text-muted">
-                  <li>설정 → 손쉬운 사용</li>
-                  <li>음성 콘텐츠 → 음성</li>
-                  <li>중국어 → "중국어(중국 본토)" 또는 "보통화" 다운로드</li>
-                  <li>완료 후 이 앱을 다시 열어 주세요</li>
-                </ol>
-              </>
-            ) : (
-              <>
-                <p className="mb-2">단말기에서 중국어(zh-CN) 음성팩을 설치해 주세요:</p>
-                <ul className="list-disc pl-5 space-y-1 text-muted">
-                  <li>안드로이드: 설정 → 일반 관리 → 언어 → 음성 → Google 음성 → 언어 설치 → 중국어</li>
-                  <li>윈도우: 설정 → 시간 및 언어 → 언어 → 중국어 추가 → 음성 패키지 포함</li>
-                </ul>
-              </>
-            )}
-          </div>
-        )}
+        <div className="mt-3">
+          <VoiceSetupCard voices={allVoices} locale="zh-CN" languageLabel="중국어" variant="token" onRefresh={refreshVoices} />
+        </div>
         {isIOS() && isStandalonePWA() && voices.length > 0 && (
           <div className="mt-3 rounded-2xl border border-divider bg-primary-soft p-4 text-sm text-fg">
             <p className="font-bold mb-1 inline-flex items-center gap-1.5"><Info size={16} aria-hidden /> 음성이 재생되지 않으면</p>
@@ -530,9 +527,20 @@ export default function Settings(): JSX.Element {
             <select aria-label="한국어 음성 선택" value={s.koVoiceUri ?? ''}
               onChange={(event) => { s.setKoVoiceUri(event.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
-              <option value="">자동</option>
-              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.lang}{voice.localService === false ? ' · 온라인' : ''}</option>)}
+              <option value="">자동 (추천 음성)</option>
+              {savedKoMissing && <option value={s.koVoiceUri ?? ''}>선택한 음성(현재 감지 안 됨)</option>}
+              <optgroup label="추천 음성">
+                {koVoices.map((voice) => <option key={`rec-${voice.voiceURI}`} value={voice.voiceURI}>{voiceLabel(voice)}</option>)}
+              </optgroup>
+              {showAllKo && (
+                <optgroup label="전체 음성">
+                  {allKoVoices.map((voice) => <option key={`all-${voice.voiceURI}`} value={voice.voiceURI}>{voiceLabel(voice)}</option>)}
+                </optgroup>
+              )}
             </select>
+            <button type="button" onClick={() => setShowAllKo((v) => !v)} className="text-xs font-semibold text-primary underline">
+              {showAllKo ? '추천 음성만 보기' : '전체 음성 보기'}
+            </button>
           </Row>
           <Row label="음성 미리 듣기">
             <button type="button" className="inline-flex items-center gap-1.5 rounded-full border border-primary px-3 py-1.5 text-sm font-semibold text-primary"
@@ -540,6 +548,9 @@ export default function Settings(): JSX.Element {
               <Volume2 size={16} aria-hidden /> 미리 듣기
             </button>
           </Row>
+        </div>
+        <div className="mt-3">
+          <VoiceSetupCard voices={allKoVoices} locale="ko-KR" languageLabel="한국어" variant="token" onRefresh={refreshVoices} />
         </div>
       </section>
 
