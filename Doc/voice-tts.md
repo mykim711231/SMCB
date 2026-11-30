@@ -42,16 +42,26 @@
 
 ## 구현 위치
 
-- `app/src/lib/voiceList.ts`: `voiceScore`, `rankVoices`, `recommendVoices`, `pickVoice`, `voiceLabel`
+- `app/src/lib/voiceList.ts`: `voiceScore`, `rankVoices`, `recommendVoices`, `pickVoice`, `findVoice`, `voiceLabel`
 - `app/src/lib/voiceSetup.ts`: 플랫폼 감지, 딥링크, 수동 설정 경로
 - `app/src/components/VoiceSetupCard.tsx`: 설정 화면의 음성 준비 안내
 - `app/src/components/VoiceSetupBanner.tsx`: 홈 화면의 간단 안내
 - `app/src/components/VoiceHelp.tsx`: 도움말의 플랫폼별 경로
 - 설정 화면: 추천 음성 select, `전체 음성 보기`, 미리 듣기
 
+## iOS 음성 URI 주의
+
+- iPhone은 음성 목록이 늦게 채워지거나, iOS 업데이트·음성팩 재설치·Safari/PWA 전환으로 `voiceURI`가 바뀔 수 있다.
+- 저장한 URI가 정확히 일치하지 않으면 음성 이름으로 다시 찾고, 찾은 현재 URI로 저장값을 자동 갱신한다(`findVoice`).
+- 이름으로도 찾지 못할 때만 `선택한 음성(기기에서 감지 안 됨)`을 표시한다. 추천 목록 밖이면 실제 이름으로 `현재 선택` 옵션을 보여 준다.
+- 그래도 복구되지 않으면 설정에서 음성을 다시 선택하거나 `미리 듣기` 후 `다시 확인`을 누른다.
+- 설정 화면은 `visibilitychange`와 `focus`에서 음성 목록을 다시 읽어, 설정 앱이나 다른 화면에서 돌아왔을 때 반영한다.
+
 ## 검증 체크리스트
 
 - iPhone에서 Enhanced/Premium 음성이 추천되는지 확인한다.
+- iOS 업데이트나 음성팩 재설치 후에도 저장한 음성이 이름으로 복구되는지 확인한다.
+- Safari와 홈 화면에 설치한 PWA에서 같은 음성이 유지되는지 확인한다.
 - Android Chrome에서 Google 음성이 추천되는지 확인한다.
 - 삼성폰에서 Google TTS를 기본 엔진으로 두었을 때 Google 음성이 추천되는지 확인한다.
 - PC Edge에서 `Online (Natural)` 음성이 1순위인지 확인한다.
