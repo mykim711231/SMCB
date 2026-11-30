@@ -462,12 +462,15 @@ export function speakKo(text: string, opts: KoreanSpeakOptions = {}): Promise<vo
   if (!text || !isSupported()) return Promise.resolve();
   const epoch = ++koEpoch;
   const voice = pickVoice(getVoices(), 'ko-KR', opts.voiceURI ?? null);
-  if (!voice) return Promise.resolve();
   try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text);
-    u.voice = voice;
-    u.lang = voice.lang;
+    if (voice) {
+      u.voice = voice;
+      u.lang = voice.lang;
+    } else {
+      u.lang = 'ko-KR';
+    }
     u.rate = opts.rate ?? 1;
     u.volume = ttsVolume();
     u.onend = () => { if (epoch === koEpoch) resolve(); };
@@ -583,6 +586,12 @@ function speakSynth(text: string, opts: SpeakOptions, epoch: number): void {
           ? null
           : pickMandarinVoice(resolveVoiceURI(opts.voiceURI));
       if (!retryVoice) {
+        // iOS는 음성팩을 설치해도 getVoices()에 늦게/일부만 노출될 수 있다.
+        // 이때는 u.lang만 지정해 시스템 기본 음성으로 재생을 시도한다.
+        if (isIOS()) {
+          emitUtterance(text, opts, null, epoch);
+          return;
+        }
         // 실제로 zh 음성이 없는 환경 — 가이드(음성팩 설치 안내)를 띄울 수 있도록
         // language-unavailable로 통지. Windows SAPI5처럼 ko voice가 한자를
         // 한국어 한자음으로 발음하는 폴백은 막아야 하므로 다른 음성으로의 임의
@@ -603,16 +612,20 @@ function speakSynth(text: string, opts: SpeakOptions, epoch: number): void {
 function emitUtterance(
   text: string,
   opts: SpeakOptions,
-  voice: SpeechSynthesisVoice,
+  voice: SpeechSynthesisVoice | null,
   epoch: number,
 ): void {
   if (!isSupported()) return;
   if (epoch !== speakEpoch) return; // 동기 경로에서는 거의 만나지 않지만 안전망
   const synth = window.speechSynthesis;
   const u = new SpeechSynthesisUtterance(text);
-  u.voice = voice;
-  u.lang = voice.lang;
-  cachedZhVoice = voice;
+  if (voice) {
+    u.voice = voice;
+    u.lang = voice.lang;
+    cachedZhVoice = voice;
+  } else {
+    u.lang = 'zh-CN';
+  }
   u.rate = opts.rate ?? 1;
   u.pitch = opts.pitch ?? 1;
   u.volume = ttsVolume();
