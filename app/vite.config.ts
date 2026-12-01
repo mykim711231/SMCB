@@ -82,9 +82,13 @@ export default defineConfig({
         // App shell + route 청크 + 레슨 데이터 + 검색 인덱스를 precache 한다.
         globPatterns: ['**/*.{css,html,svg,webmanifest}', 'assets/*.js'],
         globIgnores: [
-          // 레슨 본문·검색 인덱스는 오프라인에서 즉시 사용할 수 있도록
-          // precache 에 포함한다 (레슨 3권 ≈452KB + 검색 ≈884KB).
+          // 교재 본문·검색 인덱스·무거운 학습 청크는 설치 때 받지 않고
+          // 각 런타임 캐시(lessons-content, search-index, route-chunks)로 처리한다.
           '**/appendices*.js',
+          '**/lessons-vol*.js',
+          '**/search-index*.js',
+          '**/Learn-*.js',
+          '**/useChunkData-*.js',
           'sw.js',
           'workbox-*.js',
         ],
