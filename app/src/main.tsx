@@ -27,7 +27,11 @@ void useSRS.getState().hydrate();
 
 // 학습 기록이 브라우저 자동 정리(iOS 7일 미사용 등)로 사라지지 않도록
 // 영구 저장소 승격을 요청한다. 멱등이므로 매 부팅 호출해도 무방.
-void requestPersistentStorage();
+// 부팅 임계 경로에서 빼려고 첫 페인트 이후(idle)로 미룬다.
+const requestStorage = (): void => void requestPersistentStorage();
+const requestIdle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+if (requestIdle) requestIdle(requestStorage, { timeout: 2000 });
+else window.setTimeout(requestStorage, 1200);
 
 const root = createRoot(document.getElementById('root') as HTMLElement);
 root.render(

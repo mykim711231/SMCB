@@ -19,8 +19,11 @@
  *  - 매니페스트 콘텐츠는 빌드/배포 외부에서 채운다 (Piper/Edge TTS/Azure 등).
  */
 import { isSessionActive as backgroundPlaybackActive } from './mediaSession';
-import ttsManifest from '@/data/zh-tts-manifest.json';
 import { cleanVoices, findVoice, pickVoice } from './voiceList';
+
+// 빌드 타임 상수(vite.config.ts define) — 매니페스트 전체를 부팅 번들에 넣지 않고도
+// 동기 UI(getManifestSize)가 정확한 개수를 알 수 있게 한다.
+declare const __TTS_MANIFEST_COUNT__: number;
 
 export type TTSStatus = 'idle' | 'speaking' | 'paused' | 'unsupported';
 
@@ -39,8 +42,37 @@ const ZH_LANGS = ['zh-CN', 'zh-Hans-CN', 'zh', 'cmn-Hans-CN'];
  */
 export const ZH_CN_LIKE_RE = /^zh(-|_)?(cn|sg|hans)/i;
 
-const TTS_MANIFEST = ttsManifest as Record<string, string>;
 const TTS_BASE_URL = `${import.meta.env.BASE_URL}tts/`;
+
+// TTS 매니페스트(약 282KB)는 부팅 번들에서 제외한다. 설정/부트 경로가 tts를
+// 정적 import하지 않게 바꾼 것과 함께, 매니페스트도 첫 사용 시점에 동적 import로
+// 불러와 홈 화면 첫 렌더가 JSON 파싱으로 막히지 않게 한다.
+const TTS_MANIFEST_COUNT =
+  typeof __TTS_MANIFEST_COUNT__ !== 'undefined' ? __TTS_MANIFEST_COUNT__ : 0;
+let TTS_MANIFEST: Record<string, string> = {};
+let ttsManifestPromise: Promise<Record<string, string>> | null = null;
+
+/** zh TTS 매니페스트를 지연 로드한다(부팅 번들 밖, SW precache 대상). */
+export function ensureTtsManifest(): Promise<Record<string, string>> {
+  if (ttsManifestPromise) return ttsManifestPromise;
+  ttsManifestPromise = import('@/data/zh-tts-manifest.json')
+    .then((m) => {
+      TTS_MANIFEST = (m.default ?? m) as Record<string, string>;
+      return TTS_MANIFEST;
+    })
+    .catch(() => TTS_MANIFEST);
+  return ttsManifestPromise;
+}
+
+/** 매니페스트 엔트리 수(지연 로드 전에도 빌드 상수로 정확). */
+export function getTtsManifestSize(): number {
+  return TTS_MANIFEST_COUNT || Object.keys(TTS_MANIFEST).length;
+}
+
+/** 매니페스트 본문이 메모리에 로드됐는지. */
+export function isTtsManifestLoaded(): boolean {
+  return Object.keys(TTS_MANIFEST).length > 0;
+}
 
 let unlocked = false;
 let cachedZhVoice: SpeechSynthesisVoice | null = null;
@@ -76,7 +108,13 @@ export function subscribeVoicesChanged(fn: () => void): () => void {
   voicesChangedListeners.add(fn);
   return (): void => { voicesChangedListeners.delete(fn); };
 }
-if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+// iOS 에서 모듈 로드 시점의 speechSynthesis.getVoices()가 음성 엔진 초기화로
+// 메인스레드를 잡아 첫 페인트를 늦추는 것을 피하려고, 최초 사용 시점까지 미룬다.
+let voiceWatchersInitialized = false;
+function initVoiceWatchers(): void {
+  if (voiceWatchersInitialized) return;
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  voiceWatchersInitialized = true;
   try {
     window.speechSynthesis.getVoices();
     window.speechSynthesis.addEventListener('voiceschanged', () => {
@@ -102,7 +140,7 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
 export function isSupported(): boolean {
   if (typeof window === 'undefined') return false;
   if ('speechSynthesis' in window) return true;
-  return Object.keys(TTS_MANIFEST).length > 0;
+  return getTtsManifestSize() > 0;
 }
 
 export function isIOS(): boolean {
@@ -128,7 +166,11 @@ export function getIOSVersion(): { major: number; minor: number } | null {
 }
 
 export function getVoices(): SpeechSynthesisVoice[] {
+  // 음성 관련 UI가 처음 뜰 때(첫 페인트 이후) 매니페스트를 백그라운드로 예열한다.
+  // 첫 발화 탭에서 지연 import 대기 없이 동기 재생(iOS 제스처 유지)이 가능하다.
+  void ensureTtsManifest();
   if (!isSupported()) return [];
+  initVoiceWatchers();
   return window.speechSynthesis.getVoices();
 }
 
@@ -147,6 +189,7 @@ export function pickMandarinVoice(preferredURI?: string): SpeechSynthesisVoice |
 export function awaitVoices(timeoutMs = 1500): Promise<SpeechSynthesisVoice[]> {
   return new Promise((resolve) => {
     if (!isSupported()) return resolve([]);
+    initVoiceWatchers();
     const synth = window.speechSynthesis;
     const existing = synth.getVoices();
     if (existing.length > 0) return resolve(existing);
@@ -408,29 +451,31 @@ export function prefetchAudio(text: string, voiceMode?: VoiceMode): void {
   // 호출자가 voiceMode를 명시하지 않으면 사용자 설정(userMode)을 enforce.
   // device 모드에서는 mp3 prefetch를 절대 시작하지 않는다 — 데이터/스토리지 절약.
   if (resolveVoiceMode(voiceMode) === 'device') return;
-  const url = lookupPrerecorded(text);
-  if (!url) return;
-  const now = Date.now();
-  if (prefetchFresh(url, now)) return;
-  // 데이터 절약 모드: prefetch 비활성
-  try {
-    const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (c?.saveData) return;
-  } catch {
-    /* ignore */
-  }
-  prefetched.set(url, now);
-  try {
-    const a = new Audio();
-    a.preload = 'auto';
-    // R4: 일시적 네트워크/디코드 실패는 prefetched에서 제거해
-    // 다음 hover에서 재시도가 가능하도록 한다.
-    a.onerror = (): void => { prefetched.delete(url); };
-    a.src = url;
-    // 재생하지 않음. 브라우저 HTTP cache + 디코드 버퍼만 채운다.
-  } catch {
-    prefetched.delete(url);
-  }
+  void ensureTtsManifest().then(() => {
+    const url = lookupPrerecorded(text);
+    if (!url) return;
+    const now = Date.now();
+    if (prefetchFresh(url, now)) return;
+    // 데이터 절약 모드: prefetch 비활성
+    try {
+      const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+      if (c?.saveData) return;
+    } catch {
+      /* ignore */
+    }
+    prefetched.set(url, now);
+    try {
+      const a = new Audio();
+      a.preload = 'auto';
+      // R4: 일시적 네트워크/디코드 실패는 prefetched에서 제거해
+      // 다음 hover에서 재시도가 가능하도록 한다.
+      a.onerror = (): void => { prefetched.delete(url); };
+      a.src = url;
+      // 재생하지 않음. 브라우저 HTTP cache + 디코드 버퍼만 채운다.
+    } catch {
+      prefetched.delete(url);
+    }
+  });
 }
 
 /**
@@ -488,8 +533,12 @@ export function speak(text: string, opts: SpeakOptions = {}): void {
     speakSynth(text, opts, epoch);
     return;
   }
-  const url = lookupPrerecorded(text);
-  if (url) {
+  const playRecordedOrFallback = (): void => {
+    const url = lookupPrerecorded(text);
+    if (!url) {
+      speakSynth(text, opts, epoch);
+      return;
+    }
     // 사전녹음 경로 — Web Speech 미지원 환경도 동작한다.
     // 사용자 모드가 'recorded' + 오프라인일 때는 mp3 실패 시 SpeechSynth로
     // fallback하지 않는다. 이유:
@@ -511,9 +560,18 @@ export function speak(text: string, opts: SpeakOptions = {}): void {
         }
       : (): void => speakSynth(text, opts, epoch);
     playPrerecorded(url, opts, epoch, fallback);
+  };
+
+  // 매니페스트가 이미 로드됐으면 iOS 사용자 제스처 콜스택 안에서 동기 재생한다.
+  // 아직이면 로드 후 재생(첫 탭이 로드보다 빨라도 녹음 음성을 놓치지 않음).
+  if (isTtsManifestLoaded()) {
+    playRecordedOrFallback();
     return;
   }
-  speakSynth(text, opts, epoch);
+  void ensureTtsManifest().then(() => {
+    if (epoch !== speakEpoch) return;
+    playRecordedOrFallback();
+  });
 }
 
 function navigatorOnline(): boolean {
@@ -720,7 +778,7 @@ export type TTSDiagnostic =
  */
 export function diagnose(): TTSDiagnostic {
   if (!isSupported()) return 'unsupported';
-  if (Object.keys(TTS_MANIFEST).length > 0) return 'ok';
+  if (getTtsManifestSize() > 0) return 'ok';
   const zhCount = getVoices().filter((v) =>
     v.lang.toLowerCase().startsWith('zh'),
   ).length;

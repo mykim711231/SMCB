@@ -25,6 +25,9 @@ const TTS_MANIFEST_PATH = resolve(__dirname, 'src/data/zh-tts-manifest.json');
 const TTS_MANIFEST_RAW = JSON.parse(readFileSync(TTS_MANIFEST_PATH, 'utf-8')) as Record<string, string>;
 const TTS_UNIQUE_FILES = new Set(Object.values(TTS_MANIFEST_RAW)).size;
 const TTS_CACHE_MAX_ENTRIES = Math.max(200, Math.ceil(TTS_UNIQUE_FILES * 1.5));
+// 매니페스트 본문은 부팅 번들에서 빼고 지연 로드하되, 개수만 빌드 상수로 주입해
+// 동기 UI(getManifestSize)가 첫 렌더에서도 정확한 값을 얻도록 한다.
+const TTS_MANIFEST_COUNT = Object.keys(TTS_MANIFEST_RAW).length;
 
 // DEPLOY_TARGET=cf  → Cloudflare Pages (root path)
 // (unset / anything else) → GitHub Pages (/SMCB/ subpath)
@@ -39,6 +42,8 @@ export default defineConfig({
     __TTS_CACHE_MAX_ENTRIES__: JSON.stringify(TTS_CACHE_MAX_ENTRIES),
     // iOS PWA 중복 waiting worker 무한 루프 방지용 빌드 식별자 (§10.3)
     __BUILD_HASH__: JSON.stringify(BUILD_HASH),
+    // TTS 매니페스트 엔트리 수(본문은 지연 로드, 동기 UI용 개수만 상수 주입)
+    __TTS_MANIFEST_COUNT__: JSON.stringify(TTS_MANIFEST_COUNT),
   },
   resolve: {
     alias: { '@': resolve(__dirname, 'src') },

@@ -6,7 +6,6 @@
  */
 import { create } from 'zustand';
 import { dbGet, dbSet } from '@/lib/db';
-import { stop as stopTTS, setVoiceModeProvider, setVoiceURIProvider, setTTSVolumeProvider } from '@/lib/tts';
 import type { SRSAlgorithm } from '@/stores/srs';
 import { normalizeChunkLevel as normalizeChunkLevelValue, type ChunkLevel } from '@/lib/chunkMarks';
 
@@ -377,7 +376,10 @@ export const useSettings = create<SettingsState>((set, get) => ({
     //     onEnd/onError가 잘못된 모드 컨텍스트에서 발화한다.
     //   - tts.stop()은 epoch를 증가시켜 in-flight 비동기도 무효화한다.
     if (get().userMode !== m) {
-      try { stopTTS(); } catch { /* ignore */ }
+      // tts는 부팅 번들에 넣지 않고 첫 사용 시점에 동적 import한다.
+      void import('@/lib/tts').then(({ stop: stopTTS }) => {
+        try { stopTTS(); } catch { /* ignore */ }
+      });
     }
     set({ userMode: m });
     void persist({ ...get(), userMode: m });
@@ -453,9 +455,13 @@ export function selectVoiceMode(settings: Pick<SettingsState, 'userMode'>): 'dev
   return settings.userMode ?? 'device';
 }
 
-setVoiceModeProvider(() => selectVoiceMode(useSettings.getState()));
-setVoiceURIProvider(() => useSettings.getState().ttsVoiceURI);
-setTTSVolumeProvider(() => useSettings.getState().ttsVolume);
+// tts 모듈에 현재 설정 공급자를 등록. 정적 import는 부팅 차단 번들(tts + 282KB
+// 매니페스트)을 끌어들이므로 동적 import로 분리하고, 첫 발화 전에 등록한다.
+void import('@/lib/tts').then(({ setVoiceModeProvider, setVoiceURIProvider, setTTSVolumeProvider }) => {
+  setVoiceModeProvider(() => selectVoiceMode(useSettings.getState()));
+  setVoiceURIProvider(() => useSettings.getState().ttsVoiceURI);
+  setTTSVolumeProvider(() => useSettings.getState().ttsVolume);
+});
 
 // React to system theme changes when `theme === 'system'`.
 if (typeof window !== 'undefined' && window.matchMedia) {

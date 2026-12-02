@@ -24,10 +24,8 @@
  *    단발성 패킷 손실이 가장 흔한 실패 원인이라 재시도 1회로 대부분 회복.
  *  - 재시도도 실패하면 failed에 카운트. abort된 경우는 재시도하지 않는다.
  */
-import ttsManifest from '@/data/zh-tts-manifest.json';
-import { getPrefetchedUrls } from '@/lib/tts';
+import { getPrefetchedUrls, ensureTtsManifest, getTtsManifestSize } from '@/lib/tts';
 
-const TTS_MANIFEST = ttsManifest as Record<string, string>;
 const TTS_BASE_URL = `${import.meta.env.BASE_URL}tts/`;
 
 const CONCURRENCY = 6;
@@ -55,7 +53,7 @@ export type BulkResult = {
 };
 
 export function getManifestSize(): number {
-  return Object.keys(TTS_MANIFEST).length;
+  return getTtsManifestSize();
 }
 
 type NetCondition = 'wifi' | 'cellular' | 'save-data' | 'unknown';
@@ -91,7 +89,8 @@ function defaultExpensiveConfirm(condition: NetCondition): boolean {
 }
 
 export async function bulkDownloadAll(opts: BulkOptions = {}): Promise<BulkResult> {
-  const files = Array.from(new Set(Object.values(TTS_MANIFEST)));
+  const manifest = await ensureTtsManifest();
+  const files = Array.from(new Set(Object.values(manifest)));
   const total = files.length;
   let done = 0;
   let failed = 0;
