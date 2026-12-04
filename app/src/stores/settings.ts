@@ -7,7 +7,6 @@
 import { create } from 'zustand';
 import { dbGet, dbSet } from '@/lib/db';
 import type { SRSAlgorithm } from '@/stores/srs';
-import { normalizeChunkLevel as normalizeChunkLevelValue, type ChunkLevel } from '@/lib/chunkMarks';
 
 export type Theme = 'light' | 'dark' | 'system' | 'sepia' | 'warmdark';
 export type FontSize = 'md' | 'lg' | 'xl';
@@ -58,7 +57,6 @@ export type SettingsState = {
   /** Per-character pinyin ruby (Naver/Pagoda style). Requires both hanzi+pinyin on. */
   rubyPinyin: boolean;
   /** 끊어 읽기 표시 단계 — off / word(단어) / phrase(구) / clause(절). */
-  chunkLevel: ChunkLevel;
   /** 청색광 차단(블루라이트 필터) 단계. 0=끄기 / 1~3 단계별로 호박색 multiply 오버레이 강도 ↑. */
   blueLight: BlueLightLevel;
   keepAwake: boolean;
@@ -115,7 +113,6 @@ export type SettingsState = {
   togglePinyin: () => void;
   toggleKorean: () => void;
   toggleRubyPinyin: () => void;
-  setChunkLevel: (l: ChunkLevel) => void;
   setBlueLight: (level: BlueLightLevel) => void;
   setKeepAwake: (v: boolean) => void;
   setWifiOnlyDownloads: (v: boolean) => void;
@@ -152,7 +149,6 @@ const DEFAULTS = {
   showPinyin: true,
   showKorean: true,
   rubyPinyin: true,
-  chunkLevel: 'off' as ChunkLevel,
   blueLight: 0 as BlueLightLevel,
   keepAwake: false,
   wifiOnlyDownloads: false,
@@ -182,7 +178,7 @@ type Persisted = Omit<
   SettingsState,
   | 'hydrated'
   | 'setTheme' | 'setFontSize'
-  | 'toggleHanzi' | 'togglePinyin' | 'toggleKorean' | 'toggleRubyPinyin' | 'setChunkLevel' | 'setBlueLight'
+  | 'toggleHanzi' | 'togglePinyin' | 'toggleKorean' | 'toggleRubyPinyin' | 'setBlueLight'
   | 'setTTSRate' | 'setTTSVoiceURI' | 'setTTSVolume' | 'setKeepAwake' | 'setWifiOnlyDownloads' | 'setKoVoice' | 'setKoOrder' | 'setKoRate' | 'setKoVoiceUri'
   | 'setFcAlgorithm' | 'setFcGrades' | 'setFcDirection' | 'setFcAutoplay'
   | 'setFcCardTypes'
@@ -200,7 +196,6 @@ function pickPersisted(s: SettingsState): Persisted {
     showPinyin: s.showPinyin,
     showKorean: s.showKorean,
     rubyPinyin: s.rubyPinyin,
-    chunkLevel: s.chunkLevel,
     blueLight: s.blueLight,
     keepAwake: s.keepAwake,
     wifiOnlyDownloads: s.wifiOnlyDownloads,
@@ -259,11 +254,6 @@ function normalizeBlueLight<T extends { blueLight: unknown }>(s: T): T {
   if (v === false || v == null) return { ...s, blueLight: 0 };
   const n = Math.round(Number(v));
   return { ...s, blueLight: (Number.isFinite(n) ? Math.min(3, Math.max(0, n)) : 0) as BlueLightLevel };
-}
-
-// 끊어 읽기: 초기 boolean(chunkMarks) 값이나 알 수 없는 값을 단계로 정규화.
-function normalizeChunkLevel<T extends { chunkLevel: unknown }>(s: T): T {
-  return { ...s, chunkLevel: normalizeChunkLevelValue(s.chunkLevel) };
 }
 
 /**
@@ -334,7 +324,6 @@ export const useSettings = create<SettingsState>((set, get) => ({
   togglePinyin: () => { const v = !get().showPinyin; set({ showPinyin: v }); void persist({ ...get(), showPinyin: v }); },
   toggleKorean: () => { const v = !get().showKorean; set({ showKorean: v }); void persist({ ...get(), showKorean: v }); },
   toggleRubyPinyin: () => { const v = !get().rubyPinyin; set({ rubyPinyin: v }); void persist({ ...get(), rubyPinyin: v }); },
-  setChunkLevel: (l) => { set({ chunkLevel: l }); void persist({ ...get(), chunkLevel: l }); },
   setBlueLight: (level) => { set({ blueLight: level }); void persist({ ...get(), blueLight: level }); applyBlueLight(level); },
   setTTSRate: (n) => { set({ ttsRate: n }); void persist({ ...get(), ttsRate: n }); },
   setTTSVolume: (n) => { set({ ttsVolume: n }); void persist({ ...get(), ttsVolume: n }); },
@@ -394,7 +383,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
   hydrate: async () => {
     const v2 = await dbGet<Partial<Persisted>>(DB_KEY);
     if (v2) {
-      const merged = normalizeChunkLevel(normalizeBlueLight(normalizeBulkStatus(migrateUserMode({ ...DEFAULTS, ...v2 }))));
+      const merged = normalizeBlueLight(normalizeBulkStatus(migrateUserMode({ ...DEFAULTS, ...v2 })));
       set({ ...merged, hydrated: true });
       applyTheme(merged.theme);
       applyFontSize(merged.fontSize);
@@ -405,7 +394,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
     }
     const v1 = await dbGet<Partial<Persisted>>(DB_KEY_LEGACY);
     if (v1) {
-      const merged = normalizeChunkLevel(normalizeBlueLight(normalizeBulkStatus(migrateUserMode({ ...DEFAULTS, ...v1 }))));
+      const merged = normalizeBlueLight(normalizeBulkStatus(migrateUserMode({ ...DEFAULTS, ...v1 })));
       set({ ...merged, hydrated: true });
       applyTheme(merged.theme);
       applyFontSize(merged.fontSize);

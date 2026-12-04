@@ -19,8 +19,6 @@ import { cn } from '@/lib/cn';
 import { useSettings } from '@/stores/settings';
 import { alignRuby } from '@/lib/pinyinRuby';
 import HanziRuby from '@/components/HanziRuby';
-import { markChunksText, markChunksTokens } from '@/lib/chunkMarks';
-import { useChunkData } from '@/lib/useChunkData';
 import { cardTextsOf } from './MarathonPlayer';
 import {
   startSession as startMediaSession,
@@ -49,8 +47,7 @@ const SHOW_FLAGS: Record<StageShow, { zh: boolean; pinyin: boolean; ko: boolean 
 };
 
 export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI, onExit }: Props): JSX.Element {
-  const { rubyPinyin, chunkLevel, koVoice, koOrder, koRate, koVoiceUri } = useSettings();
-  useChunkData(chunkLevel);
+  const { rubyPinyin, koVoice, koOrder, koRate, koVoiceUri } = useSettings();
   const userMode = useSettings((s) => s.userMode);
   const [allowBackground, setAllowBackground] = useState(false);
 
@@ -366,11 +363,11 @@ export default function StagedListenPlayer({ cards, split, ttsRate, ttsVoiceURI,
         ) : card ? (
           (() => {
             const t = cardTextsOf(card);
-            const marked2 = markChunksText(t.zh, t.pinyin, chunkLevel);
+            const marked2 = { zh: t.zh, pinyin: t.pinyin };
             const renderText = (f: typeof flags): JSX.Element => {
             const useRuby = f.zh && f.pinyin && rubyPinyin && t.pinyin;
             const aligned = useRuby ? alignRuby(t.zh, t.pinyin) : null;
-            const rubyTokens = aligned ? markChunksTokens(aligned, chunkLevel) : aligned;
+            const rubyTokens = aligned;
             const nothing = !f.zh && !f.pinyin && !f.ko;
             const flags = f;
             return (

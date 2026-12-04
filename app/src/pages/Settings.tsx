@@ -204,18 +204,6 @@ export default function Settings(): JSX.Element {
               }}
             />
           </Row>
-          <Row
-            label="의미단위 표시"
-            description="화면의 글자에만 / 로 의미 단위를 표시해요. 예) 我是 / 韩国人。 음성은 표시와 상관없이 문장 전체를 재생해요."
-          >
-            <Toggle
-              on={s.chunkLevel === 'on'}
-              onClick={() => {
-                s.setChunkLevel(s.chunkLevel === 'on' ? 'off' : 'on');
-                showToast(s.chunkLevel === 'on' ? '의미단위 표시를 껐어요.' : '의미 단위마다 / 를 표시해요.');
-              }}
-            />
-          </Row>
           <Row label="한국어 표시" description="한국어 뜻을 함께 보여줍니다.">
             <Toggle
               on={s.showKorean}

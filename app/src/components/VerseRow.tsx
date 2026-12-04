@@ -6,8 +6,6 @@ import { useLessonWordLookup } from './LessonWordLookup';
 import { useSettings } from '@/stores/settings';
 import { cn } from '@/lib/cn';
 import { alignRuby } from '@/lib/pinyinRuby';
-import { markChunksText, markChunksTokens } from '@/lib/chunkMarks';
-import { useChunkData } from '@/lib/useChunkData';
 import { groupLookupTokens, splitLookupWords } from '@/lib/wordLookup';
 
 type Props = {
@@ -28,13 +26,12 @@ type Props = {
  * block layout so the user never sees skewed reading aids.
  */
 export default function VerseRow({ verse, tts = true, className, prefix }: Props): JSX.Element {
-  const { showHanzi, showPinyin, showKorean, rubyPinyin, chunkLevel } = useSettings();
+  const { showHanzi, showPinyin, showKorean, rubyPinyin } = useSettings();
   const wordLookup = useLessonWordLookup();
-  useChunkData(chunkLevel);
   const useRuby = showHanzi && showPinyin && rubyPinyin;
   const aligned = showHanzi && (useRuby || wordLookup) ? alignRuby(verse.zh, verse.pinyin) : null;
-  const tokens = useRuby && aligned ? markChunksTokens(aligned, chunkLevel) : null;
-  const marked = tokens ? null : markChunksText(verse.zh, verse.pinyin, chunkLevel);
+  const tokens = useRuby && aligned ? aligned : null;
+  const marked = tokens ? null : { zh: verse.zh, pinyin: verse.pinyin };
   const lookup = showHanzi && wordLookup ? {
     words: splitLookupWords(verse.zh, wordLookup.terms, aligned),
     onSelect: wordLookup.selectWord,

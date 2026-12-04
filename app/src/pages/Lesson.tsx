@@ -27,7 +27,7 @@ export default function LessonPage(): JSX.Element {
   const favItems = useFavorites((s) => s.items);
   const favToggle = useFavorites((s) => s.toggle);
   const favHas = (k: string): boolean => Boolean(favItems[k]);
-  const { showHanzi, showPinyin, showKorean, toggleHanzi, togglePinyin, toggleKorean, chunkLevel, setChunkLevel } = useSettings();
+  const { showHanzi, showPinyin, showKorean, toggleHanzi, togglePinyin, toggleKorean } = useSettings();
 
   useEffect(() => {
     let alive = true;
@@ -96,11 +96,6 @@ export default function LessonPage(): JSX.Element {
         <ToggleChip on={showHanzi} onClick={toggleHanzi} label="한자" />
         <ToggleChip on={showPinyin} onClick={togglePinyin} label="병음" />
         <ToggleChip on={showKorean} onClick={toggleKorean} label="한국어" />
-        <ToggleChip
-          on={chunkLevel === 'on'}
-          onClick={() => setChunkLevel(chunkLevel === 'on' ? 'off' : 'on')}
-          label="의미단위"
-        />
       </div>
 
       {lesson.vocab.length > 0 && (

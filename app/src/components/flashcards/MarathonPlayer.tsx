@@ -18,8 +18,6 @@ import { cn } from '@/lib/cn';
 import { useSettings } from '@/stores/settings';
 import { alignRuby } from '@/lib/pinyinRuby';
 import HanziRuby from '@/components/HanziRuby';
-import { markChunksText, markChunksTokens } from '@/lib/chunkMarks';
-import { useChunkData } from '@/lib/useChunkData';
 import {
   startSession as startMediaSession,
   endSession as endMediaSession,
@@ -51,8 +49,7 @@ export default function MarathonPlayer({
   cards, ttsRate, ttsVoiceURI, onExit,
   show = { zh: true, pinyin: true, ko: true },
 }: Props): JSX.Element {
-  const { rubyPinyin, chunkLevel, koVoice, koOrder, koRate, koVoiceUri } = useSettings();
-  useChunkData(chunkLevel);
+  const { rubyPinyin, koVoice, koOrder, koRate, koVoiceUri } = useSettings();
   // userMode === 'recorded'일 때만 잠금화면 keep-alive를 켠다.
   // 'device' 모드는 단말 TTS 전용 — iOS 화면 잠금 시 표준적으로 정지되므로
   // 무음 loop를 흘려도 실익이 없다 (배터리·세션 점유만 발생).
@@ -300,8 +297,8 @@ export default function MarathonPlayer({
             const t = cardTextsOf(current);
             const useRuby = show.zh && show.pinyin && rubyPinyin && t.pinyin;
             const alignedTokens = useRuby ? alignRuby(t.zh, t.pinyin) : null;
-            const rubyTokens = alignedTokens ? markChunksTokens(alignedTokens, chunkLevel) : alignedTokens;
-            const marked = markChunksText(t.zh, t.pinyin, chunkLevel);
+            const rubyTokens = alignedTokens;
+            const marked = { zh: t.zh, pinyin: t.pinyin };
             const zhShown = marked.zh;
             const pinyinShown = marked.pinyin;
             return (
